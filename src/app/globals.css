@@ -53,6 +53,11 @@
   --default-transition-duration: var(--duration-fast);
   --default-transition-timing-function: var(--ease-standard);
 
+  /* Tipografi */
+  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
+  --font-serif: var(--font-ibm-plex-serif), ui-serif, Georgia, serif;
+
   /* Skala tipografi bagian 2.2 (12/16 sampai 56/60) */
   --text-*: initial;
   --text-xs: 0.75rem;
