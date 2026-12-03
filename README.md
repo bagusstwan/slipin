@@ -48,3 +48,5 @@ src/
 ## Catatan
 
 Prototype untuk tugas kuliah Teknopreneur. Semua data adalah data dummy.
+
+Font IBM Plex (Sans, Mono, dan Serif) dihosting sendiri di `src/fonts` dan berlisensi SIL Open Font License 1.1.
