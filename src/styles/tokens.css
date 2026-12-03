@@ -1,0 +1,55 @@
+:root {
+  /* Netral hangat */
+  --bg: #f6f5f1;
+  --surface: #ffffff;
+  --surface-sunk: #efede6;
+  --border: #dedbd1;
+  --border-strong: #c4c0b2;
+
+  /* Teks */
+  --ink: #14181b;
+  --ink-2: #454b50;
+  --ink-3: #60666c;
+  --ink-inverse: #ffffff;
+
+  /* Primer */
+  --primary: #0b5b55;
+  --primary-hover: #084b46;
+  --primary-soft: #e1efec;
+
+  /* Aksen (--accent hanya untuk isian, garis, ikon, grafik) */
+  --accent: #b7791f;
+  --accent-soft: #f8edd5;
+  --accent-ink: #8a5a12;
+
+  /* Semantik (--warning hanya untuk isian, garis, ikon, grafik) */
+  --success: #1e7a46;
+  --success-soft: #e0f1e7;
+  --warning: #b7791f;
+  --warning-soft: #f8edd5;
+  --warning-ink: #8a5a12;
+  --danger: #b3322b;
+  --danger-soft: #f7e3e1;
+  --info: #2b5c8a;
+  --info-soft: #e0eaf3;
+
+  /* Seri grafik */
+  --chart-1: #0b5b55;
+  --chart-2: #b7791f;
+  --chart-3: #6b7177;
+  --chart-4: #2b5c8a;
+
+  /* Spasi (grid 4 px), radius, elevasi */
+  --space-unit: 4px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-e1: 0 1px 0 rgba(20, 24, 27, 0.04);
+  --shadow-e2: 0 8px 24px rgba(20, 24, 27, 0.08);
+
+  /* Gerak */
+  --duration-fast: 120ms;
+  --duration-panel: 200ms;
+  --duration-slow: 320ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+}
