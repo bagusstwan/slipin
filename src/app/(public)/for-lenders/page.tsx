@@ -1,5 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
+import { Reveal } from "@/components/motion";
 import { Button, Card, StatusBadge } from "@/components/ui";
 import { DAFTAR_PEMOHON } from "@/data";
 import { formatRentangBulan, formatRupiah, formatTanggal } from "@/lib/format";
@@ -16,14 +17,14 @@ export default function UntukPembiayaanPage() {
 
   return (
     <div>
-      {/* Header halaman bergradien satu hue dan aksen SVG */}
-      <section className="from-bg via-bg to-surface-sunk border-border relative overflow-hidden border-b bg-gradient-to-b py-14 sm:py-20">
+      {/* Header halaman bergradien satu hue dan aksen SVG emas */}
+      <section className="from-bg via-bg to-surface-sunk border-border relative overflow-hidden border-b bg-gradient-to-b py-14 sm:py-20 lg:py-24">
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 400"
           preserveAspectRatio="xMidYMid slice"
           fill="none"
-          className="text-border-strong/45 pointer-events-none absolute inset-0 h-full w-full"
+          className="text-accent/35 pointer-events-none absolute inset-0 h-full w-full"
         >
           <circle
             cx="1040"
@@ -47,15 +48,23 @@ export default function UntukPembiayaanPage() {
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="bg-accent inline-block h-0.5 w-6"
+                className="hero-hairline-draw bg-accent inline-block h-px w-10"
               />
               <p className="text-ink-2 text-sm font-medium">
                 Untuk lembaga pembiayaan
               </p>
             </div>
             <h1 className="tracking-heading text-ink font-serif text-4xl font-semibold sm:text-5xl">
-              Ringkasan penghasilan bersih pekerja gig dengan izin langsung
-              pemilik data.
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line block">
+                  Ringkasan penghasilan bersih pekerja gig
+                </span>
+              </span>{" "}
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line-delay block">
+                  dengan izin langsung pemilik data.
+                </span>
+              </span>
             </h1>
             <p className="measure text-ink-2 text-base leading-relaxed sm:text-lg">
               Slipin merangkum pendapatan dari berbagai platform dan mengurangi
@@ -95,90 +104,94 @@ export default function UntukPembiayaanPage() {
             </div>
           </div>
 
-          <Card className="border-border-strong shadow-e2 overflow-x-auto p-0">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">
-                Daftar contoh pemohon pembiayaan dengan nama tersamar
-              </caption>
-              <thead className="bg-surface-sunk border-border border-b">
-                <tr>
-                  <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                    Pemohon
-                  </th>
-                  <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                    Kota
-                  </th>
-                  <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                    Jenis pembiayaan
-                  </th>
-                  <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                    Periode
-                  </th>
-                  <th className="text-ink-2 px-4 py-3 text-right text-xs font-medium">
-                    Rata-rata bersih
-                  </th>
-                  <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                    Status
-                  </th>
-                  <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                    Batas akses
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-border divide-y">
-                {contohPemohon.map((pemohon) => {
-                  const rata = Math.round(
-                    rataRata(pemohon.bersihPerBulan.map((b) => b.bersih))
-                  );
-                  return (
-                    <tr key={pemohon.id}>
-                      <td className="text-ink px-4 py-3.5 font-medium whitespace-nowrap">
-                        {pemohon.namaSamar}
-                      </td>
-                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
-                        {pemohon.kota}
-                      </td>
-                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
-                        {pemohon.jenisPembiayaan}
-                      </td>
-                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
-                        {formatRentangBulan(
-                          pemohon.periodeMulai,
-                          pemohon.periodeSelesai
-                        )}
-                      </td>
-                      <td className="text-ink px-4 py-3.5 text-right font-mono whitespace-nowrap tabular-nums">
-                        {formatRupiah(rata)}
-                      </td>
-                      <td className="px-4 py-3.5 whitespace-nowrap">
-                        <StatusBadge status={pemohon.status} />
-                      </td>
-                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
-                        {formatTanggal(pemohon.batasAkses)}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </Card>
+          <Reveal>
+            <Card className="border-border-strong shadow-e2 overflow-x-auto p-0">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">
+                  Daftar contoh pemohon pembiayaan dengan nama tersamar
+                </caption>
+                <thead className="bg-surface-sunk border-border border-b">
+                  <tr>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Pemohon
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Kota
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Jenis pembiayaan
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Periode
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-right text-xs font-medium">
+                      Rata-rata bersih
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Status
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Batas akses
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-border divide-y">
+                  {contohPemohon.map((pemohon) => {
+                    const rata = Math.round(
+                      rataRata(pemohon.bersihPerBulan.map((b) => b.bersih))
+                    );
+                    return (
+                      <tr key={pemohon.id}>
+                        <td className="text-ink px-4 py-3.5 font-medium whitespace-nowrap">
+                          {pemohon.namaSamar}
+                        </td>
+                        <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
+                          {pemohon.kota}
+                        </td>
+                        <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
+                          {pemohon.jenisPembiayaan}
+                        </td>
+                        <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
+                          {formatRentangBulan(
+                            pemohon.periodeMulai,
+                            pemohon.periodeSelesai
+                          )}
+                        </td>
+                        <td className="text-ink px-4 py-3.5 text-right font-mono whitespace-nowrap tabular-nums">
+                          {formatRupiah(rata)}
+                        </td>
+                        <td className="px-4 py-3.5 whitespace-nowrap">
+                          <StatusBadge status={pemohon.status} />
+                        </td>
+                        <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
+                          {formatTanggal(pemohon.batasAkses)}
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </Card>
+          </Reveal>
 
-          <div className="border-border bg-primary-soft/50 shadow-e1 flex flex-col gap-4 rounded-md border p-4 sm:flex-row sm:items-start sm:p-6">
-            <div className="bg-surface text-primary border-border inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border">
-              <ShieldCheck aria-hidden="true" size={18} strokeWidth={1.5} />
+          <Reveal delayMs={100}>
+            <div className="border-accent/35 bg-accent-soft/50 shadow-e1 flex flex-col gap-4 rounded-md border p-5 sm:flex-row sm:items-start sm:p-6">
+              <div className="bg-primary text-accent inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md">
+                <ShieldCheck aria-hidden="true" size={18} strokeWidth={1.5} />
+              </div>
+              <div className="space-y-1">
+                <h3 className="tracking-heading text-ink text-lg font-medium">
+                  Jaminan persetujuan pekerja
+                </h3>
+                <p className="measure text-ink-2 text-sm leading-relaxed">
+                  Lembaga pembiayaan hanya dapat membuka laporan setelah pekerja
+                  membuat tautan persetujuan khusus untuk lembaga terkait
+                  (seperti Bank Contoh pada data simulasi). Pekerja dapat
+                  mencabut akses kapan saja dan akses akan terhenti seketika.
+                </p>
+              </div>
             </div>
-            <div className="space-y-1">
-              <h3 className="tracking-heading text-ink text-lg font-medium">
-                Jaminan persetujuan pekerja
-              </h3>
-              <p className="measure text-ink-2 text-sm leading-relaxed">
-                Lembaga pembiayaan hanya dapat membuka laporan setelah pekerja
-                membuat tautan persetujuan khusus untuk lembaga terkait (seperti
-                Bank Contoh pada data simulasi). Pekerja dapat mencabut akses
-                kapan saja dan akses akan terhenti seketika.
-              </p>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 
@@ -205,35 +218,41 @@ export default function UntukPembiayaanPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Card className="shadow-e1 space-y-3">
-              <span className="text-primary font-mono text-xs font-medium">
-                Skema 01
-              </span>
-              <h3 className="tracking-heading text-ink text-lg font-medium">
-                1. Biaya per laporan terverifikasi
-              </h3>
-              <p className="text-ink-2 text-sm leading-relaxed">
-                Dikenakan hanya ketika laporan terverifikasi dibuka oleh lembaga
-                dengan persetujuan aktif dari pekerja. Besaran ditetapkan pada
-                tahap uji coba dengan mitra.
-              </p>
-            </Card>
-            <Card className="shadow-e1 space-y-3">
-              <span className="text-accent-ink font-mono text-xs font-medium">
-                Skema 02
-              </span>
-              <h3 className="tracking-heading text-ink text-lg font-medium">
-                2. Langganan portal untuk volume tinggi
-              </h3>
-              <p className="text-ink-2 text-sm leading-relaxed">
-                Skema akses portal bagi lembaga yang meninjau banyak pemohon
-                setiap bulan. Besaran ditetapkan pada tahap uji coba dengan
-                mitra.
-              </p>
-            </Card>
+            <Reveal>
+              <Card className="shadow-e1 h-full space-y-3">
+                <div aria-hidden="true" className="bg-primary h-px w-10" />
+                <span className="text-primary block font-mono text-xs font-medium">
+                  Skema 01
+                </span>
+                <h3 className="tracking-heading text-ink text-lg font-medium">
+                  1. Biaya per laporan terverifikasi
+                </h3>
+                <p className="text-ink-2 text-sm leading-relaxed">
+                  Dikenakan hanya ketika laporan terverifikasi dibuka oleh
+                  lembaga dengan persetujuan aktif dari pekerja. Besaran
+                  ditetapkan pada tahap uji coba dengan mitra.
+                </p>
+              </Card>
+            </Reveal>
+            <Reveal delayMs={100}>
+              <Card className="shadow-e1 h-full space-y-3">
+                <div aria-hidden="true" className="bg-accent h-px w-10" />
+                <span className="text-accent-ink block font-mono text-xs font-medium">
+                  Skema 02
+                </span>
+                <h3 className="tracking-heading text-ink text-lg font-medium">
+                  2. Langganan portal untuk volume tinggi
+                </h3>
+                <p className="text-ink-2 text-sm leading-relaxed">
+                  Skema akses portal bagi lembaga yang meninjau banyak pemohon
+                  setiap bulan. Besaran ditetapkan pada tahap uji coba dengan
+                  mitra.
+                </p>
+              </Card>
+            </Reveal>
           </div>
 
-          <div className="border-border bg-accent-soft shadow-e1 rounded-md border p-4 sm:p-6">
+          <div className="border-accent/35 bg-accent-soft shadow-e1 rounded-md border p-4 sm:p-6">
             <p
               data-test="ethical-stance"
               className="measure text-ink text-sm font-medium"
