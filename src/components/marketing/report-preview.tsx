@@ -36,47 +36,74 @@ export function ReportPreview() {
   }));
 
   return (
-    <div data-test="report-preview" className="relative">
+    <div data-test="report-preview" className="relative py-2 lg:px-2">
       <p className="sr-only">
         Contoh laporan pendapatan {periode}: bersih rata-rata{" "}
         {formatRupiah(rataBersih)} per bulan
       </p>
 
-      <div aria-hidden="true" className="lg:w-[104%]">
-        <Card className="shadow-e2 space-y-5">
-          <div className="border-border flex flex-wrap items-start justify-between gap-3 border-b pb-4">
-            <div>
-              <p className="text-ink-2 text-xs font-medium">
-                Laporan pendapatan terverifikasi
-              </p>
-              <p className="text-ink mt-0.5 text-sm font-medium">{periode}</p>
+      {/* Lapisan kertas belakang untuk kedalaman visual */}
+      <div
+        aria-hidden="true"
+        className="border-border bg-surface-sunk pointer-events-none absolute inset-x-3 top-4 bottom-0 hidden rounded-lg border lg:block lg:-rotate-2"
+      />
+
+      {/* Bingkai perangkat bergaya jendela dokumen dengan rotasi ringan */}
+      <div
+        aria-hidden="true"
+        className="duration-slow ease-standard relative transition-transform motion-reduce:transform-none motion-reduce:transition-none lg:rotate-[1.25deg] lg:hover:rotate-0"
+      >
+        <div className="border-border-strong bg-surface shadow-e2 overflow-hidden rounded-lg border">
+          <div className="border-border bg-surface-sunk flex items-center justify-between border-b px-4 py-2.5">
+            <div className="flex items-center gap-1.5">
+              <span className="bg-border-strong h-2.5 w-2.5 rounded-lg" />
+              <span className="bg-border-strong h-2.5 w-2.5 rounded-lg" />
+              <span className="bg-border-strong h-2.5 w-2.5 rounded-lg" />
             </div>
-            <StatusBadge status="Terverifikasi" />
+            <span className="text-ink-3 font-mono text-xs">
+              Pratinjau laporan · Bank Contoh
+            </span>
           </div>
 
-          <div>
-            <p className="text-ink-2 text-sm font-medium">
-              Pendapatan bersih rata-rata
-            </p>
-            <p
-              data-test="preview-avg-net"
-              className="text-ink mt-1 font-mono text-3xl font-medium tabular-nums sm:text-4xl"
-            >
-              {formatRupiah(rataBersih)}
-            </p>
-            <p className="text-ink-3 mt-1 text-xs">per bulan · Bank Contoh</p>
-          </div>
+          <Card className="space-y-5 rounded-none border-0 shadow-none">
+            <div className="border-border flex flex-wrap items-start justify-between gap-3 border-b pb-4">
+              <div>
+                <p className="text-ink-2 text-xs font-medium">
+                  Laporan pendapatan terverifikasi
+                </p>
+                <p className="text-ink mt-0.5 text-sm font-medium">{periode}</p>
+              </div>
+              <StatusBadge status="Terverifikasi" />
+            </div>
 
-          <div style={{ height: 220 }}>
-            <StackedBarChart
-              data={chartData}
-              series={PREVIEW_SERIES}
-              lineOverlay={bersihList}
-              height={220}
-              ariaLabel={`Pratinjau grafik batang pendapatan ${periode}`}
-            />
-          </div>
-        </Card>
+            <div className="bg-primary-soft/60 border-border flex flex-wrap items-end justify-between gap-4 rounded-md border p-4">
+              <div>
+                <p className="text-ink-2 text-xs font-medium">
+                  Pendapatan bersih rata-rata
+                </p>
+                <p
+                  data-test="preview-avg-net"
+                  className="text-ink mt-1 font-mono text-3xl font-medium tabular-nums sm:text-4xl"
+                >
+                  {formatRupiah(rataBersih)}
+                </p>
+              </div>
+              <p className="text-primary font-mono text-xs font-medium">
+                per bulan
+              </p>
+            </div>
+
+            <div style={{ height: 220 }}>
+              <StackedBarChart
+                data={chartData}
+                series={PREVIEW_SERIES}
+                lineOverlay={bersihList}
+                height={220}
+                ariaLabel={`Pratinjau grafik batang pendapatan ${periode}`}
+              />
+            </div>
+          </Card>
+        </div>
       </div>
     </div>
   );

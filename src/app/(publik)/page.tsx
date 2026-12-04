@@ -1,4 +1,4 @@
-import { ChevronDown } from "lucide-react";
+import { ArrowDown, ArrowRight, ChevronDown, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -108,32 +108,88 @@ export default function LandingPage() {
 
   return (
     <div>
-      {/* Blok 1-2: Hero */}
-      <section className="overflow-x-clip">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-4 py-12 sm:px-8 lg:grid-cols-12 lg:py-16">
-          <div className="space-y-6 lg:col-span-6">
-            <h1 className="tracking-heading text-ink font-serif text-4xl font-medium sm:text-5xl">
+      {/* Blok 1-2: Hero dengan latar gradien satu hue & motif geometris SVG */}
+      <section className="from-bg via-bg to-surface-sunk relative overflow-x-clip bg-gradient-to-b">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 640"
+          fill="none"
+          className="text-border-strong/50 pointer-events-none absolute inset-0 h-full w-full object-cover"
+        >
+          <path
+            d="M780 -40C780 180 940 340 1180 340"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="6 6"
+          />
+          <circle
+            cx="1060"
+            cy="180"
+            r="240"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeOpacity="0.45"
+          />
+          <circle
+            cx="1060"
+            cy="180"
+            r="140"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeOpacity="0.35"
+          />
+          <line
+            x1="0"
+            y1="520"
+            x2="1200"
+            y2="520"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeOpacity="0.3"
+          />
+        </svg>
+
+        <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:py-24">
+          <div className="reveal-up space-y-6 lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="bg-accent inline-block h-0.5 w-6"
+              />
+              <p className="text-ink-2 text-sm font-medium">
+                Untuk pengemudi dan kurir multi-platform
+              </p>
+            </div>
+
+            <h1 className="tracking-heading text-ink font-serif text-4xl font-semibold sm:text-5xl">
               Penghasilan Anda nyata. Buktikan dengan satu laporan.
             </h1>
-            <p className="measure text-ink-2 text-base">
+
+            <p className="measure text-ink-2 text-base leading-relaxed sm:text-lg">
               Gabungkan catatan pendapatan dari semua platform, kurangi biaya
               operasional, dan bagikan laporan bersih Anda hanya dengan
               persetujuan Anda.
             </p>
+
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <Button href="/masuk" variant="primary" size="lg">
                 Coba prototype
               </Button>
               <Link
                 href="#cara-kerja"
-                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
               >
-                Lihat contoh laporan
+                <span>Lihat contoh laporan</span>
+                <ArrowDown aria-hidden="true" size={16} strokeWidth={1.5} />
               </Link>
             </div>
+
+            <p className="text-ink-3 border-border border-t pt-4 text-xs">
+              Gratis untuk pekerja · Data contoh periode Jun-Nov 2026
+            </p>
           </div>
 
-          <div className="overflow-hidden lg:col-span-6 lg:-mr-8">
+          <div className="reveal-up-delay lg:col-span-6 lg:-mr-4">
             <ReportPreview />
           </div>
         </div>
@@ -142,35 +198,44 @@ export default function LandingPage() {
       {/* Blok 3: Bilah bukti angka */}
       <ProofBar />
 
-      {/* Blok 4: Cara kerja (timeline vertikal 3 langkah) */}
+      {/* Blok 4: Cara kerja (ritme bervariasi dalam 3 langkah) */}
       <section
         id="cara-kerja"
         aria-labelledby="heading-cara-kerja"
-        className="scroll-mt-20 py-14 sm:py-16"
+        className="scroll-mt-20 py-16 sm:py-20"
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          <div className="max-w-2xl">
-            <h2
-              id="heading-cara-kerja"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
-            >
-              Cara kerja dalam tiga langkah
-            </h2>
-            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
-              Slipin tidak terhubung ke Gojek, Grab, atau platform lain. Semua
-              ringkasan berasal dari tangkapan layar yang Anda unggah dan
-              periksa sendiri.
-            </p>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <h2
+                id="heading-cara-kerja"
+                className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
+              >
+                Cara kerja dalam tiga langkah
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="measure text-ink-2 text-sm sm:text-base">
+                Slipin tidak terhubung ke Gojek, Grab, atau platform lain. Semua
+                ringkasan berasal dari tangkapan layar yang Anda unggah dan
+                periksa sendiri.
+              </p>
+            </div>
           </div>
 
-          <ol className="mt-10 space-y-10">
-            <li className="border-border grid grid-cols-1 items-start gap-6 border-t pt-8 lg:grid-cols-12">
-              <div className="space-y-2 lg:col-span-5">
-                <p className="text-ink-3 font-mono text-xs font-medium">
-                  Langkah 1
-                </p>
+          <ol className="mt-12 space-y-12">
+            <li className="border-border grid grid-cols-1 items-center gap-6 border-t pt-10 lg:grid-cols-12 lg:gap-10">
+              <div className="space-y-3 lg:col-span-5">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-primary font-serif text-3xl font-medium tabular-nums">
+                    01
+                  </span>
+                  <span className="text-ink-3 font-mono text-xs font-medium">
+                    Langkah 1
+                  </span>
+                </div>
                 <h3 className="text-ink text-xl font-medium">Unggah</h3>
-                <p className="measure text-ink-2 text-sm">
+                <p className="measure text-ink-2 text-sm leading-relaxed">
                   Foto atau pilih tangkapan layar rekap mingguan dari aplikasi
                   yang Anda gunakan (JPG, PNG, atau PDF hingga 10 MB).
                 </p>
@@ -180,19 +245,24 @@ export default function LandingPage() {
               </div>
             </li>
 
-            <li className="border-border grid grid-cols-1 items-start gap-6 border-t pt-8 lg:grid-cols-12">
-              <div className="space-y-2 lg:col-span-5">
-                <p className="text-ink-3 font-mono text-xs font-medium">
-                  Langkah 2
-                </p>
+            <li className="border-border grid grid-cols-1 items-center gap-6 border-t pt-10 lg:grid-cols-12 lg:gap-10">
+              <div className="space-y-3 lg:order-2 lg:col-span-4">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-accent-ink font-serif text-3xl font-medium tabular-nums">
+                    02
+                  </span>
+                  <span className="text-ink-3 font-mono text-xs font-medium">
+                    Langkah 2
+                  </span>
+                </div>
                 <h3 className="text-ink text-xl font-medium">Rapikan</h3>
-                <p className="measure text-ink-2 text-sm">
+                <p className="measure text-ink-2 text-sm leading-relaxed">
                   Periksa angka yang terbaca dan kurangi biaya bensin, servis,
                   serta cicilan kendaraan agar terlihat penghasilan bersih Anda.
                 </p>
               </div>
-              <div className="lg:col-span-7">
-                <Card className="overflow-x-auto p-0">
+              <div className="lg:order-1 lg:col-span-8">
+                <Card className="shadow-e1 overflow-x-auto p-0">
                   <table className="w-full border-collapse text-left text-sm">
                     <caption className="sr-only">
                       Contoh hasil baca tangkapan layar
@@ -247,15 +317,20 @@ export default function LandingPage() {
               </div>
             </li>
 
-            <li className="border-border grid grid-cols-1 items-start gap-6 border-t pt-8 lg:grid-cols-12">
-              <div className="space-y-2 lg:col-span-5">
-                <p className="text-ink-3 font-mono text-xs font-medium">
-                  Langkah 3
-                </p>
+            <li className="border-border grid grid-cols-1 items-center gap-6 border-t pt-10 lg:grid-cols-12 lg:gap-10">
+              <div className="space-y-3 lg:col-span-5">
+                <div className="flex items-baseline gap-3">
+                  <span className="text-primary font-serif text-3xl font-medium tabular-nums">
+                    03
+                  </span>
+                  <span className="text-ink-3 font-mono text-xs font-medium">
+                    Langkah 3
+                  </span>
+                </div>
                 <h3 className="text-ink text-xl font-medium">
                   Bagikan dengan izin
                 </h3>
-                <p className="measure text-ink-2 text-sm">
+                <p className="measure text-ink-2 text-sm leading-relaxed">
                   Kirim tautan baca-saja ke lembaga pembiayaan seperti Bank
                   Contoh hanya setelah Anda menentukan masa berlakunya.
                 </p>
@@ -272,48 +347,52 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Blok 5: Pendapatan bersih, bukan kotor */}
+      {/* Blok 5: Pendapatan bersih, bukan kotor (selisih menonjol) */}
       <section
         aria-labelledby="heading-bersih-kotor"
-        className="border-border bg-surface border-y py-14 sm:py-16"
+        className="border-border bg-surface-sunk border-y py-16 sm:py-20"
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          <div className="max-w-2xl">
+          <div className="max-w-2xl space-y-2">
             <h2
               id="heading-bersih-kotor"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+              className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
             >
               Pendapatan bersih, bukan kotor
             </h2>
-            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+            <p className="measure text-ink-2 text-sm sm:text-base">
               Perbandingan contoh bulan {formatBulan(pendapatanNov.bulan)} pada
               data pekerja contoh sebelum dan sesudah dikurangi biaya kerja.
             </p>
           </div>
 
-          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Card title="Yang terlihat di aplikasi platform">
+          <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-stretch">
+            <Card
+              as="h3"
+              title="Yang terlihat di aplikasi platform"
+              className="flex flex-col justify-between md:col-span-5"
+            >
               <ul className="divide-border divide-y text-sm">
-                <li className="flex items-center justify-between py-2.5">
+                <li className="flex items-center justify-between py-3">
                   <span className="text-ink-2">Gojek</span>
                   <span className="text-ink font-mono tabular-nums">
                     {formatRupiah(pendapatanNov.gojek)}
                   </span>
                 </li>
-                <li className="flex items-center justify-between py-2.5">
+                <li className="flex items-center justify-between py-3">
                   <span className="text-ink-2">Grab</span>
                   <span className="text-ink font-mono tabular-nums">
                     {formatRupiah(pendapatanNov.grab)}
                   </span>
                 </li>
-                <li className="flex items-center justify-between py-2.5">
+                <li className="flex items-center justify-between py-3">
                   <span className="text-ink-2">Maxim</span>
                   <span className="text-ink font-mono tabular-nums">
                     {formatRupiah(pendapatanNov.maxim)}
                   </span>
                 </li>
               </ul>
-              <div className="border-border mt-4 flex items-center justify-between border-t pt-4">
+              <div className="border-border bg-bg mt-6 flex items-center justify-between rounded-md border px-4 py-3.5">
                 <span className="text-ink text-sm font-medium">
                   Total kotor {formatBulan(pendapatanNov.bulan)}
                 </span>
@@ -326,12 +405,16 @@ export default function LandingPage() {
               </div>
             </Card>
 
-            <Card title="Yang benar-benar Anda bawa pulang">
+            <Card
+              as="h3"
+              title="Yang benar-benar Anda bawa pulang"
+              className="border-border-strong shadow-e2 flex flex-col justify-between md:col-span-7"
+            >
               <ul className="divide-border divide-y text-sm">
                 {rincianBiayaNov.map((item) => (
                   <li
                     key={item.label}
-                    className="flex items-center justify-between py-2"
+                    className="flex items-center justify-between py-2.5"
                   >
                     <span className="text-ink-2">{item.label}</span>
                     <span className="text-ink-2 font-mono tabular-nums">
@@ -340,26 +423,33 @@ export default function LandingPage() {
                   </li>
                 ))}
               </ul>
-              <div className="border-border mt-4 space-y-2 border-t pt-4">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-ink-2">
-                    Total biaya operasional (selisih)
-                  </span>
+
+              <div className="mt-5 space-y-3">
+                <div className="bg-danger-soft border-danger/25 flex flex-wrap items-center justify-between gap-2 rounded-md border px-4 py-3">
+                  <div>
+                    <p className="text-ink text-sm font-medium">
+                      Selisih biaya operasional
+                    </p>
+                    <p className="text-ink-2 text-xs">
+                      Terpotong sebelum masuk tabungan atau cicilan
+                    </p>
+                  </div>
                   <span
                     data-test="nov-selisih"
-                    className="text-danger font-mono font-medium tabular-nums"
+                    className="text-danger font-mono text-lg font-medium tabular-nums sm:text-xl"
                   >
                     -{formatRupiah(selisihNov)}
                   </span>
                 </div>
-                <div className="flex items-center justify-between">
+
+                <div className="bg-primary-soft border-primary/25 flex flex-wrap items-center justify-between gap-2 rounded-md border px-4 py-4">
                   <span className="text-ink text-sm font-medium">
                     Bersih {formatBulan(pendapatanNov.bulan)} (
                     {formatRupiah(kotorNov)} - {formatRupiah(jumlahBiayaNov)})
                   </span>
                   <span
                     data-test="nov-bersih"
-                    className="text-primary font-mono text-xl font-medium tabular-nums"
+                    className="text-primary font-mono text-2xl font-medium tabular-nums"
                   >
                     {formatRupiah(bersihNov)}
                   </span>
@@ -371,38 +461,41 @@ export default function LandingPage() {
       </section>
 
       {/* Blok 6: Untuk pemberi pembiayaan */}
-      <section aria-labelledby="heading-pembiayaan" className="py-14 sm:py-16">
-        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 sm:px-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-5">
+      <section aria-labelledby="heading-pembiayaan" className="py-16 sm:py-20">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-12 lg:items-start">
+          <div className="space-y-5 lg:col-span-5">
             <h2
               id="heading-pembiayaan"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+              className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
             >
               Untuk pemberi pembiayaan
             </h2>
-            <p className="measure text-ink-2 text-sm sm:text-base">
+            <p className="measure text-ink-2 text-sm leading-relaxed sm:text-base">
               Pekerja memakai Slipin gratis. Pendapatan berasal dari lembaga
               pembiayaan lewat biaya per laporan terverifikasi yang dibuka atas
               persetujuan pekerja atau langganan portal, dengan besaran
               ditetapkan pada tahap uji coba dengan mitra.
             </p>
-            <p className="measure text-ink-2 text-sm">
-              Slipin menampilkan pendapatan bersih dan kapasitas cicilan aman;
-              bukan perantara pinjaman dan tidak menerima komisi dari pinjaman
-              yang disetujui.
-            </p>
+            <div className="bg-accent-soft border-border rounded-md border p-4">
+              <p className="measure text-ink text-sm font-medium">
+                Slipin menampilkan pendapatan bersih dan kapasitas cicilan aman;
+                bukan perantara pinjaman dan tidak menerima komisi dari pinjaman
+                yang disetujui.
+              </p>
+            </div>
             <div>
               <Link
                 href="/untuk-pembiayaan"
-                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
               >
-                Lihat penjelasan untuk lembaga pembiayaan
+                <span>Lihat penjelasan untuk lembaga pembiayaan</span>
+                <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
               </Link>
             </div>
           </div>
 
           <div className="lg:col-span-7">
-            <Card className="overflow-x-auto p-0">
+            <Card className="shadow-e1 overflow-x-auto p-0">
               <table className="w-full border-collapse text-left text-sm">
                 <caption className="sr-only">
                   Ringkasan data yang diterima lembaga pembiayaan
@@ -419,36 +512,36 @@ export default function LandingPage() {
                 </thead>
                 <tbody className="divide-border divide-y">
                   <tr>
-                    <td className="text-ink px-4 py-3 font-medium">
+                    <td className="text-ink px-4 py-3.5 font-medium">
                       Ringkasan 6 bulan
                     </td>
-                    <td className="text-ink-2 px-4 py-3 font-mono tabular-nums">
+                    <td className="text-ink-2 px-4 py-3.5 font-mono tabular-nums">
                       Rata-rata bersih {formatRupiah(rataBersih)} / bulan (
                       {pemohonContoh.sumberData.length} platform)
                     </td>
                   </tr>
                   <tr>
-                    <td className="text-ink px-4 py-3 font-medium">
+                    <td className="text-ink px-4 py-3.5 font-medium">
                       Konsistensi pendapatan
                     </td>
-                    <td className="text-ink-2 px-4 py-3">
+                    <td className="text-ink-2 px-4 py-3.5">
                       {KONSISTENSI_PEKERJA.label} ({KONSISTENSI_PEKERJA.nilai}
                       /100) — {KONSISTENSI_PEKERJA.penjelasan}
                     </td>
                   </tr>
                   <tr>
-                    <td className="text-ink px-4 py-3 font-medium">
+                    <td className="text-ink px-4 py-3.5 font-medium">
                       Status verifikasi
                     </td>
-                    <td className="px-4 py-3">
+                    <td className="px-4 py-3.5">
                       <StatusBadge status={pemohonContoh.status} />
                     </td>
                   </tr>
                   <tr>
-                    <td className="text-ink px-4 py-3 font-medium">
+                    <td className="text-ink px-4 py-3.5 font-medium">
                       Jaminan persetujuan
                     </td>
-                    <td className="text-ink-2 px-4 py-3">
+                    <td className="text-ink-2 px-4 py-3.5">
                       Dibuka hanya dengan persetujuan pekerja untuk{" "}
                       {aksesContoh.lembaga} hingga{" "}
                       {formatTanggal(aksesContoh.masaBerlaku)}.
@@ -465,37 +558,42 @@ export default function LandingPage() {
       <section
         id="keamanan"
         aria-labelledby="heading-keamanan"
-        className="border-border bg-surface scroll-mt-20 border-t py-14 sm:py-16"
+        className="border-border bg-surface scroll-mt-20 border-t py-16 sm:py-20"
       >
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-4">
+            <div className="bg-primary-soft text-primary inline-flex h-11 w-11 items-center justify-center rounded-md">
+              <ShieldCheck aria-hidden="true" size={20} strokeWidth={1.5} />
+            </div>
             <h2
               id="heading-keamanan"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+              className="tracking-heading text-ink font-serif text-3xl font-medium"
             >
               Keamanan dan kendali penuh di tangan Anda
             </h2>
-            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+            <p className="measure text-ink-2 text-sm leading-relaxed sm:text-base">
               Data penghasilan adalah catatan pribadi pekerja. Lembaga hanya
               melihat apa yang Anda izinkan.
             </p>
           </div>
 
-          <ul className="divide-border border-border mt-8 divide-y border-y">
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-8">
             {KEAMANAN_BUTIR.map((butir, idx) => (
               <li
                 key={butir.judul}
-                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+                className="border-border bg-bg flex flex-col justify-between gap-3 rounded-md border p-5"
               >
-                <span className="text-ink-3 font-mono text-xs font-medium sm:col-span-1">
+                <span className="text-primary font-mono text-xs font-medium">
                   0{idx + 1}
                 </span>
-                <p className="text-ink text-base font-medium sm:col-span-4">
-                  {butir.judul}
-                </p>
-                <p className="measure text-ink-2 text-sm sm:col-span-7">
-                  {butir.penjelasan}
-                </p>
+                <div className="space-y-1.5">
+                  <p className="text-ink text-base font-medium">
+                    {butir.judul}
+                  </p>
+                  <p className="text-ink-2 text-sm leading-relaxed">
+                    {butir.penjelasan}
+                  </p>
+                </div>
               </li>
             ))}
           </ul>
@@ -506,25 +604,25 @@ export default function LandingPage() {
       <section
         aria-labelledby="heading-faq"
         data-test="faq-section"
-        className="border-border border-t py-14 sm:py-16"
+        className="border-border border-t py-16 sm:py-20"
       >
-        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
-          <div className="max-w-2xl">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-12">
+          <div className="space-y-2 lg:col-span-4">
             <h2
               id="heading-faq"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+              className="tracking-heading text-ink font-serif text-3xl font-medium"
             >
               Pertanyaan yang sering diajukan
             </h2>
-            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+            <p className="measure text-ink-2 text-sm sm:text-base">
               Penjelasan langsung tentang cara kerja, batasan prototype, dan
               perlindungan data Anda.
             </p>
           </div>
 
-          <div className="border-border mt-8 divide-y border-y">
+          <div className="border-border bg-surface shadow-e1 divide-border divide-y rounded-lg border px-5 sm:px-6 lg:col-span-8">
             {FAQ_ITEMS.map((item) => (
-              <details key={item.pertanyaan} className="group border-border">
+              <details key={item.pertanyaan} className="group">
                 <summary className="text-ink duration-fast ease-standard hover:text-primary flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium transition-colors">
                   <span>{item.pertanyaan}</span>
                   <ChevronDown
@@ -534,7 +632,7 @@ export default function LandingPage() {
                     className="text-ink-2 duration-fast ease-standard shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
                   />
                 </summary>
-                <p className="measure text-ink-2 pb-4 text-sm">
+                <p className="measure text-ink-2 pb-4 text-sm leading-relaxed">
                   {item.jawaban}
                 </p>
               </details>
@@ -543,27 +641,60 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* Blok 9: CTA penutup */}
+      {/* Blok 9: CTA penutup dengan latar beraksen satu hue & SVG geometris */}
       <section
         aria-labelledby="heading-cta-penutup"
-        className="border-border bg-surface border-t py-14 sm:py-16"
+        className="from-primary to-primary-hover relative overflow-hidden bg-gradient-to-br text-white"
       >
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-8 md:flex-row md:items-center">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 320"
+          fill="none"
+          className="pointer-events-none absolute inset-0 h-full w-full text-white/10"
+        >
+          <circle
+            cx="1040"
+            cy="160"
+            r="210"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <circle
+            cx="1040"
+            cy="160"
+            r="130"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <line
+            x1="0"
+            y1="260"
+            x2="1200"
+            y2="60"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+        </svg>
+
+        <div className="relative mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 py-16 sm:px-8 sm:py-20 md:flex-row md:items-center">
           <div className="space-y-2">
             <h2
               id="heading-cta-penutup"
-              className="tracking-heading text-ink font-serif text-2xl font-medium sm:text-3xl"
+              className="tracking-heading font-serif text-3xl font-medium text-white sm:text-4xl"
             >
               Susun laporan pendapatan bersih Anda dalam lima menit.
             </h2>
-            <p className="measure text-ink-2 text-sm sm:text-base">
+            <p className="measure text-bg text-sm sm:text-base">
               Coba alur prototype dengan nomor ponsel simulasi dan data contoh
               Jun-Nov 2026.
             </p>
           </div>
-          <Button href="/masuk" variant="primary" size="lg">
+          <Link
+            href="/masuk"
+            className="bg-surface text-primary hover:bg-bg shadow-e1 duration-fast ease-standard inline-flex h-12 shrink-0 items-center justify-center rounded-md px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
             Coba prototype
-          </Button>
+          </Link>
         </div>
       </section>
     </div>

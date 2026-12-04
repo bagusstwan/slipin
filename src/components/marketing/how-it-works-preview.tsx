@@ -17,7 +17,7 @@ const STATIC_DROPZONE_FILES: readonly DropzoneFile[] = HASIL_BACA_OCR.slice(
 
 export function StaticDropzonePreview() {
   return (
-    <Card className="p-4 sm:p-5">
+    <Card className="bg-surface shadow-e1 p-4 sm:p-6">
       <div aria-hidden="true" className="pointer-events-none select-none">
         <Dropzone
           files={STATIC_DROPZONE_FILES}
@@ -45,13 +45,13 @@ export function StaticApprovalPreview({
   masaBerlaku: string;
 }) {
   return (
-    <Card className="space-y-3 p-4 sm:p-5">
-      <div className="flex flex-wrap items-center justify-between gap-2">
+    <Card className="border-border-strong bg-surface shadow-e1 space-y-4 p-5 sm:p-6">
+      <div className="bg-primary-soft/60 border-border flex flex-wrap items-center justify-between gap-2 rounded-md border px-3.5 py-2.5">
         <p className="text-ink text-sm font-medium">{lembaga}</p>
         <Badge tone="success">Aktif</Badge>
       </div>
-      <p className="text-ink-2 text-xs">{dataDilihat}</p>
-      <p className="text-ink-3 text-xs">
+      <p className="text-ink-2 text-sm">{dataDilihat}</p>
+      <p className="text-ink-3 border-border border-t pt-3 font-mono text-xs">
         Berlaku hingga {formatTanggal(masaBerlaku)} · Dapat dicabut kapan saja
       </p>
     </Card>
