@@ -1,7 +1,22 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ProofBar, ReportPreview } from "@/components/marketing";
-import { Button } from "@/components/ui";
+import {
+  ProofBar,
+  ReportPreview,
+  StaticApprovalPreview,
+  StaticDropzonePreview,
+} from "@/components/marketing";
+import { Badge, Button, Card, StatusBadge } from "@/components/ui";
+import {
+  BIAYA_BULANAN,
+  DAFTAR_PEMOHON,
+  DAFTAR_PIHAK_AKSES,
+  HASIL_BACA_OCR,
+  KONSISTENSI_PEKERJA,
+  PENDAPATAN_BULANAN,
+} from "@/data";
+import { formatBulan, formatRupiah, formatTanggal } from "@/lib/format";
+import { hitungBersih, hitungKotor, rataRata, totalBiaya } from "@/lib/income";
 
 export const metadata: Metadata = {
   title: "Slipin — Laporan pendapatan bersih terverifikasi untuk pekerja gig",
@@ -9,7 +24,54 @@ export const metadata: Metadata = {
     "Gabungkan rekap pendapatan dari semua platform, hitung pendapatan bersih setelah biaya operasional, dan bagikan laporan hanya dengan persetujuan Anda.",
 };
 
+const KEAMANAN_BUTIR = [
+  {
+    judul: "Persetujuan per pihak",
+    penjelasan:
+      "Pemberi pembiayaan hanya dapat membuka laporan setelah Anda menyetujui lembaga dan cakupan datanya.",
+  },
+  {
+    judul: "Bisa dicabut kapan saja",
+    penjelasan:
+      "Penghentian akses dari menu Privasi berlaku seketika sehingga tautan tidak lagi menampilkan data Anda.",
+  },
+  {
+    judul: "Tautan berlaku 7 hari",
+    penjelasan:
+      "Setiap tautan bagikan memiliki masa berlaku bawaan singkat agar data tidak terbuka terus-menerus.",
+  },
+  {
+    judul: "Hapus data kapan saja",
+    penjelasan:
+      "Anda dapat menghapus unggahan dan catatan biaya operasional kapan pun dibutuhkan.",
+  },
+] as const;
+
 export default function LandingPage() {
+  const pendapatanNov = PENDAPATAN_BULANAN[PENDAPATAN_BULANAN.length - 1];
+  const biayaNov = BIAYA_BULANAN[BIAYA_BULANAN.length - 1];
+  const kotorNov = hitungKotor(pendapatanNov);
+  const jumlahBiayaNov = totalBiaya(biayaNov);
+  const bersihNov = hitungBersih(pendapatanNov, biayaNov);
+  const selisihNov = kotorNov - bersihNov;
+
+  const bersihSemuaBulan = PENDAPATAN_BULANAN.map((p, index) =>
+    hitungBersih(p, BIAYA_BULANAN[index])
+  );
+  const rataBersih = Math.round(rataRata(bersihSemuaBulan));
+  const pemohonContoh = DAFTAR_PEMOHON[0];
+  const aksesContoh = DAFTAR_PIHAK_AKSES[0];
+  const ocrContoh = HASIL_BACA_OCR.slice(0, 3);
+
+  const rincianBiayaNov = [
+    { label: "Bensin", nilai: biayaNov.bensin },
+    { label: "Cicilan kendaraan", nilai: biayaNov.cicilanKendaraan },
+    { label: "Servis", nilai: biayaNov.servis },
+    { label: "Parkir dan tol", nilai: biayaNov.parkirTol },
+    { label: "Pulsa dan paket data", nilai: biayaNov.pulsa },
+    { label: "Lainnya", nilai: biayaNov.lainnya },
+  ] as const;
+
   return (
     <div>
       {/* Blok 1-2: Hero */}
@@ -45,6 +107,366 @@ export default function LandingPage() {
 
       {/* Blok 3: Bilah bukti angka */}
       <ProofBar />
+
+      {/* Blok 4: Cara kerja (timeline vertikal 3 langkah) */}
+      <section
+        id="cara-kerja"
+        aria-labelledby="heading-cara-kerja"
+        className="scroll-mt-20 py-14 sm:py-16"
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="max-w-2xl">
+            <h2
+              id="heading-cara-kerja"
+              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+            >
+              Cara kerja dalam tiga langkah
+            </h2>
+            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+              Slipin tidak terhubung ke Gojek, Grab, atau platform lain. Semua
+              ringkasan berasal dari tangkapan layar yang Anda unggah dan
+              periksa sendiri.
+            </p>
+          </div>
+
+          <ol className="mt-10 space-y-10">
+            <li className="border-border grid grid-cols-1 items-start gap-6 border-t pt-8 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-5">
+                <p className="text-ink-3 font-mono text-xs font-medium">
+                  Langkah 1
+                </p>
+                <h3 className="text-ink text-xl font-medium">Unggah</h3>
+                <p className="measure text-ink-2 text-sm">
+                  Foto atau pilih tangkapan layar rekap mingguan dari aplikasi
+                  yang Anda gunakan (JPG, PNG, atau PDF hingga 10 MB).
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <StaticDropzonePreview />
+              </div>
+            </li>
+
+            <li className="border-border grid grid-cols-1 items-start gap-6 border-t pt-8 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-5">
+                <p className="text-ink-3 font-mono text-xs font-medium">
+                  Langkah 2
+                </p>
+                <h3 className="text-ink text-xl font-medium">Rapikan</h3>
+                <p className="measure text-ink-2 text-sm">
+                  Periksa angka yang terbaca dan kurangi biaya bensin, servis,
+                  serta cicilan kendaraan agar terlihat penghasilan bersih Anda.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <Card className="overflow-x-auto p-0">
+                  <table className="w-full border-collapse text-left text-sm">
+                    <caption className="sr-only">
+                      Contoh hasil baca tangkapan layar
+                    </caption>
+                    <thead className="bg-surface-sunk border-border border-b">
+                      <tr>
+                        <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                          Tanggal
+                        </th>
+                        <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                          Platform
+                        </th>
+                        <th className="text-ink-2 px-4 py-3 text-right text-xs font-medium">
+                          Jumlah
+                        </th>
+                        <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                          Kepercayaan
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {ocrContoh.map((baris) => (
+                        <tr
+                          key={baris.id}
+                          className="border-border border-b last:border-b-0"
+                        >
+                          <td className="text-ink px-4 py-3 whitespace-nowrap">
+                            {formatTanggal(baris.tanggal)}
+                          </td>
+                          <td className="text-ink px-4 py-3 capitalize">
+                            {baris.platform}
+                          </td>
+                          <td className="text-ink px-4 py-3 text-right font-mono whitespace-nowrap tabular-nums">
+                            {formatRupiah(baris.jumlah)}
+                          </td>
+                          <td className="px-4 py-3">
+                            <Badge
+                              tone={
+                                baris.kepercayaan === "Tinggi"
+                                  ? "success"
+                                  : "warning"
+                              }
+                            >
+                              {baris.kepercayaan}
+                            </Badge>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </Card>
+              </div>
+            </li>
+
+            <li className="border-border grid grid-cols-1 items-start gap-6 border-t pt-8 lg:grid-cols-12">
+              <div className="space-y-2 lg:col-span-5">
+                <p className="text-ink-3 font-mono text-xs font-medium">
+                  Langkah 3
+                </p>
+                <h3 className="text-ink text-xl font-medium">
+                  Bagikan dengan izin
+                </h3>
+                <p className="measure text-ink-2 text-sm">
+                  Kirim tautan baca-saja ke lembaga pembiayaan seperti Bank
+                  Contoh hanya setelah Anda menentukan masa berlakunya.
+                </p>
+              </div>
+              <div className="lg:col-span-7">
+                <StaticApprovalPreview
+                  lembaga={aksesContoh.lembaga}
+                  dataDilihat={aksesContoh.dataDilihat}
+                  masaBerlaku={aksesContoh.masaBerlaku}
+                />
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      {/* Blok 5: Pendapatan bersih, bukan kotor */}
+      <section
+        aria-labelledby="heading-bersih-kotor"
+        className="border-border bg-surface border-y py-14 sm:py-16"
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="max-w-2xl">
+            <h2
+              id="heading-bersih-kotor"
+              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+            >
+              Pendapatan bersih, bukan kotor
+            </h2>
+            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+              Perbandingan contoh bulan {formatBulan(pendapatanNov.bulan)} pada
+              data pekerja contoh sebelum dan sesudah dikurangi biaya kerja.
+            </p>
+          </div>
+
+          <div className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+            <Card title="Yang terlihat di aplikasi platform">
+              <ul className="divide-border divide-y text-sm">
+                <li className="flex items-center justify-between py-2.5">
+                  <span className="text-ink-2">Gojek</span>
+                  <span className="text-ink font-mono tabular-nums">
+                    {formatRupiah(pendapatanNov.gojek)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between py-2.5">
+                  <span className="text-ink-2">Grab</span>
+                  <span className="text-ink font-mono tabular-nums">
+                    {formatRupiah(pendapatanNov.grab)}
+                  </span>
+                </li>
+                <li className="flex items-center justify-between py-2.5">
+                  <span className="text-ink-2">Maxim</span>
+                  <span className="text-ink font-mono tabular-nums">
+                    {formatRupiah(pendapatanNov.maxim)}
+                  </span>
+                </li>
+              </ul>
+              <div className="border-border mt-4 flex items-center justify-between border-t pt-4">
+                <span className="text-ink text-sm font-medium">
+                  Total kotor {formatBulan(pendapatanNov.bulan)}
+                </span>
+                <span
+                  data-test="nov-kotor"
+                  className="text-ink font-mono text-xl font-medium tabular-nums"
+                >
+                  {formatRupiah(kotorNov)}
+                </span>
+              </div>
+            </Card>
+
+            <Card title="Yang benar-benar Anda bawa pulang">
+              <ul className="divide-border divide-y text-sm">
+                {rincianBiayaNov.map((item) => (
+                  <li
+                    key={item.label}
+                    className="flex items-center justify-between py-2"
+                  >
+                    <span className="text-ink-2">{item.label}</span>
+                    <span className="text-ink-2 font-mono tabular-nums">
+                      -{formatRupiah(item.nilai)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <div className="border-border mt-4 space-y-2 border-t pt-4">
+                <div className="flex items-center justify-between text-sm">
+                  <span className="text-ink-2">
+                    Total biaya operasional (selisih)
+                  </span>
+                  <span
+                    data-test="nov-selisih"
+                    className="text-danger font-mono font-medium tabular-nums"
+                  >
+                    -{formatRupiah(selisihNov)}
+                  </span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-ink text-sm font-medium">
+                    Bersih {formatBulan(pendapatanNov.bulan)} (
+                    {formatRupiah(kotorNov)} - {formatRupiah(jumlahBiayaNov)})
+                  </span>
+                  <span
+                    data-test="nov-bersih"
+                    className="text-primary font-mono text-xl font-medium tabular-nums"
+                  >
+                    {formatRupiah(bersihNov)}
+                  </span>
+                </div>
+              </div>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Blok 6: Untuk pemberi pembiayaan */}
+      <section aria-labelledby="heading-pembiayaan" className="py-14 sm:py-16">
+        <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-8 px-4 sm:px-8 lg:grid-cols-12">
+          <div className="space-y-4 lg:col-span-5">
+            <h2
+              id="heading-pembiayaan"
+              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+            >
+              Untuk pemberi pembiayaan
+            </h2>
+            <p className="measure text-ink-2 text-sm sm:text-base">
+              Pekerja memakai Slipin gratis. Pendapatan berasal dari lembaga
+              pembiayaan lewat biaya per laporan terverifikasi yang dibuka atas
+              persetujuan pekerja atau langganan portal, dengan besaran
+              ditetapkan pada tahap uji coba dengan mitra.
+            </p>
+            <p className="measure text-ink-2 text-sm">
+              Slipin menampilkan pendapatan bersih dan kapasitas cicilan aman;
+              bukan perantara pinjaman dan tidak menerima komisi dari pinjaman
+              yang disetujui.
+            </p>
+            <div>
+              <Link
+                href="/untuk-pembiayaan"
+                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
+              >
+                Lihat penjelasan untuk lembaga pembiayaan
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-7">
+            <Card className="overflow-x-auto p-0">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">
+                  Ringkasan data yang diterima lembaga pembiayaan
+                </caption>
+                <thead className="bg-surface-sunk border-border border-b">
+                  <tr>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Komponen laporan
+                    </th>
+                    <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                      Contoh isi
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-border divide-y">
+                  <tr>
+                    <td className="text-ink px-4 py-3 font-medium">
+                      Ringkasan 6 bulan
+                    </td>
+                    <td className="text-ink-2 px-4 py-3 font-mono tabular-nums">
+                      Rata-rata bersih {formatRupiah(rataBersih)} / bulan (
+                      {pemohonContoh.sumberData.length} platform)
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-ink px-4 py-3 font-medium">
+                      Konsistensi pendapatan
+                    </td>
+                    <td className="text-ink-2 px-4 py-3">
+                      {KONSISTENSI_PEKERJA.label} ({KONSISTENSI_PEKERJA.nilai}
+                      /100) — {KONSISTENSI_PEKERJA.penjelasan}
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-ink px-4 py-3 font-medium">
+                      Status verifikasi
+                    </td>
+                    <td className="px-4 py-3">
+                      <StatusBadge status={pemohonContoh.status} />
+                    </td>
+                  </tr>
+                  <tr>
+                    <td className="text-ink px-4 py-3 font-medium">
+                      Jaminan persetujuan
+                    </td>
+                    <td className="text-ink-2 px-4 py-3">
+                      Dibuka hanya dengan persetujuan pekerja untuk{" "}
+                      {aksesContoh.lembaga} hingga{" "}
+                      {formatTanggal(aksesContoh.masaBerlaku)}.
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </Card>
+          </div>
+        </div>
+      </section>
+
+      {/* Blok 7: Keamanan dan kendali */}
+      <section
+        id="keamanan"
+        aria-labelledby="heading-keamanan"
+        className="border-border bg-surface scroll-mt-20 border-t py-14 sm:py-16"
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="max-w-2xl">
+            <h2
+              id="heading-keamanan"
+              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+            >
+              Keamanan dan kendali penuh di tangan Anda
+            </h2>
+            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+              Data penghasilan adalah catatan pribadi pekerja. Lembaga hanya
+              melihat apa yang Anda izinkan.
+            </p>
+          </div>
+
+          <ul className="divide-border border-border mt-8 divide-y border-y">
+            {KEAMANAN_BUTIR.map((butir, idx) => (
+              <li
+                key={butir.judul}
+                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6"
+              >
+                <span className="text-ink-3 font-mono text-xs font-medium sm:col-span-1">
+                  0{idx + 1}
+                </span>
+                <p className="text-ink text-base font-medium sm:col-span-4">
+                  {butir.judul}
+                </p>
+                <p className="measure text-ink-2 text-sm sm:col-span-7">
+                  {butir.penjelasan}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }
