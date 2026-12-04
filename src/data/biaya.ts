@@ -1,0 +1,58 @@
+import type { BiayaBulan } from "./types";
+
+export const BIAYA_BULANAN: BiayaBulan[] = [
+  {
+    bulan: "2026-06",
+    bensin: 640_000,
+    servis: 150_000,
+    pulsa: 100_000,
+    cicilanKendaraan: 650_000,
+    parkirTol: 110_000,
+    lainnya: 60_000,
+  },
+  {
+    bulan: "2026-07",
+    bensin: 670_000,
+    servis: 160_000,
+    pulsa: 100_000,
+    cicilanKendaraan: 650_000,
+    parkirTol: 120_000,
+    lainnya: 60_000,
+  },
+  {
+    bulan: "2026-08",
+    bensin: 690_000,
+    servis: 180_000,
+    pulsa: 100_000,
+    cicilanKendaraan: 650_000,
+    parkirTol: 130_000,
+    lainnya: 70_000,
+  },
+  {
+    bulan: "2026-09",
+    bensin: 620_000,
+    servis: 140_000,
+    pulsa: 100_000,
+    cicilanKendaraan: 650_000,
+    parkirTol: 110_000,
+    lainnya: 70_000,
+  },
+  {
+    bulan: "2026-10",
+    bensin: 710_000,
+    servis: 200_000,
+    pulsa: 100_000,
+    cicilanKendaraan: 650_000,
+    parkirTol: 140_000,
+    lainnya: 80_000,
+  },
+  {
+    bulan: "2026-11",
+    bensin: 730_000,
+    servis: 220_000,
+    pulsa: 100_000,
+    cicilanKendaraan: 650_000,
+    parkirTol: 150_000,
+    lainnya: 80_000,
+  },
+];
