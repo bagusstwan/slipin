@@ -422,9 +422,17 @@ export default function UiGalleryPage() {
                   Buka ringkasan
                 </Button>
               </div>
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-4">
                 <Field label="Cari pemohon">
                   <Input data-test="kbd-input" placeholder="Nama atau kota" />
+                </Field>
+                <Field label="Nominal patokan">
+                  <Input
+                    data-test="kbd-input-prefix"
+                    prefix="Rp"
+                    inputMode="numeric"
+                    placeholder="1000000"
+                  />
                 </Field>
                 <Field label="Filter status">
                   <Select data-test="kbd-select" defaultValue="semua">

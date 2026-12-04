@@ -28,7 +28,7 @@ export function Input({
   return (
     <div
       className={cn(
-        "bg-surface duration-fast ease-standard focus-within:outline-primary flex min-h-11 w-full items-center rounded-sm border transition-colors focus-within:outline-2 focus-within:outline-offset-2",
+        "bg-surface duration-fast ease-standard focus-within:outline-primary flex h-11 w-full items-center rounded-sm border transition-colors focus-within:outline-2 focus-within:outline-offset-2",
         isInvalid ? "border-danger" : "border-control-border",
         disabled && "bg-surface-sunk cursor-not-allowed opacity-60",
         className
@@ -44,7 +44,7 @@ export function Input({
         disabled={disabled}
         aria-invalid={isInvalid || undefined}
         className={cn(
-          "text-ink placeholder:text-ink-3 disabled:text-ink-3 h-11 w-full min-w-0 bg-transparent px-3 text-sm placeholder:opacity-100 focus:outline-none disabled:cursor-not-allowed",
+          "text-ink placeholder:text-ink-3 disabled:text-ink-3 h-full w-full min-w-0 bg-transparent px-3 text-sm placeholder:opacity-100 focus:outline-none disabled:cursor-not-allowed",
           Boolean(prefix) && "pl-2",
           Boolean(suffix) && "pr-2",
           inputClassName
