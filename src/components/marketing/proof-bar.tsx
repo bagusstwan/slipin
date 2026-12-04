@@ -1,5 +1,11 @@
+import { CountUpText, Reveal } from "@/components/motion";
+
 interface ProofItem {
-  figure: string;
+  value: number;
+  format: "percent" | "integer";
+  decimals: number;
+  prefix?: string;
+  suffix: string;
   description: string;
   sourceText: string;
   sourceUrl: string;
@@ -8,7 +14,10 @@ interface ProofItem {
 
 const PROOF_ITEMS: readonly ProofItem[] = [
   {
-    figure: "73,07%",
+    value: 73.07,
+    format: "percent",
+    decimals: 2,
+    suffix: "%",
     description:
       "responden pengemudi ojol berpendapatan bersih di bawah Rp 100 ribu per hari.",
     sourceText:
@@ -18,7 +27,11 @@ const PROOF_ITEMS: readonly ProofItem[] = [
     tone: "primary",
   },
   {
-    figure: "sekitar 91%",
+    value: 91,
+    format: "integer",
+    decimals: 0,
+    prefix: "sekitar ",
+    suffix: "%",
     description: "pengemudi ojol punya utang atau cicilan berjalan.",
     sourceText:
       "IDEAS bersama Great Edunesia dan Dompet Dhuafa, survei 23-27 Agustus 2026 (Katadata, 3 November 2026)",
@@ -27,7 +40,10 @@ const PROOF_ITEMS: readonly ProofItem[] = [
     tone: "ink",
   },
   {
-    figure: "79,7%",
+    value: 79.7,
+    format: "percent",
+    decimals: 1,
+    suffix: "%",
     description:
       "dari pengemudi yang berutang, pernah terlambat membayar dalam tiga bulan terakhir.",
     sourceText:
@@ -58,22 +74,25 @@ export function ProofBar() {
       className="border-border bg-surface border-y"
     >
       <div className="mx-auto max-w-[1200px] px-4 py-16 sm:px-8 sm:py-20">
-        <div className="border-border flex flex-col justify-between gap-2 border-b pb-6 sm:flex-row sm:items-end">
-          <h2
-            id="heading-bukti"
-            className="tracking-heading text-ink font-serif text-xl font-medium sm:text-2xl"
-          >
-            Mengapa laporan penghasilan bersih penting bagi pengemudi
-          </h2>
-          <span className="text-ink-3 font-mono text-xs">
-            Riset IDEAS · Agustus 2026
-          </span>
-        </div>
+        <Reveal>
+          <div className="border-border flex flex-col justify-between gap-2 border-b pb-6 sm:flex-row sm:items-end">
+            <h2
+              id="heading-bukti"
+              className="tracking-heading text-ink font-serif text-xl font-medium sm:text-2xl"
+            >
+              Mengapa laporan penghasilan bersih penting bagi pengemudi
+            </h2>
+            <span className="text-ink-3 font-mono text-xs">
+              Riset IDEAS · Agustus 2026
+            </span>
+          </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-12">
-          {PROOF_ITEMS.map((item) => (
-            <div
-              key={item.figure}
+          {PROOF_ITEMS.map((item, idx) => (
+            <Reveal
+              key={item.value}
+              delayMs={idx * 100}
               className="flex flex-col justify-between gap-5"
             >
               <div>
@@ -82,9 +101,15 @@ export function ProofBar() {
                   className={`mb-5 h-px w-12 ${BAR_CLASSES[item.tone]}`}
                 />
                 <p
-                  className={`tracking-heading font-serif text-4xl font-semibold tabular-nums sm:text-5xl ${FIGURE_CLASSES[item.tone]}`}
+                  className={`tracking-heading font-serif text-4xl font-semibold sm:text-5xl ${FIGURE_CLASSES[item.tone]}`}
                 >
-                  {item.figure}
+                  <CountUpText
+                    value={item.value}
+                    format={item.format}
+                    decimals={item.decimals}
+                    prefix={item.prefix}
+                    suffix={item.suffix}
+                  />
                 </p>
                 <p className="text-ink mt-3 text-sm leading-relaxed sm:text-base">
                   {item.description}
@@ -100,7 +125,7 @@ export function ProofBar() {
                   {item.sourceText}
                 </a>
               </p>
-            </div>
+            </Reveal>
           ))}
         </div>
 

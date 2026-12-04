@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Button } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import { SlipinMark } from "./brand-mark";
 
 const PUBLIC_NAV_LINKS = [
@@ -15,9 +16,21 @@ const PUBLIC_NAV_LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const menuId = useId();
+
+  useEffect(() => {
+    function handleScroll() {
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   useEffect(() => {
     if (!open) {
@@ -47,9 +60,19 @@ export function Navbar() {
     <header
       ref={containerRef}
       onKeyDown={handleKeyDown}
+      data-scrolled={scrolled ? "true" : "false"}
       className="border-border bg-surface sticky top-0 z-30 border-b"
     >
-      <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8">
+      {/* Lapisan elevasi scroll bertransisi opacity murni tanpa melompatkan tata letak */}
+      <div
+        aria-hidden="true"
+        className={cn(
+          "border-accent/35 shadow-e1 duration-panel ease-standard pointer-events-none absolute inset-0 border-b transition-opacity motion-reduce:transition-none",
+          scrolled ? "opacity-100" : "opacity-0"
+        )}
+      />
+
+      <div className="relative mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8">
         <Link
           href="/"
           className="tracking-heading text-ink inline-flex min-h-11 items-center gap-2.5 rounded-sm font-serif text-xl font-semibold"
@@ -66,7 +89,7 @@ export function Navbar() {
             <Link
               key={item.href}
               href={item.href}
-              className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center rounded-sm text-sm font-medium transition-colors"
+              className="link-luxury text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center rounded-sm text-sm font-medium transition-colors"
             >
               {item.label}
             </Link>
@@ -76,7 +99,7 @@ export function Navbar() {
         <div className="hidden items-center gap-4 md:flex">
           <Link
             href="/sign-in"
-            className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium transition-colors"
+            className="link-luxury text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium transition-colors"
           >
             Masuk
           </Link>
@@ -105,7 +128,7 @@ export function Navbar() {
       {open ? (
         <div
           id={menuId}
-          className="border-border bg-surface border-t px-4 py-4 md:hidden"
+          className="border-border bg-surface relative border-t px-4 py-4 md:hidden"
         >
           <nav aria-label="Menu seluler" className="flex flex-col gap-1">
             {PUBLIC_NAV_LINKS.map((item) => (

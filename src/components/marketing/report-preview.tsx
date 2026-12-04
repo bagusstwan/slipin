@@ -5,6 +5,7 @@ import {
   type StackedBarDatum,
   type StackedBarSeries,
 } from "@/components/charts";
+import { CountUpText, HeroTiltFrame } from "@/components/motion";
 import { Card, StatusBadge } from "@/components/ui";
 import { BIAYA_BULANAN, PENDAPATAN_BULANAN } from "@/data";
 import { formatRentangBulan, formatRupiah } from "@/lib/format";
@@ -48,12 +49,12 @@ export function ReportPreview() {
         className="border-border-strong bg-surface-sunk pointer-events-none absolute inset-x-3 top-4 bottom-0 hidden rounded-lg border lg:block lg:-rotate-2"
       />
 
-      {/* Bingkai perangkat bergaya jendela dokumen mewah */}
-      <div
-        aria-hidden="true"
-        className="duration-slow ease-standard relative transition-transform motion-reduce:transform-none motion-reduce:transition-none lg:rotate-[1.25deg] lg:hover:rotate-0"
-      >
-        <div className="border-border-strong bg-surface shadow-e2 overflow-hidden rounded-lg border">
+      {/* Bingkai perangkat bergaya jendela dokumen mewah dengan respons pointer */}
+      <HeroTiltFrame>
+        <div
+          aria-hidden="true"
+          className="border-border-strong bg-surface shadow-e2 overflow-hidden rounded-lg border"
+        >
           <div className="border-accent/40 bg-primary flex items-center justify-between border-b px-4 py-3 text-white">
             <div className="flex items-center gap-1.5">
               <span className="bg-accent h-2 w-2 rounded-lg" />
@@ -81,11 +82,12 @@ export function ReportPreview() {
                 <p className="text-ink-2 text-xs font-medium">
                   Pendapatan bersih rata-rata
                 </p>
-                <p
-                  data-test="preview-avg-net"
-                  className="text-ink mt-1 font-serif text-3xl font-semibold tabular-nums sm:text-4xl"
-                >
-                  {formatRupiah(rataBersih)}
+                <p className="text-ink mt-1 font-serif text-3xl font-semibold sm:text-4xl">
+                  <CountUpText
+                    data-test="preview-avg-net"
+                    value={rataBersih}
+                    format="rupiah"
+                  />
                 </p>
               </div>
               <p className="text-accent-ink font-mono text-xs font-medium">
@@ -104,7 +106,7 @@ export function ReportPreview() {
             </div>
           </Card>
         </div>
-      </div>
+      </HeroTiltFrame>
     </div>
   );
 }

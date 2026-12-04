@@ -8,6 +8,7 @@ import {
   StaticDropzonePreview,
 } from "@/components/marketing";
 import { Badge, Button, Card, StatusBadge } from "@/components/ui";
+import { CountUpText, Reveal } from "@/components/motion";
 import {
   BIAYA_BULANAN,
   DAFTAR_PEMOHON,
@@ -155,7 +156,7 @@ export default function LandingPage() {
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="bg-accent inline-block h-px w-8"
+                className="hero-hairline-draw bg-accent inline-block h-px w-10"
               />
               <p className="text-ink-2 text-sm font-medium">
                 Untuk pengemudi dan kurir multi-platform
@@ -163,7 +164,14 @@ export default function LandingPage() {
             </div>
 
             <h1 className="tracking-heading text-ink font-serif text-4xl font-semibold sm:text-5xl">
-              Penghasilan Anda nyata. Buktikan dengan satu laporan.
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line block">Penghasilan Anda nyata.</span>
+              </span>{" "}
+              <span className="block overflow-hidden pb-1">
+                <span className="hero-line-delay block">
+                  Buktikan dengan satu laporan.
+                </span>
+              </span>
             </h1>
 
             <p className="measure text-ink-2 text-base leading-relaxed sm:text-lg">
@@ -178,16 +186,22 @@ export default function LandingPage() {
               </Button>
               <Link
                 href="#how-it-works"
-                className="text-primary hover:text-accent-ink inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+                className="link-luxury text-primary hover:text-accent-ink inline-flex min-h-11 items-center gap-1.5 text-sm font-medium"
               >
                 <span>Lihat contoh laporan</span>
                 <ArrowDown aria-hidden="true" size={16} strokeWidth={1.5} />
               </Link>
             </div>
 
-            <p className="text-ink-3 border-border border-t pt-4 text-xs">
-              Gratis untuk pekerja · Data contoh periode Jun-Nov 2026
-            </p>
+            <div className="pt-4">
+              <span
+                aria-hidden="true"
+                className="hero-hairline-draw bg-border block h-px w-full"
+              />
+              <p className="text-ink-3 pt-4 text-xs">
+                Gratis untuk pekerja · Data contoh periode Jun-Nov 2026
+              </p>
+            </div>
           </div>
 
           <div className="reveal-up-delay lg:col-span-6 lg:-mr-4">
@@ -225,124 +239,140 @@ export default function LandingPage() {
           </div>
 
           <ol className="mt-12 space-y-12">
-            <li className="border-border grid grid-cols-1 items-center gap-6 border-t pt-10 lg:grid-cols-12 lg:gap-10">
-              <div className="space-y-3 lg:col-span-5">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-primary font-serif text-3xl font-medium tabular-nums">
-                    01
-                  </span>
-                  <span className="text-ink-3 font-mono text-xs font-medium">
-                    Langkah 1
-                  </span>
+            <li className="border-border border-t pt-10">
+              <Reveal
+                delayMs={0}
+                className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
+              >
+                <div className="space-y-3 lg:col-span-5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-primary font-serif text-3xl font-medium tabular-nums">
+                      01
+                    </span>
+                    <span className="text-ink-3 font-mono text-xs font-medium">
+                      Langkah 1
+                    </span>
+                  </div>
+                  <h3 className="text-ink text-xl font-medium">Unggah</h3>
+                  <p className="measure text-ink-2 text-sm leading-relaxed">
+                    Foto atau pilih tangkapan layar rekap mingguan dari aplikasi
+                    yang Anda gunakan (JPG, PNG, atau PDF hingga 10 MB).
+                  </p>
                 </div>
-                <h3 className="text-ink text-xl font-medium">Unggah</h3>
-                <p className="measure text-ink-2 text-sm leading-relaxed">
-                  Foto atau pilih tangkapan layar rekap mingguan dari aplikasi
-                  yang Anda gunakan (JPG, PNG, atau PDF hingga 10 MB).
-                </p>
-              </div>
-              <div className="lg:col-span-7">
-                <StaticDropzonePreview />
-              </div>
+                <div className="lg:col-span-7">
+                  <StaticDropzonePreview />
+                </div>
+              </Reveal>
             </li>
 
-            <li className="border-border grid grid-cols-1 items-center gap-6 border-t pt-10 lg:grid-cols-12 lg:gap-10">
-              <div className="space-y-3 lg:order-2 lg:col-span-4">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-accent-ink font-serif text-3xl font-medium tabular-nums">
-                    02
-                  </span>
-                  <span className="text-ink-3 font-mono text-xs font-medium">
-                    Langkah 2
-                  </span>
+            <li className="border-border border-t pt-10">
+              <Reveal
+                delayMs={90}
+                className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
+              >
+                <div className="space-y-3 lg:order-2 lg:col-span-4">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-accent-ink font-serif text-3xl font-medium tabular-nums">
+                      02
+                    </span>
+                    <span className="text-ink-3 font-mono text-xs font-medium">
+                      Langkah 2
+                    </span>
+                  </div>
+                  <h3 className="text-ink text-xl font-medium">Rapikan</h3>
+                  <p className="measure text-ink-2 text-sm leading-relaxed">
+                    Periksa angka yang terbaca dan kurangi biaya bensin, servis,
+                    serta cicilan kendaraan agar terlihat penghasilan bersih
+                    Anda.
+                  </p>
                 </div>
-                <h3 className="text-ink text-xl font-medium">Rapikan</h3>
-                <p className="measure text-ink-2 text-sm leading-relaxed">
-                  Periksa angka yang terbaca dan kurangi biaya bensin, servis,
-                  serta cicilan kendaraan agar terlihat penghasilan bersih Anda.
-                </p>
-              </div>
-              <div className="lg:order-1 lg:col-span-8">
-                <Card className="shadow-e1 overflow-x-auto p-0">
-                  <table className="w-full border-collapse text-left text-sm">
-                    <caption className="sr-only">
-                      Contoh hasil baca tangkapan layar
-                    </caption>
-                    <thead className="bg-surface-sunk border-border border-b">
-                      <tr>
-                        <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                          Tanggal
-                        </th>
-                        <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                          Platform
-                        </th>
-                        <th className="text-ink-2 px-4 py-3 text-right text-xs font-medium">
-                          Jumlah
-                        </th>
-                        <th className="text-ink-2 px-4 py-3 text-xs font-medium">
-                          Kepercayaan
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {ocrContoh.map((baris) => (
-                        <tr
-                          key={baris.id}
-                          className="border-border border-b last:border-b-0"
-                        >
-                          <td className="text-ink px-4 py-3 whitespace-nowrap">
-                            {formatTanggal(baris.tanggal)}
-                          </td>
-                          <td className="text-ink px-4 py-3 capitalize">
-                            {baris.platform}
-                          </td>
-                          <td className="text-ink px-4 py-3 text-right font-mono whitespace-nowrap tabular-nums">
-                            {formatRupiah(baris.jumlah)}
-                          </td>
-                          <td className="px-4 py-3">
-                            <Badge
-                              tone={
-                                baris.kepercayaan === "Tinggi"
-                                  ? "success"
-                                  : "warning"
-                              }
-                            >
-                              {baris.kepercayaan}
-                            </Badge>
-                          </td>
+                <div className="lg:order-1 lg:col-span-8">
+                  <Card className="shadow-e1 overflow-x-auto p-0">
+                    <table className="w-full border-collapse text-left text-sm">
+                      <caption className="sr-only">
+                        Contoh hasil baca tangkapan layar
+                      </caption>
+                      <thead className="bg-surface-sunk border-border border-b">
+                        <tr>
+                          <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                            Tanggal
+                          </th>
+                          <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                            Platform
+                          </th>
+                          <th className="text-ink-2 px-4 py-3 text-right text-xs font-medium">
+                            Jumlah
+                          </th>
+                          <th className="text-ink-2 px-4 py-3 text-xs font-medium">
+                            Kepercayaan
+                          </th>
                         </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </Card>
-              </div>
+                      </thead>
+                      <tbody>
+                        {ocrContoh.map((baris) => (
+                          <tr
+                            key={baris.id}
+                            className="border-border border-b last:border-b-0"
+                          >
+                            <td className="text-ink px-4 py-3 whitespace-nowrap">
+                              {formatTanggal(baris.tanggal)}
+                            </td>
+                            <td className="text-ink px-4 py-3 capitalize">
+                              {baris.platform}
+                            </td>
+                            <td className="text-ink px-4 py-3 text-right font-mono whitespace-nowrap tabular-nums">
+                              {formatRupiah(baris.jumlah)}
+                            </td>
+                            <td className="px-4 py-3">
+                              <Badge
+                                tone={
+                                  baris.kepercayaan === "Tinggi"
+                                    ? "success"
+                                    : "warning"
+                                }
+                              >
+                                {baris.kepercayaan}
+                              </Badge>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </Card>
+                </div>
+              </Reveal>
             </li>
 
-            <li className="border-border grid grid-cols-1 items-center gap-6 border-t pt-10 lg:grid-cols-12 lg:gap-10">
-              <div className="space-y-3 lg:col-span-5">
-                <div className="flex items-baseline gap-3">
-                  <span className="text-primary font-serif text-3xl font-medium tabular-nums">
-                    03
-                  </span>
-                  <span className="text-ink-3 font-mono text-xs font-medium">
-                    Langkah 3
-                  </span>
+            <li className="border-border border-t pt-10">
+              <Reveal
+                delayMs={180}
+                className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12 lg:gap-10"
+              >
+                <div className="space-y-3 lg:col-span-5">
+                  <div className="flex items-baseline gap-3">
+                    <span className="text-primary font-serif text-3xl font-medium tabular-nums">
+                      03
+                    </span>
+                    <span className="text-ink-3 font-mono text-xs font-medium">
+                      Langkah 3
+                    </span>
+                  </div>
+                  <h3 className="text-ink text-xl font-medium">
+                    Bagikan dengan izin
+                  </h3>
+                  <p className="measure text-ink-2 text-sm leading-relaxed">
+                    Kirim tautan baca-saja ke lembaga pembiayaan seperti Bank
+                    Contoh hanya setelah Anda menentukan masa berlakunya.
+                  </p>
                 </div>
-                <h3 className="text-ink text-xl font-medium">
-                  Bagikan dengan izin
-                </h3>
-                <p className="measure text-ink-2 text-sm leading-relaxed">
-                  Kirim tautan baca-saja ke lembaga pembiayaan seperti Bank
-                  Contoh hanya setelah Anda menentukan masa berlakunya.
-                </p>
-              </div>
-              <div className="lg:col-span-7">
-                <StaticApprovalPreview
-                  lembaga={aksesContoh.lembaga}
-                  dataDilihat={aksesContoh.dataDilihat}
-                  masaBerlaku={aksesContoh.masaBerlaku}
-                />
-              </div>
+                <div className="lg:col-span-7">
+                  <StaticApprovalPreview
+                    lembaga={aksesContoh.lembaga}
+                    dataDilihat={aksesContoh.dataDilihat}
+                    masaBerlaku={aksesContoh.masaBerlaku}
+                  />
+                </div>
+              </Reveal>
             </li>
           </ol>
         </div>
@@ -397,12 +427,12 @@ export default function LandingPage() {
                 <span className="text-ink text-sm font-medium">
                   Total kotor {formatBulan(pendapatanNov.bulan)}
                 </span>
-                <span
+                <CountUpText
                   data-test="nov-kotor"
-                  className="text-ink font-mono text-xl font-medium whitespace-nowrap tabular-nums"
-                >
-                  {formatRupiah(kotorNov)}
-                </span>
+                  value={kotorNov}
+                  format="rupiah"
+                  className="text-ink font-mono text-xl font-medium whitespace-nowrap"
+                />
               </div>
             </Card>
 
@@ -435,12 +465,13 @@ export default function LandingPage() {
                       Terpotong sebelum masuk tabungan atau cicilan
                     </p>
                   </div>
-                  <span
+                  <CountUpText
                     data-test="nov-selisih"
-                    className="text-danger font-mono text-lg font-medium whitespace-nowrap tabular-nums sm:text-xl"
-                  >
-                    -{formatRupiah(selisihNov)}
-                  </span>
+                    value={selisihNov}
+                    format="rupiah"
+                    prefix="-"
+                    className="text-danger font-mono text-lg font-medium whitespace-nowrap sm:text-xl"
+                  />
                 </div>
 
                 <div className="bg-primary-soft border-primary/25 flex flex-wrap items-center justify-between gap-2 rounded-md border px-4 py-4">
@@ -448,12 +479,12 @@ export default function LandingPage() {
                     Bersih {formatBulan(pendapatanNov.bulan)} (
                     {formatRupiah(kotorNov)} - {formatRupiah(jumlahBiayaNov)})
                   </span>
-                  <span
+                  <CountUpText
                     data-test="nov-bersih"
-                    className="text-primary font-mono text-2xl font-medium whitespace-nowrap tabular-nums"
-                  >
-                    {formatRupiah(bersihNov)}
-                  </span>
+                    value={bersihNov}
+                    format="rupiah"
+                    className="text-primary font-mono text-2xl font-medium whitespace-nowrap"
+                  />
                 </div>
               </div>
             </Card>
@@ -487,7 +518,7 @@ export default function LandingPage() {
             <div>
               <Link
                 href="/for-lenders"
-                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+                className="link-luxury text-primary hover:text-accent-ink inline-flex min-h-11 items-center gap-1.5 text-sm font-medium"
               >
                 <span>Lihat penjelasan untuk lembaga pembiayaan</span>
                 <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
@@ -582,19 +613,24 @@ export default function LandingPage() {
             {KEAMANAN_BUTIR.map((butir, idx) => (
               <li
                 key={butir.judul}
-                className="border-border bg-bg flex flex-col justify-between gap-3 rounded-md border p-5"
+                className="border-border bg-bg rounded-md border p-5"
               >
-                <span className="text-accent-ink font-mono text-xs font-medium">
-                  0{idx + 1}
-                </span>
-                <div className="space-y-1.5">
-                  <p className="text-ink text-base font-medium">
-                    {butir.judul}
-                  </p>
-                  <p className="text-ink-2 text-sm leading-relaxed">
-                    {butir.penjelasan}
-                  </p>
-                </div>
+                <Reveal
+                  delayMs={idx * 90}
+                  className="flex h-full flex-col justify-between gap-3"
+                >
+                  <span className="text-accent-ink font-mono text-xs font-medium">
+                    0{idx + 1}
+                  </span>
+                  <div className="space-y-1.5">
+                    <p className="text-ink text-base font-medium">
+                      {butir.judul}
+                    </p>
+                    <p className="text-ink-2 text-sm leading-relaxed">
+                      {butir.penjelasan}
+                    </p>
+                  </div>
+                </Reveal>
               </li>
             ))}
           </ul>
@@ -692,7 +728,7 @@ export default function LandingPage() {
           </div>
           <Link
             href="/sign-in"
-            className="border-accent/60 bg-surface text-primary hover:bg-accent-soft shadow-e1 duration-fast ease-standard inline-flex h-12 shrink-0 items-center justify-center rounded-md border px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="btn-luxury-sheen border-accent/60 bg-surface text-primary hover:bg-accent-soft shadow-e1 duration-fast ease-standard inline-flex h-12 shrink-0 items-center justify-center rounded-md border px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Coba prototype
           </Link>
