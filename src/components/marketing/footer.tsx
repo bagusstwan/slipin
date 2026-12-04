@@ -1,0 +1,110 @@
+import Link from "next/link";
+
+export function Footer() {
+  return (
+    <footer className="border-border bg-surface border-t">
+      <div className="mx-auto max-w-[1200px] px-4 py-12 sm:px-8">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-4">
+          <div className="space-y-3">
+            <h2 className="text-ink text-sm font-medium">Produk</h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/#cara-kerja"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Cara kerja
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/#keamanan"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Keamanan dan kendali
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/untuk-pembiayaan"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Untuk pembiayaan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/masuk"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Masuk prototype
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-ink text-sm font-medium">Perusahaan</h2>
+            <ul className="space-y-2 text-sm">
+              <li>
+                <Link
+                  href="/untuk-pembiayaan#model-kerja-sama"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Model kerja sama
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/pembiayaan"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Portal contoh pembiayaan
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/app"
+                  className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
+                >
+                  Ringkasan pekerja
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-ink text-sm font-medium">Hukum</h2>
+            <p className="text-ink-2 text-sm">
+              Prototype tugas kuliah tanpa entitas komersial. Tidak terhubung ke
+              Gojek, Grab, Maxim, atau lembaga keuangan mana pun.
+            </p>
+            <p className="text-sm">
+              <Link
+                href="/#keamanan"
+                className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center underline underline-offset-4 transition-colors sm:min-h-0"
+              >
+                Prinsip persetujuan data
+              </Link>
+            </p>
+          </div>
+
+          <div className="space-y-3">
+            <h2 className="text-ink text-sm font-medium">Kontak</h2>
+            <p className="text-ink-2 text-sm">
+              Tim penyusun Slipin (proyek mata kuliah Teknopreneur). Belum
+              menerima pengajuan kemitraan produksi.
+            </p>
+          </div>
+        </div>
+
+        <div className="border-border mt-10 border-t pt-6">
+          <p className="text-ink-2 text-xs">
+            Prototype untuk tugas kuliah Teknopreneur. Semua data adalah data
+            contoh.
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}
