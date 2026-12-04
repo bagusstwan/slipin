@@ -31,7 +31,7 @@ export function Header() {
     }
 
     showToast({
-      variant: "error",
+      variant: "neutral",
       title: "Halaman tidak ditemukan",
       description:
         "Coba ketik Ringkasan, Sumber Data, Biaya, Simulasi, Laporan, atau Privasi.",
