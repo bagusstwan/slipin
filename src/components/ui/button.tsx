@@ -111,20 +111,27 @@ export function Button(props: ButtonProps) {
       ...anchorProps
     } = props;
 
+    if (isDisabled) {
+      return (
+        <span
+          role="link"
+          aria-disabled="true"
+          aria-busy={loading || undefined}
+          className={classes}
+          {...anchorProps}
+        >
+          {iconContent}
+          <span>{children}</span>
+        </span>
+      );
+    }
+
     return (
       <Link
         ref={ref}
         href={href}
-        aria-disabled={isDisabled || undefined}
-        aria-busy={loading || undefined}
-        tabIndex={isDisabled ? -1 : tabIndex}
-        onClick={(event) => {
-          if (isDisabled) {
-            event.preventDefault();
-            return;
-          }
-          onClick?.(event);
-        }}
+        tabIndex={tabIndex}
+        onClick={onClick}
         className={classes}
         {...anchorProps}
       >
