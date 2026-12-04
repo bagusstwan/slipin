@@ -63,6 +63,8 @@ export function Button(props: ButtonProps) {
     disabled = false,
     className,
     children,
+    href,
+    ...rest
   } = props;
 
   const isDisabled = disabled || loading;
@@ -88,28 +90,11 @@ export function Button(props: ButtonProps) {
     </span>
   ) : null;
 
-  if (typeof props.href === "string") {
-    const {
-      href,
-      ref,
-      onClick,
-      tabIndex,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      variant: _variant,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      size: _size,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      leadingIcon: _leadingIcon,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      loading: _loading,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      disabled: _disabled,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      className: _className,
-      // eslint-disable-next-line @typescript-eslint/no-unused-vars
-      children: _children,
-      ...anchorProps
-    } = props;
+  if (typeof href === "string") {
+    const { ref, onClick, tabIndex, ...anchorProps } = rest as Omit<
+      ButtonAsLinkProps,
+      keyof ButtonBaseProps | "href"
+    >;
 
     if (isDisabled) {
       return (
@@ -144,24 +129,8 @@ export function Button(props: ButtonProps) {
   const {
     ref,
     type = "button",
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    href: _href,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    variant: _variant,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    size: _size,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    leadingIcon: _leadingIcon,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    loading: _loading,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    disabled: _disabled,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    className: _className,
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    children: _children,
     ...buttonProps
-  } = props;
+  } = rest as Omit<ButtonAsButtonProps, keyof ButtonBaseProps | "href">;
 
   return (
     <button
