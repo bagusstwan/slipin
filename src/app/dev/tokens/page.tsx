@@ -66,6 +66,13 @@ const SWATCH_GROUPS: SwatchGroup[] = [
         textClass: "text-ink",
         sample: "Garis batas penekanan",
       },
+      {
+        token: "--control-border",
+        hex: "#8A8678",
+        bgClass: "bg-control-border",
+        textClass: "text-ink",
+        sample: "Garis batas kontrol formulir",
+      },
     ],
   },
   {

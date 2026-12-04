@@ -26,7 +26,7 @@ export function Select({
         aria-invalid={isInvalid || undefined}
         className={cn(
           "bg-surface text-ink duration-fast ease-standard disabled:bg-surface-sunk disabled:text-ink-3 h-11 w-full appearance-none rounded-sm border pr-10 pl-3 text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60",
-          isInvalid ? "border-danger" : "border-border-strong",
+          isInvalid ? "border-danger" : "border-control-border",
           className
         )}
         {...props}

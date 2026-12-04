@@ -29,7 +29,7 @@ export function Input({
     <div
       className={cn(
         "bg-surface duration-fast ease-standard focus-within:outline-primary flex min-h-11 w-full items-center rounded-sm border transition-colors focus-within:outline-2 focus-within:outline-offset-2",
-        isInvalid ? "border-danger" : "border-border-strong",
+        isInvalid ? "border-danger" : "border-control-border",
         disabled && "bg-surface-sunk cursor-not-allowed opacity-60",
         className
       )}

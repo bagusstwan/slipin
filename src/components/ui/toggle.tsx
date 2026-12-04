@@ -67,7 +67,7 @@ export function Toggle({
           "duration-fast ease-standard relative inline-flex h-6 w-11 shrink-0 items-center rounded-lg border transition-colors",
           isChecked
             ? "border-primary bg-primary"
-            : "border-border-strong bg-surface-sunk"
+            : "border-control-border bg-surface-sunk"
         )}
       >
         <span
