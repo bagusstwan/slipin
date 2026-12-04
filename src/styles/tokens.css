@@ -1,44 +1,44 @@
 :root {
-  /* Netral hangat */
-  --bg: #fbf8f3;
+  /* Keluarga Ivory & turunan netral hangat */
+  --bg: #f8f5ef;
   --surface: #ffffff;
-  --surface-sunk: #f3eee4;
-  --border: #e4ddd0;
-  --border-strong: #c9bfae;
-  --control-border: #7d7567;
+  --surface-sunk: #efeae0;
+  --border: #e2dbd0;
+  --border-strong: #c9bfa9;
+  --control-border: #6f7785;
 
-  /* Teks */
-  --ink: #171a18;
-  --ink-2: #434945;
-  --ink-3: #5e635e;
+  /* Keluarga Midnight Navy untuk teks */
+  --ink: #0e1726;
+  --ink-2: #3a4354;
+  --ink-3: #576071;
   --ink-inverse: #ffffff;
 
-  /* Primer */
-  --primary: #0d6b57;
-  --primary-hover: #095243;
-  --primary-soft: #e3f2ec;
+  /* Primer (Midnight Navy) */
+  --primary: #0e1726;
+  --primary-hover: #1a2840;
+  --primary-soft: #e8ecf2;
 
-  /* Aksen (--accent hanya untuk isian, garis, ikon, grafik) */
-  --accent: #c26d1f;
-  --accent-soft: #fdf0e1;
-  --accent-ink: #8c4a0e;
+  /* Aksen (Champagne Gold — garis, ikon, isian grafik, teks besar di atas navy; teks beraksen di latar terang pakai --accent-ink) */
+  --accent: #b08d57;
+  --accent-soft: #f5efe4;
+  --accent-ink: #73562b;
 
-  /* Semantik (--warning hanya untuk isian, garis, ikon, grafik) */
-  --success: #16794b;
-  --success-soft: #e3f3ea;
-  --warning: #c26d1f;
-  --warning-soft: #fdf0e1;
-  --warning-ink: #8c4a0e;
-  --danger: #b8332a;
-  --danger-soft: #fce8e6;
-  --info: #265c8c;
-  --info-soft: #e5eff7;
+  /* Status fungsional (kejenuhan diredam agar serasi dengan palet tiga warna) */
+  --success: #2c6b4f;
+  --success-soft: #e7f0eb;
+  --warning: #b08d57;
+  --warning-soft: #f5efe4;
+  --warning-ink: #73562b;
+  --danger: #9e3b3b;
+  --danger-soft: #f6e8e8;
+  --info: #355678;
+  --info-soft: #e9eff5;
 
-  /* Seri grafik */
-  --chart-1: #0d6b57;
-  --chart-2: #c26d1f;
-  --chart-3: #646b66;
-  --chart-4: #265c8c;
+  /* Seri grafik (hanya keluarga Midnight Navy, Champagne Gold, dan turunan navy) */
+  --chart-1: #0e1726;
+  --chart-2: #b08d57;
+  --chart-3: #576071;
+  --chart-4: #354764;
 
   /* Spasi (grid 4 px), radius, elevasi */
   --space-unit: 4px;
@@ -46,14 +46,14 @@
   --radius-md: 10px;
   --radius-lg: 14px;
   --shadow-e1:
-    0 1px 2px rgba(23, 26, 24, 0.05), 0 4px 12px -2px rgba(23, 26, 24, 0.04);
+    0 1px 2px rgba(14, 23, 38, 0.05), 0 4px 12px -2px rgba(14, 23, 38, 0.04);
   --shadow-e2:
-    0 4px 10px -2px rgba(23, 26, 24, 0.06),
-    0 18px 40px -8px rgba(23, 26, 24, 0.12);
+    0 6px 16px -4px rgba(14, 23, 38, 0.08),
+    0 20px 44px -10px rgba(14, 23, 38, 0.14);
 
   /* Gerak */
-  --duration-fast: 120ms;
-  --duration-panel: 200ms;
-  --duration-slow: 320ms;
-  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 140ms;
+  --duration-panel: 240ms;
+  --duration-slow: 650ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
 }

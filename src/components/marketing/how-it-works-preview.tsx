@@ -46,7 +46,7 @@ export function StaticApprovalPreview({
 }) {
   return (
     <Card className="border-border-strong bg-surface shadow-e1 space-y-4 p-5 sm:p-6">
-      <div className="bg-primary-soft/60 border-border flex flex-wrap items-center justify-between gap-2 rounded-md border px-3.5 py-2.5">
+      <div className="bg-accent-soft/65 border-accent/30 flex flex-wrap items-center justify-between gap-2 rounded-md border px-3.5 py-2.5">
         <p className="text-ink text-sm font-medium">{lembaga}</p>
         <Badge tone="success">Aktif</Badge>
       </div>

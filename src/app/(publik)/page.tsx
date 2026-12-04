@@ -115,7 +115,7 @@ export default function LandingPage() {
           viewBox="0 0 1200 640"
           preserveAspectRatio="xMidYMid slice"
           fill="none"
-          className="text-border-strong/50 pointer-events-none absolute inset-0 h-full w-full"
+          className="text-accent/35 pointer-events-none absolute inset-0 h-full w-full"
         >
           <path
             d="M780 -40C780 180 940 340 1180 340"
@@ -150,12 +150,12 @@ export default function LandingPage() {
           />
         </svg>
 
-        <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
+        <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-10 px-4 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:gap-12 lg:py-28">
           <div className="reveal-up space-y-6 lg:col-span-6">
             <div className="flex items-center gap-3">
               <span
                 aria-hidden="true"
-                className="bg-accent inline-block h-0.5 w-6"
+                className="bg-accent inline-block h-px w-8"
               />
               <p className="text-ink-2 text-sm font-medium">
                 Untuk pengemudi dan kurir multi-platform
@@ -178,7 +178,7 @@ export default function LandingPage() {
               </Button>
               <Link
                 href="#cara-kerja"
-                className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
+                className="text-primary hover:text-accent-ink inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
               >
                 <span>Lihat contoh laporan</span>
                 <ArrowDown aria-hidden="true" size={16} strokeWidth={1.5} />
@@ -559,11 +559,11 @@ export default function LandingPage() {
       <section
         id="keamanan"
         aria-labelledby="heading-keamanan"
-        className="border-border bg-surface scroll-mt-20 border-t py-16 sm:py-20"
+        className="border-border bg-surface scroll-mt-20 border-t py-16 sm:py-24"
       >
         <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-10 px-4 sm:px-8 lg:grid-cols-12">
           <div className="space-y-4 lg:col-span-4">
-            <div className="bg-primary-soft text-primary inline-flex h-11 w-11 items-center justify-center rounded-md">
+            <div className="bg-accent-soft border-accent/35 text-accent-ink inline-flex h-11 w-11 items-center justify-center rounded-md border">
               <ShieldCheck aria-hidden="true" size={20} strokeWidth={1.5} />
             </div>
             <h2
@@ -584,7 +584,7 @@ export default function LandingPage() {
                 key={butir.judul}
                 className="border-border bg-bg flex flex-col justify-between gap-3 rounded-md border p-5"
               >
-                <span className="text-primary font-mono text-xs font-medium">
+                <span className="text-accent-ink font-mono text-xs font-medium">
                   0{idx + 1}
                 </span>
                 <div className="space-y-1.5">
@@ -645,13 +645,13 @@ export default function LandingPage() {
       {/* Blok 9: CTA penutup dengan latar beraksen satu hue & SVG geometris */}
       <section
         aria-labelledby="heading-cta-penutup"
-        className="from-primary to-primary-hover relative overflow-hidden bg-gradient-to-br text-white"
+        className="from-primary to-primary-hover border-accent/40 relative overflow-hidden border-t bg-gradient-to-br text-white"
       >
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 320"
           fill="none"
-          className="pointer-events-none absolute inset-0 h-full w-full text-white/10"
+          className="text-accent/25 pointer-events-none absolute inset-0 h-full w-full"
         >
           <circle
             cx="1040"
@@ -685,14 +685,14 @@ export default function LandingPage() {
             >
               Susun laporan pendapatan bersih Anda dalam lima menit.
             </h2>
-            <p className="measure text-bg text-sm sm:text-base">
+            <p className="measure text-accent-soft text-sm sm:text-base">
               Coba alur prototype dengan nomor ponsel simulasi dan data contoh
               Jun-Nov 2026.
             </p>
           </div>
           <Link
             href="/masuk"
-            className="bg-surface text-primary hover:bg-bg shadow-e1 duration-fast ease-standard inline-flex h-12 shrink-0 items-center justify-center rounded-md px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            className="border-accent/60 bg-surface text-primary hover:bg-accent-soft shadow-e1 duration-fast ease-standard inline-flex h-12 shrink-0 items-center justify-center rounded-md border px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Coba prototype
           </Link>

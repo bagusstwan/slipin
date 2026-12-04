@@ -42,25 +42,25 @@ export function ReportPreview() {
         {formatRupiah(rataBersih)} per bulan
       </p>
 
-      {/* Lapisan kertas belakang untuk kedalaman visual */}
+      {/* Lembar penyangga belakang untuk kedalaman */}
       <div
         aria-hidden="true"
-        className="border-border bg-surface-sunk pointer-events-none absolute inset-x-3 top-4 bottom-0 hidden rounded-lg border lg:block lg:-rotate-2"
+        className="border-border-strong bg-surface-sunk pointer-events-none absolute inset-x-3 top-4 bottom-0 hidden rounded-lg border lg:block lg:-rotate-2"
       />
 
-      {/* Bingkai perangkat bergaya jendela dokumen dengan rotasi ringan */}
+      {/* Bingkai perangkat bergaya jendela dokumen mewah */}
       <div
         aria-hidden="true"
         className="duration-slow ease-standard relative transition-transform motion-reduce:transform-none motion-reduce:transition-none lg:rotate-[1.25deg] lg:hover:rotate-0"
       >
         <div className="border-border-strong bg-surface shadow-e2 overflow-hidden rounded-lg border">
-          <div className="border-border bg-surface-sunk flex items-center justify-between border-b px-4 py-2.5">
+          <div className="border-accent/40 bg-primary flex items-center justify-between border-b px-4 py-3 text-white">
             <div className="flex items-center gap-1.5">
-              <span className="bg-border-strong h-2.5 w-2.5 rounded-lg" />
-              <span className="bg-border-strong h-2.5 w-2.5 rounded-lg" />
-              <span className="bg-border-strong h-2.5 w-2.5 rounded-lg" />
+              <span className="bg-accent h-2 w-2 rounded-lg" />
+              <span className="h-2 w-2 rounded-lg bg-white/30" />
+              <span className="h-2 w-2 rounded-lg bg-white/30" />
             </div>
-            <span className="text-ink-3 font-mono text-xs">
+            <span className="text-accent-soft font-mono text-xs">
               Pratinjau laporan · Bank Contoh
             </span>
           </div>
@@ -76,19 +76,19 @@ export function ReportPreview() {
               <StatusBadge status="Terverifikasi" />
             </div>
 
-            <div className="bg-primary-soft/60 border-border flex flex-wrap items-end justify-between gap-4 rounded-md border p-4">
+            <div className="bg-accent-soft/60 border-accent/35 flex flex-wrap items-end justify-between gap-4 rounded-md border p-4">
               <div>
                 <p className="text-ink-2 text-xs font-medium">
                   Pendapatan bersih rata-rata
                 </p>
                 <p
                   data-test="preview-avg-net"
-                  className="text-ink mt-1 font-mono text-3xl font-medium tabular-nums sm:text-4xl"
+                  className="text-ink mt-1 font-serif text-3xl font-semibold tabular-nums sm:text-4xl"
                 >
                   {formatRupiah(rataBersih)}
                 </p>
               </div>
-              <p className="text-primary font-mono text-xs font-medium">
+              <p className="text-accent-ink font-mono text-xs font-medium">
                 per bulan
               </p>
             </div>
