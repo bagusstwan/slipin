@@ -14,7 +14,7 @@ export default function SignInPage() {
   return (
     <div
       data-theme="luxury-dark"
-      className="bg-bg text-ink relative grid min-h-dvh grid-cols-1 lg:grid-cols-12 lg:grid-rows-[auto_1fr]"
+      className="bg-bg text-ink relative grid min-h-dvh grid-cols-1 grid-rows-[auto_1fr] lg:grid-cols-12"
     >
       <GrainOverlay />
       <SkipLink />

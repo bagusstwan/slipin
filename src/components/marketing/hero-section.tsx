@@ -64,7 +64,7 @@ export function HeroSection() {
             aria-hidden="true"
             className="bg-accent/15 pointer-events-none absolute -top-10 -right-12 h-72 w-72 rounded-[999px] blur-3xl"
           />
-          <div className="lg:w-[138%] xl:w-[146%]">
+          <div className="lg:w-[106%] xl:w-[114%]">
             <ReportPreview />
           </div>
         </div>

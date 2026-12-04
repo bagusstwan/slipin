@@ -112,12 +112,20 @@ export function CountUpText({
   }, [decimals, durationMs, finalText, format, prefix, suffix, value]);
 
   return (
-    <span
-      ref={spanRef}
-      data-test={dataTest}
-      className={cn("tabular-nums", className)}
-    >
-      {finalText}
+    <span className={cn("inline-grid tabular-nums", className)}>
+      <span
+        aria-hidden="true"
+        className="invisible col-start-1 row-start-1 select-none"
+      >
+        {finalText}
+      </span>
+      <span
+        ref={spanRef}
+        data-test={dataTest}
+        className="col-start-1 row-start-1"
+      >
+        {finalText}
+      </span>
     </span>
   );
 }
