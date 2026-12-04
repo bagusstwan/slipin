@@ -63,6 +63,28 @@ export function DialogShell({
     }
   }, [open]);
 
+  useEffect(() => {
+    if (!open) {
+      return;
+    }
+    const root = document.documentElement;
+    const prevOverflow = root.style.overflow;
+    const prevPaddingRight = root.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - root.clientWidth;
+
+    root.style.overflow = "hidden";
+    if (scrollbarWidth > 0) {
+      const currentPaddingRight =
+        Number.parseFloat(getComputedStyle(root).paddingRight) || 0;
+      root.style.paddingRight = `${currentPaddingRight + scrollbarWidth}px`;
+    }
+
+    return () => {
+      root.style.overflow = prevOverflow;
+      root.style.paddingRight = prevPaddingRight;
+    };
+  }, [open]);
+
   function handleBackdropClick(event: MouseEvent<HTMLDialogElement>) {
     if (event.target === dialogRef.current) {
       onClose();
