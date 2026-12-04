@@ -1,7 +1,14 @@
 import { Reveal } from "@/components/motion";
 import { Badge, Card } from "@/components/ui";
-import { DAFTAR_PIHAK_AKSES, HASIL_BACA_OCR } from "@/data";
+import {
+  BIAYA_BULANAN,
+  DAFTAR_PIHAK_AKSES,
+  HASIL_BACA_OCR,
+  PENDAPATAN_BULANAN,
+} from "@/data";
 import { formatRupiah, formatTanggal } from "@/lib/format";
+import { hitungBersih } from "@/lib/income";
+import { MiniSparkline } from "./charts";
 import {
   StaticApprovalPreview,
   StaticDropzonePreview,
@@ -33,6 +40,9 @@ function StepOutlineNumber({ num }: { num: string }) {
 export function BentoHowItWorks() {
   const ocrContoh = HASIL_BACA_OCR.slice(0, 3);
   const aksesContoh = DAFTAR_PIHAK_AKSES[0];
+  const bersihSeries = PENDAPATAN_BULANAN.map((p, i) =>
+    hitungBersih(p, BIAYA_BULANAN[i])
+  );
 
   return (
     <section
@@ -105,6 +115,12 @@ export function BentoHowItWorks() {
                   Periksa angka yang terbaca dan kurangi biaya bensin, servis,
                   serta cicilan kendaraan agar terlihat penghasilan bersih Anda.
                 </p>
+              </div>
+              <div className="border-border relative z-10 flex items-center justify-between gap-4 border-t pt-3">
+                <span className="text-ink-3 text-xs">
+                  Ringkasan tren bersih 6 bulan terakhir
+                </span>
+                <MiniSparkline values={bersihSeries} />
               </div>
               <div className="relative z-10">
                 <Card className="bg-surface-sunk/80 border-border overflow-x-auto p-0 shadow-none">

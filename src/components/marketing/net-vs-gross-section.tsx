@@ -2,6 +2,7 @@ import { CountUpText, Reveal } from "@/components/motion";
 import { BIAYA_BULANAN, PENDAPATAN_BULANAN } from "@/data";
 import { formatBulan, formatRupiah } from "@/lib/format";
 import { hitungBersih, hitungKotor, totalBiaya } from "@/lib/income";
+import { NetVsGrossBars } from "./charts";
 
 export function NetVsGrossSection() {
   const pendapatanNov = PENDAPATAN_BULANAN[PENDAPATAN_BULANAN.length - 1];
@@ -80,6 +81,10 @@ export function NetVsGrossSection() {
                   prefix="-"
                   className="text-danger font-mono text-xl font-medium whitespace-nowrap sm:text-2xl"
                 />
+              </div>
+
+              <div className="border-border border-b p-5 sm:px-8 sm:py-6">
+                <NetVsGrossBars />
               </div>
 
               <div className="relative grid grid-cols-1 lg:grid-cols-12">

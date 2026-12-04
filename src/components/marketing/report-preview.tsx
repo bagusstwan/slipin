@@ -1,21 +1,11 @@
 "use client";
 
-import {
-  StackedBarChart,
-  type StackedBarDatum,
-  type StackedBarSeries,
-} from "@/components/charts";
 import { CountUpText, HeroTiltFrame } from "@/components/motion";
 import { StatusBadge } from "@/components/ui";
 import { BIAYA_BULANAN, KONSISTENSI_PEKERJA, PENDAPATAN_BULANAN } from "@/data";
 import { formatRentangBulan, formatRupiah } from "@/lib/format";
 import { hitungBersih, rataRata, totalBiaya } from "@/lib/income";
-
-const PREVIEW_SERIES: readonly StackedBarSeries[] = [
-  { id: "gojek", label: "Gojek", color: "var(--chart-1)" },
-  { id: "grab", label: "Grab", color: "var(--chart-2)" },
-  { id: "maxim", label: "Maxim", color: "var(--chart-3)" },
-];
+import { IncomeTrendChart } from "./charts";
 
 export function ReportPreview() {
   const bersihList = PENDAPATAN_BULANAN.map((p, index) =>
@@ -27,15 +17,6 @@ export function ReportPreview() {
     PENDAPATAN_BULANAN[PENDAPATAN_BULANAN.length - 1].bulan
   );
 
-  const chartData: StackedBarDatum[] = PENDAPATAN_BULANAN.map((item) => ({
-    bulan: item.bulan,
-    values: {
-      gojek: item.gojek,
-      grab: item.grab,
-      maxim: item.maxim,
-    },
-  }));
-
   return (
     <div data-test="report-preview" className="relative pb-6 lg:pb-8">
       <p className="sr-only">
@@ -44,10 +25,7 @@ export function ReportPreview() {
       </p>
 
       <HeroTiltFrame>
-        <div
-          aria-hidden="true"
-          className="luxury-card overflow-hidden p-5 backdrop-blur-md sm:p-7"
-        >
+        <div className="luxury-card overflow-hidden p-5 backdrop-blur-md sm:p-7">
           <div className="border-border flex flex-wrap items-center justify-between gap-3 border-b pb-4">
             <div>
               <p className="text-ink-2 text-xs font-medium">
@@ -76,15 +54,7 @@ export function ReportPreview() {
             </p>
           </div>
 
-          <div style={{ height: 220 }}>
-            <StackedBarChart
-              data={chartData}
-              series={PREVIEW_SERIES}
-              lineOverlay={bersihList}
-              height={220}
-              ariaLabel={`Pratinjau grafik batang pendapatan ${periode}`}
-            />
-          </div>
+          <IncomeTrendChart height={220} />
         </div>
       </HeroTiltFrame>
 
