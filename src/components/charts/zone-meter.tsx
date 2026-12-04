@@ -1,0 +1,169 @@
+"use client";
+
+import { AlertCircle, AlertTriangle, CheckCircle2 } from "lucide-react";
+import { useRef, type ReactNode } from "react";
+import type { ZonaCicilan } from "@/data/types";
+import { cn } from "@/lib/cn";
+import { formatPersen } from "@/lib/format";
+import { zonaCicilan } from "@/lib/installment";
+import { useElementWidth, useRevealOnce } from "./chart-frame";
+
+export interface ZoneMeterProps {
+  ratio: number;
+  ariaLabel?: string;
+  className?: string;
+}
+
+interface ZoneMeta {
+  label: "Aman" | "Waspada" | "Berisiko";
+  badgeClass: string;
+  summary: string;
+  icon: ReactNode;
+}
+
+const ZONE_META: Record<ZonaCicilan, ZoneMeta> = {
+  aman: {
+    label: "Aman",
+    badgeClass: "border-success bg-success-soft text-success",
+    summary: "Cicilan berada di dalam batas aman 30% pendapatan bersih.",
+    icon: <CheckCircle2 aria-hidden="true" size={16} strokeWidth={1.5} />,
+  },
+  waspada: {
+    label: "Waspada",
+    badgeClass: "border-warning-ink bg-warning-soft text-warning-ink",
+    summary:
+      "Cicilan berada di rentang 30% hingga 40%, ruang cadangan mulai sempit.",
+    icon: <AlertTriangle aria-hidden="true" size={16} strokeWidth={1.5} />,
+  },
+  berisiko: {
+    label: "Berisiko",
+    badgeClass: "border-danger bg-danger-soft text-danger",
+    summary: "Cicilan melampaui 40% pendapatan bersih.",
+    icon: <AlertCircle aria-hidden="true" size={16} strokeWidth={1.5} />,
+  },
+};
+
+const MAX_DISPLAY_RATIO = 0.6;
+
+export function ZoneMeter({
+  ratio,
+  ariaLabel = "Rasio cicilan terhadap pendapatan bersih",
+  className,
+}: ZoneMeterProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const width = useElementWidth(containerRef);
+  const { revealed, reducedMotion } = useRevealOnce(containerRef, width > 0);
+
+  const safeRatio = Number.isFinite(ratio) ? Math.max(0, ratio) : 0;
+  const clampedRatio = Math.min(safeRatio, MAX_DISPLAY_RATIO);
+  const targetPercent = (clampedRatio / MAX_DISPLAY_RATIO) * 100;
+  const currentPercent = revealed ? targetPercent : 0;
+
+  const zone = zonaCicilan(safeRatio);
+  const meta = ZONE_META[zone];
+
+  const percentValue = Number((safeRatio * 100).toFixed(1));
+  const formattedPercent = formatPersen(safeRatio, 1);
+  const valueText = `${percentValue.toFixed(1).replace(".", ",")} persen, zona ${meta.label}`;
+
+  const valueTranslateX =
+    currentPercent <= 8 ? "0%" : currentPercent >= 92 ? "-100%" : "-50%";
+
+  return (
+    <div
+      ref={containerRef}
+      role="meter"
+      aria-label={ariaLabel}
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={percentValue}
+      aria-valuetext={valueText}
+      className={cn("w-full", className)}
+    >
+      <div className="pt-8">
+        <div className="relative">
+          {/* Marker label + small downward triangle above track */}
+          <div
+            data-zone-value="true"
+            className="pointer-events-none absolute -top-7 whitespace-nowrap"
+            style={{
+              left: `${currentPercent}%`,
+              transform: `translateX(${valueTranslateX})`,
+              transition: reducedMotion
+                ? "none"
+                : "left var(--duration-slow) var(--ease-standard)",
+            }}
+          >
+            <span className="text-ink font-mono text-xs font-medium tabular-nums">
+              {formattedPercent}
+            </span>
+          </div>
+
+          <div
+            data-zone-marker="true"
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-2 z-10 flex -translate-x-1/2 flex-col items-center"
+            style={{
+              left: `${currentPercent}%`,
+              transition: reducedMotion
+                ? "none"
+                : "left var(--duration-slow) var(--ease-standard)",
+            }}
+          >
+            <svg width={10} height={6} viewBox="0 0 10 6" className="block">
+              <polygon points="0,0 10,0 5,6" fill="var(--ink)" />
+            </svg>
+            <span className="bg-ink block h-3.5 w-0.5" />
+          </div>
+
+          {/* 12px flat horizontal bar with three zones */}
+          <div
+            data-zone-track="true"
+            aria-hidden="true"
+            className="border-control-border relative flex h-3 w-full overflow-hidden rounded-sm border"
+          >
+            <div className="bg-success-soft h-full w-1/2" />
+            <div className="bg-ink-3 h-full w-px shrink-0" />
+            <div className="bg-warning-soft h-full flex-1" />
+            <div className="bg-ink-3 h-full w-px shrink-0" />
+            <div className="bg-danger-soft h-full w-1/3" />
+          </div>
+
+          {/* Threshold marks below track */}
+          <div aria-hidden="true" className="relative mt-2 h-4">
+            <span className="text-ink-3 absolute left-1/2 -translate-x-1/2 font-mono text-xs tabular-nums">
+              30%
+            </span>
+            <span className="text-ink-3 absolute left-2/3 -translate-x-1/2 font-mono text-xs tabular-nums">
+              40%
+            </span>
+          </div>
+
+          {/* Zone names below thresholds */}
+          <div
+            aria-hidden="true"
+            className="text-ink-2 mt-1 grid grid-cols-[3fr_1fr_2fr] text-xs font-medium"
+          >
+            <span className="text-center">Aman</span>
+            <span className="text-center">Waspada</span>
+            <span className="text-center">Berisiko</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Active zone result statement with icon + text */}
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        <span
+          className={cn(
+            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium",
+            meta.badgeClass
+          )}
+        >
+          {meta.icon}
+          <span>{meta.label}</span>
+        </span>
+        <span className="text-ink-2 text-sm">{meta.summary}</span>
+      </div>
+    </div>
+  );
+}
