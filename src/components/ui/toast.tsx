@@ -158,7 +158,8 @@ export function ToastProvider({ children }: ToastProviderProps) {
         aria-live="polite"
         aria-atomic="false"
         aria-label="Notifikasi"
-        className="pointer-events-none fixed inset-x-0 bottom-4 z-50 mx-auto flex w-full max-w-md flex-col gap-2 px-4"
+        style={{ bottom: "calc(var(--offset-bawah, 0px) + 1rem)" }}
+        className="pointer-events-none fixed inset-x-0 z-50 mx-auto flex w-full max-w-md flex-col gap-2 px-4"
       >
         {toasts.map((item) => (
           <ToastCard key={item.id} item={item} onDismiss={dismissToast} />
