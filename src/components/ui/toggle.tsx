@@ -72,8 +72,8 @@ export function Toggle({
       >
         <span
           className={cn(
-            "shadow-e1 duration-fast ease-standard inline-block h-4 w-4 rounded-lg bg-white transition-transform",
-            isChecked ? "translate-x-6" : "translate-x-1"
+            "shadow-e1 duration-fast ease-standard inline-block h-4 w-4 rounded-lg transition-[transform,background-color]",
+            isChecked ? "translate-x-6 bg-white" : "bg-ink-3 translate-x-0.5"
           )}
         />
       </span>
