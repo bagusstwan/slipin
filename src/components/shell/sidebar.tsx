@@ -81,10 +81,7 @@ export function Sidebar() {
         <button
           type="button"
           aria-expanded={!collapsed}
-          aria-label={
-            collapsed ? "Perluas navigasi samping" : "Ciutkan navigasi samping"
-          }
-          title={collapsed ? "Perluas menu" : "Ciutkan menu"}
+          aria-label="Navigasi samping"
           onClick={() => setCollapsedStorage(!collapsed)}
           className="text-ink-2 duration-fast ease-standard hover:bg-surface-sunk hover:text-ink inline-flex min-h-11 min-w-11 items-center justify-center rounded-md transition-colors"
         >
