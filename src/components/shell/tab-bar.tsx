@@ -44,9 +44,9 @@ export function TabBar() {
   return (
     <nav
       aria-label="Navigasi bawah"
-      className="border-border bg-surface fixed inset-x-0 bottom-0 z-30 border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
+      className="border-border bg-surface fixed inset-x-0 bottom-0 z-30 h-[calc(4rem+env(safe-area-inset-bottom))] border-t pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <div className="mx-auto grid h-16 max-w-lg grid-cols-[1fr_1fr_1.15fr_1fr_1fr] items-center gap-1 px-2">
+      <div className="mx-auto grid h-full max-w-lg grid-cols-[1fr_1fr_1.15fr_1fr_1fr] items-center gap-1 px-2">
         {LEFT_TABS.map(renderTabLink)}
 
         <div className="flex justify-center">
