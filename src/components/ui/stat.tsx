@@ -57,7 +57,6 @@ export function Stat({
         role="status"
         className={cn(
           "border-border bg-surface shadow-e1 rounded-md border p-4 sm:p-6",
-          isPrimary && "border-l-primary border-l-4",
           className
         )}
         {...props}
@@ -89,7 +88,6 @@ export function Stat({
       ref={ref}
       className={cn(
         "border-border bg-surface shadow-e1 rounded-md border p-4 sm:p-6",
-        isPrimary && "border-l-primary border-l-4",
         className
       )}
       {...props}

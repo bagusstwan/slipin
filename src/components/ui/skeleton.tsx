@@ -57,7 +57,6 @@ export function SkeletonStat({
       role="status"
       className={cn(
         "border-border bg-surface shadow-e1 rounded-md border p-4 sm:p-6",
-        isPrimary && "border-l-primary border-l-4",
         className
       )}
       {...props}
