@@ -64,7 +64,7 @@ export default function UntukPembiayaanPage() {
             </p>
           </div>
           <div>
-            <Button href="/pembiayaan" variant="primary" size="lg">
+            <Button href="/lender" variant="primary" size="lg">
               Buka portal contoh
             </Button>
           </div>
@@ -184,7 +184,7 @@ export default function UntukPembiayaanPage() {
 
       {/* Model kerja sama (tanpa nominal harga) */}
       <section
-        id="model-kerja-sama"
+        id="business-model"
         data-test="model-kerja-sama"
         aria-labelledby="heading-model-kerja-sama"
         className="border-border bg-surface-sunk scroll-mt-20 border-y py-16 sm:py-20"
@@ -264,7 +264,7 @@ export default function UntukPembiayaanPage() {
             </p>
           </div>
 
-          <Button href="/pembiayaan" variant="primary" size="lg">
+          <Button href="/lender" variant="primary" size="lg">
             Buka portal contoh
           </Button>
         </div>

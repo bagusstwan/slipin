@@ -46,5 +46,5 @@ export function maskPonsel(input: string): string {
 }
 
 export function tujuanSetelahMasuk(peran: PeranMasuk): string {
-  return peran === "pemberi-pembiayaan" ? "/pembiayaan" : "/app";
+  return peran === "pemberi-pembiayaan" ? "/lender" : "/app";
 }

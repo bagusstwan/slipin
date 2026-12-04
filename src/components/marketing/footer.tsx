@@ -24,7 +24,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/#cara-kerja"
+                  href="/#how-it-works"
                   className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
                 >
                   Cara kerja
@@ -32,7 +32,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/#keamanan"
+                  href="/#security"
                   className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
                 >
                   Keamanan dan kendali
@@ -40,7 +40,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/untuk-pembiayaan"
+                  href="/for-lenders"
                   className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
                 >
                   Untuk pembiayaan
@@ -48,7 +48,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/masuk"
+                  href="/sign-in"
                   className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
                 >
                   Masuk prototype
@@ -62,7 +62,7 @@ export function Footer() {
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
-                  href="/untuk-pembiayaan#model-kerja-sama"
+                  href="/for-lenders#business-model"
                   className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
                 >
                   Model kerja sama
@@ -70,7 +70,7 @@ export function Footer() {
               </li>
               <li>
                 <Link
-                  href="/pembiayaan"
+                  href="/lender"
                   className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center transition-colors sm:min-h-0"
                 >
                   Portal contoh pembiayaan
@@ -95,7 +95,7 @@ export function Footer() {
             </p>
             <p className="text-sm">
               <Link
-                href="/#keamanan"
+                href="/#security"
                 className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center underline underline-offset-4 transition-colors sm:min-h-0"
               >
                 Prinsip persetujuan data

@@ -173,11 +173,11 @@ export default function LandingPage() {
             </p>
 
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <Button href="/masuk" variant="primary" size="lg">
+              <Button href="/sign-in" variant="primary" size="lg">
                 Coba prototype
               </Button>
               <Link
-                href="#cara-kerja"
+                href="#how-it-works"
                 className="text-primary hover:text-accent-ink inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
               >
                 <span>Lihat contoh laporan</span>
@@ -201,7 +201,7 @@ export default function LandingPage() {
 
       {/* Blok 4: Cara kerja (ritme bervariasi dalam 3 langkah) */}
       <section
-        id="cara-kerja"
+        id="how-it-works"
         aria-labelledby="heading-cara-kerja"
         className="scroll-mt-20 py-16 sm:py-20"
       >
@@ -486,7 +486,7 @@ export default function LandingPage() {
             </div>
             <div>
               <Link
-                href="/untuk-pembiayaan"
+                href="/for-lenders"
                 className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center gap-1.5 text-sm font-medium underline underline-offset-4"
               >
                 <span>Lihat penjelasan untuk lembaga pembiayaan</span>
@@ -557,7 +557,7 @@ export default function LandingPage() {
 
       {/* Blok 7: Keamanan dan kendali */}
       <section
-        id="keamanan"
+        id="security"
         aria-labelledby="heading-keamanan"
         className="border-border bg-surface scroll-mt-20 border-t py-16 sm:py-24"
       >
@@ -691,7 +691,7 @@ export default function LandingPage() {
             </p>
           </div>
           <Link
-            href="/masuk"
+            href="/sign-in"
             className="border-accent/60 bg-surface text-primary hover:bg-accent-soft shadow-e1 duration-fast ease-standard inline-flex h-12 shrink-0 items-center justify-center rounded-md border px-6 text-base font-medium whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
           >
             Coba prototype

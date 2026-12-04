@@ -154,7 +154,7 @@ export default function MasukPage() {
                       — tinjau berkas pemohon contoh
                     </span>
                     <span className="text-accent-ink shrink-0 font-mono text-xs">
-                      /pembiayaan
+                      /lender
                     </span>
                   </li>
                 </ul>

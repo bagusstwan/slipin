@@ -55,6 +55,6 @@ describe("maskPonsel & konstanta OTP", () => {
   it("menyediakan kode OTP prototype tetap dan rute tujuan tiap peran", () => {
     expect(KODE_OTP_PROTOTYPE).toBe("123456");
     expect(tujuanSetelahMasuk("pekerja")).toBe("/app");
-    expect(tujuanSetelahMasuk("pemberi-pembiayaan")).toBe("/pembiayaan");
+    expect(tujuanSetelahMasuk("pemberi-pembiayaan")).toBe("/lender");
   });
 });

@@ -12,23 +12,23 @@ describe("isNavActive", () => {
     expect(isNavActive("/app/", "/app")).toBe(true);
   });
 
-  it("tidak mengaktifkan /app ketika berada di /app/biaya atau sub-rute lain", () => {
-    expect(isNavActive("/app/biaya", "/app")).toBe(false);
-    expect(isNavActive("/app/sumber", "/app")).toBe(false);
-    expect(isNavActive("/app/privasi", "/app")).toBe(false);
+  it("tidak mengaktifkan /app ketika berada di /app/expenses atau sub-rute lain", () => {
+    expect(isNavActive("/app/expenses", "/app")).toBe(false);
+    expect(isNavActive("/app/sources", "/app")).toBe(false);
+    expect(isNavActive("/app/privacy", "/app")).toBe(false);
   });
 
   it("mengaktifkan item menu saat pathname sama persis atau berawalan prefix anak", () => {
-    expect(isNavActive("/app/simulasi", "/app/simulasi")).toBe(true);
-    expect(isNavActive("/app/simulasi/detail", "/app/simulasi")).toBe(true);
-    expect(isNavActive("/app/laporan/cetak", "/app/laporan")).toBe(true);
-    expect(isNavActive("/app/laporan-lain", "/app/laporan")).toBe(false);
+    expect(isNavActive("/app/simulation", "/app/simulation")).toBe(true);
+    expect(isNavActive("/app/simulation/detail", "/app/simulation")).toBe(true);
+    expect(isNavActive("/app/reports/print", "/app/reports")).toBe(true);
+    expect(isNavActive("/app/reports-other", "/app/reports")).toBe(false);
   });
 
   it("tidak mengaktifkan menu pekerja pada rute asing", () => {
     for (const item of PEKERJA_NAV_ITEMS) {
-      expect(isNavActive("/pembiayaan", item.href)).toBe(false);
-      expect(isNavActive("/masuk", item.href)).toBe(false);
+      expect(isNavActive("/lender", item.href)).toBe(false);
+      expect(isNavActive("/sign-in", item.href)).toBe(false);
     }
   });
 });
@@ -36,24 +36,24 @@ describe("isNavActive", () => {
 describe("judulHalaman", () => {
   it("mengembalikan judul sesuai tiap menu pekerja", () => {
     expect(judulHalaman("/app")).toBe("Ringkasan");
-    expect(judulHalaman("/app/sumber")).toBe("Sumber Data");
-    expect(judulHalaman("/app/biaya")).toBe("Biaya");
-    expect(judulHalaman("/app/simulasi")).toBe("Simulasi");
-    expect(judulHalaman("/app/laporan")).toBe("Laporan");
-    expect(judulHalaman("/app/privasi")).toBe("Privasi");
-    expect(judulHalaman("/app/simulasi/baru")).toBe("Simulasi");
+    expect(judulHalaman("/app/sources")).toBe("Sumber Data");
+    expect(judulHalaman("/app/expenses")).toBe("Biaya");
+    expect(judulHalaman("/app/simulation")).toBe("Simulasi");
+    expect(judulHalaman("/app/reports")).toBe("Laporan");
+    expect(judulHalaman("/app/privacy")).toBe("Privasi");
+    expect(judulHalaman("/app/simulation/baru")).toBe("Simulasi");
   });
 
   it("mengembalikan judul default untuk rute yang tidak dikenal", () => {
-    expect(judulHalaman("/pembiayaan")).toBe("Slipin");
-    expect(judulHalaman("/tidak-ada")).toBe("Slipin");
+    expect(judulHalaman("/lender")).toBe("Slipin");
+    expect(judulHalaman("/not-found")).toBe("Slipin");
   });
 });
 
 describe("findNavByQuery", () => {
   it("menemukan halaman yang cocok dan mengembalikan undefined bila kosong atau tidak cocok", () => {
-    expect(findNavByQuery("simulasi")?.href).toBe("/app/simulasi");
-    expect(findNavByQuery("  SUMBER  ")?.href).toBe("/app/sumber");
+    expect(findNavByQuery("simulasi")?.href).toBe("/app/simulation");
+    expect(findNavByQuery("  SUMBER  ")?.href).toBe("/app/sources");
     expect(findNavByQuery("zzz")).toBeUndefined();
     expect(findNavByQuery("   ")).toBeUndefined();
   });

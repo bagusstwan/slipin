@@ -62,7 +62,7 @@ export function ProfileMenu({ pekerja }: ProfileMenuProps) {
   }
 
   const initials = getInitials(pekerja.nama);
-  const isPrivasiActive = isNavActive(pathname, "/app/privasi");
+  const isPrivasiActive = isNavActive(pathname, "/app/privacy");
 
   return (
     <div
@@ -98,7 +98,7 @@ export function ProfileMenu({ pekerja }: ProfileMenuProps) {
           <ul className="mt-1 space-y-1">
             <li>
               <Link
-                href="/app/privasi"
+                href="/app/privacy"
                 aria-current={isPrivasiActive ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={cn(
@@ -113,7 +113,7 @@ export function ProfileMenu({ pekerja }: ProfileMenuProps) {
             </li>
             <li>
               <Link
-                href="/pembiayaan"
+                href="/lender"
                 onClick={() => setOpen(false)}
                 className="text-ink-2 duration-fast ease-standard hover:bg-bg hover:text-ink flex min-h-11 items-center rounded-md px-3 text-sm transition-colors"
               >
@@ -122,7 +122,7 @@ export function ProfileMenu({ pekerja }: ProfileMenuProps) {
             </li>
             <li>
               <Link
-                href="/masuk"
+                href="/sign-in"
                 onClick={() => setOpen(false)}
                 className="text-ink-2 duration-fast ease-standard hover:bg-bg hover:text-ink flex min-h-11 items-center rounded-md px-3 text-sm transition-colors"
               >

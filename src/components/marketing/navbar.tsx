@@ -8,9 +8,9 @@ import { Button } from "@/components/ui";
 import { SlipinMark } from "./brand-mark";
 
 const PUBLIC_NAV_LINKS = [
-  { label: "Cara kerja", href: "/#cara-kerja" },
-  { label: "Untuk pembiayaan", href: "/untuk-pembiayaan" },
-  { label: "Keamanan", href: "/#keamanan" },
+  { label: "Cara kerja", href: "/#how-it-works" },
+  { label: "Untuk pembiayaan", href: "/for-lenders" },
+  { label: "Keamanan", href: "/#security" },
 ] as const;
 
 export function Navbar() {
@@ -75,12 +75,12 @@ export function Navbar() {
 
         <div className="hidden items-center gap-4 md:flex">
           <Link
-            href="/masuk"
+            href="/sign-in"
             className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium transition-colors"
           >
             Masuk
           </Link>
-          <Button href="/masuk" variant="primary" size="md">
+          <Button href="/sign-in" variant="primary" size="md">
             Coba prototype
           </Button>
         </div>
@@ -122,7 +122,7 @@ export function Navbar() {
 
           <div className="border-border mt-4 flex flex-col gap-2 border-t pt-4">
             <Button
-              href="/masuk"
+              href="/sign-in"
               variant="secondary"
               size="md"
               onClick={() => setOpen(false)}
@@ -131,7 +131,7 @@ export function Navbar() {
               Masuk
             </Button>
             <Button
-              href="/masuk"
+              href="/sign-in"
               variant="primary"
               size="md"
               onClick={() => setOpen(false)}
