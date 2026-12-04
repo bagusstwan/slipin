@@ -289,34 +289,36 @@ export function DataTable<T>({
         </table>
       </div>
 
-      <nav
-        aria-label="Paginasi tabel"
-        className="mt-4 flex flex-wrap items-center justify-between gap-3"
-      >
-        <p className="text-ink-2 text-sm tabular-nums">
-          Menampilkan {startIndex + 1}-{endIndex} dari {sortedData.length}
-        </p>
-        <div className="flex items-center gap-2">
-          <Button
-            ref={prevButtonRef}
-            variant="secondary"
-            size="md"
-            disabled={isFirstPage}
-            onClick={handlePrevPage}
-          >
-            Sebelumnya
-          </Button>
-          <Button
-            ref={nextButtonRef}
-            variant="secondary"
-            size="md"
-            disabled={isLastPage}
-            onClick={handleNextPage}
-          >
-            Berikutnya
-          </Button>
-        </div>
-      </nav>
+      {totalPages > 1 ? (
+        <nav
+          aria-label="Paginasi tabel"
+          className="mt-4 flex flex-wrap items-center justify-between gap-3"
+        >
+          <p className="text-ink-2 text-sm tabular-nums">
+            Menampilkan {startIndex + 1}-{endIndex} dari {sortedData.length}
+          </p>
+          <div className="flex items-center gap-2">
+            <Button
+              ref={prevButtonRef}
+              variant="secondary"
+              size="md"
+              disabled={isFirstPage}
+              onClick={handlePrevPage}
+            >
+              Sebelumnya
+            </Button>
+            <Button
+              ref={nextButtonRef}
+              variant="secondary"
+              size="md"
+              disabled={isLastPage}
+              onClick={handleNextPage}
+            >
+              Berikutnya
+            </Button>
+          </div>
+        </nav>
+      ) : null}
     </div>
   );
 }
