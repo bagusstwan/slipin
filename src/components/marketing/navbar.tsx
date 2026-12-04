@@ -61,13 +61,13 @@ export function Navbar() {
       ref={containerRef}
       onKeyDown={handleKeyDown}
       data-scrolled={scrolled ? "true" : "false"}
-      className="border-border bg-surface sticky top-0 z-30 border-b"
+      className="sticky top-0 z-30 bg-transparent"
     >
-      {/* Lapisan elevasi scroll bertransisi opacity murni tanpa melompatkan tata letak */}
+      {/* Lapisan kaca gelap bertransisi opacity murni tanpa melompatkan tata letak */}
       <div
         aria-hidden="true"
         className={cn(
-          "border-accent/35 shadow-e1 duration-panel ease-standard pointer-events-none absolute inset-0 border-b transition-opacity motion-reduce:transition-none",
+          "border-border bg-surface/85 shadow-e1 duration-panel ease-standard pointer-events-none absolute inset-0 border-b backdrop-blur-md transition-opacity motion-reduce:transition-none",
           scrolled ? "opacity-100" : "opacity-0"
         )}
       />
@@ -128,7 +128,7 @@ export function Navbar() {
       {open ? (
         <div
           id={menuId}
-          className="border-border bg-surface relative border-t px-4 py-4 md:hidden"
+          className="border-border bg-surface/95 relative border-t px-4 py-4 backdrop-blur-md md:hidden"
         >
           <nav aria-label="Menu seluler" className="flex flex-col gap-1">
             {PUBLIC_NAV_LINKS.map((item) => (

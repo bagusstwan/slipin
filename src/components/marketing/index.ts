@@ -8,6 +8,7 @@ export {
   StaticApprovalPreview,
   StaticDropzonePreview,
 } from "./how-it-works-preview";
+export { LenderApplicantSection } from "./lender-applicant-section";
 export { LenderSecuritySection } from "./lender-security-section";
 export { Navbar } from "./navbar";
 export { NetVsGrossSection } from "./net-vs-gross-section";
