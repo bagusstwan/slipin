@@ -132,7 +132,7 @@ export function SignInFlow() {
   }
 
   return (
-    <Card>
+    <Card className="border-border-strong shadow-e2">
       {step === "phone" ? (
         <form onSubmit={handlePhoneSubmit} noValidate className="space-y-6">
           <div className="space-y-2">

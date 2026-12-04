@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { Button } from "@/components/ui";
+import { SlipinMark } from "./brand-mark";
 
 const PUBLIC_NAV_LINKS = [
   { label: "Cara kerja", href: "/#cara-kerja" },
@@ -51,9 +52,10 @@ export function Navbar() {
       <div className="mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8">
         <Link
           href="/"
-          className="tracking-heading text-ink rounded-sm font-serif text-xl font-medium"
+          className="tracking-heading text-ink inline-flex min-h-11 items-center gap-2.5 rounded-sm font-serif text-xl font-semibold"
         >
-          Slipin
+          <SlipinMark />
+          <span>Slipin</span>
         </Link>
 
         <nav
@@ -71,10 +73,13 @@ export function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden items-center gap-3 md:flex">
-          <Button href="/masuk" variant="secondary" size="md">
+        <div className="hidden items-center gap-4 md:flex">
+          <Link
+            href="/masuk"
+            className="text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center rounded-sm px-2 text-sm font-medium transition-colors"
+          >
             Masuk
-          </Button>
+          </Link>
           <Button href="/masuk" variant="primary" size="md">
             Coba prototype
           </Button>

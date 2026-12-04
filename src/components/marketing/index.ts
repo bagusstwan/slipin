@@ -1,3 +1,4 @@
+export { SlipinMark } from "./brand-mark";
 export { Footer } from "./footer";
 export {
   StaticApprovalPreview,

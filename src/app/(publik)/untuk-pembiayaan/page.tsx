@@ -1,3 +1,4 @@
+import { ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { Button, Card, StatusBadge } from "@/components/ui";
 import { DAFTAR_PEMOHON } from "@/data";
@@ -15,18 +16,47 @@ export default function UntukPembiayaanPage() {
 
   return (
     <div>
-      {/* Header halaman */}
-      <section className="border-border bg-surface border-b py-12 sm:py-16">
-        <div className="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-8">
+      {/* Header halaman bergradien satu hue dan aksen SVG */}
+      <section className="from-bg via-bg to-surface-sunk border-border relative overflow-hidden border-b bg-gradient-to-b py-14 sm:py-20">
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 1200 400"
+          fill="none"
+          className="text-border-strong/45 pointer-events-none absolute inset-0 h-full w-full object-cover"
+        >
+          <circle
+            cx="1040"
+            cy="120"
+            r="220"
+            stroke="currentColor"
+            strokeWidth="1"
+          />
+          <circle
+            cx="1040"
+            cy="120"
+            r="130"
+            stroke="currentColor"
+            strokeWidth="1"
+            strokeDasharray="5 5"
+          />
+        </svg>
+
+        <div className="relative mx-auto max-w-[1200px] space-y-6 px-4 sm:px-8">
           <div className="max-w-3xl space-y-4">
-            <p className="text-ink-3 text-sm font-medium">
-              Untuk lembaga pembiayaan
-            </p>
-            <h1 className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl lg:text-5xl">
+            <div className="flex items-center gap-3">
+              <span
+                aria-hidden="true"
+                className="bg-accent inline-block h-0.5 w-6"
+              />
+              <p className="text-ink-2 text-sm font-medium">
+                Untuk lembaga pembiayaan
+              </p>
+            </div>
+            <h1 className="tracking-heading text-ink font-serif text-4xl font-semibold sm:text-5xl">
               Ringkasan penghasilan bersih pekerja gig dengan izin langsung
               pemilik data.
             </h1>
-            <p className="measure text-ink-2 text-base">
+            <p className="measure text-ink-2 text-base leading-relaxed sm:text-lg">
               Slipin merangkum pendapatan dari berbagai platform dan mengurangi
               biaya operasional sehingga petugas pembiayaan menilai kemampuan
               bayar berdasarkan angka bersih, bukan omzet kotor.
@@ -43,24 +73,28 @@ export default function UntukPembiayaanPage() {
       {/* Tabel pemohon contoh yang diterima lembaga */}
       <section
         aria-labelledby="heading-yang-diterima"
-        className="py-14 sm:py-16"
+        className="py-16 sm:py-20"
       >
         <div className="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-8">
-          <div className="max-w-2xl space-y-2">
-            <h2
-              id="heading-yang-diterima"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
-            >
-              Yang diterima lembaga pembiayaan
-            </h2>
-            <p className="measure text-ink-2 text-sm sm:text-base">
-              Setiap berkas menampilkan periode ringkasan 6 bulan, rata-rata
-              pendapatan bersih, sumber platform, status verifikasi, dan batas
-              waktu persetujuan pekerja.
-            </p>
+          <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-6">
+              <h2
+                id="heading-yang-diterima"
+                className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
+              >
+                Yang diterima lembaga pembiayaan
+              </h2>
+            </div>
+            <div className="lg:col-span-6">
+              <p className="measure text-ink-2 text-sm sm:text-base">
+                Setiap berkas menampilkan periode ringkasan 6 bulan, rata-rata
+                pendapatan bersih, sumber platform, status verifikasi, dan batas
+                waktu persetujuan pekerja.
+              </p>
+            </div>
           </div>
 
-          <Card className="overflow-x-auto p-0">
+          <Card className="border-border-strong shadow-e2 overflow-x-auto p-0">
             <table className="w-full border-collapse text-left text-sm">
               <caption className="sr-only">
                 Daftar contoh pemohon pembiayaan dengan nama tersamar
@@ -97,28 +131,28 @@ export default function UntukPembiayaanPage() {
                   );
                   return (
                     <tr key={pemohon.id}>
-                      <td className="text-ink px-4 py-3 font-medium whitespace-nowrap">
+                      <td className="text-ink px-4 py-3.5 font-medium whitespace-nowrap">
                         {pemohon.namaSamar}
                       </td>
-                      <td className="text-ink-2 px-4 py-3 whitespace-nowrap">
+                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
                         {pemohon.kota}
                       </td>
-                      <td className="text-ink-2 px-4 py-3 whitespace-nowrap">
+                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
                         {pemohon.jenisPembiayaan}
                       </td>
-                      <td className="text-ink-2 px-4 py-3 whitespace-nowrap">
+                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
                         {formatRentangBulan(
                           pemohon.periodeMulai,
                           pemohon.periodeSelesai
                         )}
                       </td>
-                      <td className="text-ink px-4 py-3 text-right font-mono whitespace-nowrap tabular-nums">
+                      <td className="text-ink px-4 py-3.5 text-right font-mono whitespace-nowrap tabular-nums">
                         {formatRupiah(rata)}
                       </td>
-                      <td className="px-4 py-3 whitespace-nowrap">
+                      <td className="px-4 py-3.5 whitespace-nowrap">
                         <StatusBadge status={pemohon.status} />
                       </td>
-                      <td className="text-ink-2 px-4 py-3 whitespace-nowrap">
+                      <td className="text-ink-2 px-4 py-3.5 whitespace-nowrap">
                         {formatTanggal(pemohon.batasAkses)}
                       </td>
                     </tr>
@@ -128,13 +162,21 @@ export default function UntukPembiayaanPage() {
             </table>
           </Card>
 
-          <Card title="Jaminan persetujuan pekerja">
-            <p className="measure text-ink-2 text-sm">
-              Lembaga pembiayaan hanya dapat membuka laporan setelah pekerja
-              membuat tautan persetujuan khusus untuk lembaga terkait (seperti
-              Bank Contoh pada data simulasi). Pekerja dapat mencabut akses
-              kapan saja dan akses akan terhenti seketika.
-            </p>
+          <Card className="bg-primary-soft/50 border-border flex flex-col gap-4 sm:flex-row sm:items-start">
+            <div className="bg-surface text-primary border-border inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border">
+              <ShieldCheck aria-hidden="true" size={18} strokeWidth={1.5} />
+            </div>
+            <div className="space-y-1">
+              <h3 className="tracking-heading text-ink text-lg font-medium">
+                Jaminan persetujuan pekerja
+              </h3>
+              <p className="measure text-ink-2 text-sm leading-relaxed">
+                Lembaga pembiayaan hanya dapat membuka laporan setelah pekerja
+                membuat tautan persetujuan khusus untuk lembaga terkait (seperti
+                Bank Contoh pada data simulasi). Pekerja dapat mencabut akses
+                kapan saja dan akses akan terhenti seketika.
+              </p>
+            </div>
           </Card>
         </div>
       </section>
@@ -144,13 +186,13 @@ export default function UntukPembiayaanPage() {
         id="model-kerja-sama"
         data-test="model-kerja-sama"
         aria-labelledby="heading-model-kerja-sama"
-        className="border-border bg-surface scroll-mt-20 border-y py-14 sm:py-16"
+        className="border-border bg-surface-sunk scroll-mt-20 border-y py-16 sm:py-20"
       >
-        <div className="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-8">
+        <div className="mx-auto max-w-[1200px] space-y-8 px-4 sm:px-8">
           <div className="max-w-2xl space-y-2">
             <h2
               id="heading-model-kerja-sama"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+              className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
             >
               Model kerja sama
             </h2>
@@ -162,15 +204,27 @@ export default function UntukPembiayaanPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <Card title="1. Biaya per laporan terverifikasi">
-              <p className="text-ink-2 text-sm">
+            <Card className="shadow-e1 space-y-3">
+              <span className="text-primary font-mono text-xs font-medium">
+                Skema 01
+              </span>
+              <h3 className="tracking-heading text-ink text-lg font-medium">
+                1. Biaya per laporan terverifikasi
+              </h3>
+              <p className="text-ink-2 text-sm leading-relaxed">
                 Dikenakan hanya ketika laporan terverifikasi dibuka oleh lembaga
                 dengan persetujuan aktif dari pekerja. Besaran ditetapkan pada
                 tahap uji coba dengan mitra.
               </p>
             </Card>
-            <Card title="2. Langganan portal untuk volume tinggi">
-              <p className="text-ink-2 text-sm">
+            <Card className="shadow-e1 space-y-3">
+              <span className="text-accent-ink font-mono text-xs font-medium">
+                Skema 02
+              </span>
+              <h3 className="tracking-heading text-ink text-lg font-medium">
+                2. Langganan portal untuk volume tinggi
+              </h3>
+              <p className="text-ink-2 text-sm leading-relaxed">
                 Skema akses portal bagi lembaga yang meninjau banyak pemohon
                 setiap bulan. Besaran ditetapkan pada tahap uji coba dengan
                 mitra.
@@ -178,7 +232,7 @@ export default function UntukPembiayaanPage() {
             </Card>
           </div>
 
-          <Card className="bg-bg">
+          <Card className="bg-accent-soft border-border">
             <p
               data-test="ethical-stance"
               className="measure text-ink text-sm font-medium"
@@ -192,16 +246,16 @@ export default function UntukPembiayaanPage() {
       </section>
 
       {/* Batasan prototype */}
-      <section aria-labelledby="heading-batasan" className="py-14 sm:py-16">
-        <div className="mx-auto max-w-[1200px] space-y-6 px-4 sm:px-8">
+      <section aria-labelledby="heading-batasan" className="py-16 sm:py-20">
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-8 md:flex-row md:items-center">
           <div className="max-w-2xl space-y-2">
             <h2
               id="heading-batasan"
-              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+              className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
             >
               Batasan prototype
             </h2>
-            <p className="measure text-ink-2 text-sm sm:text-base">
+            <p className="measure text-ink-2 text-sm leading-relaxed sm:text-base">
               Prototype ini disusun untuk keperluan tugas kuliah Teknopreneur.
               Belum ada kemitraan dengan bank atau lembaga pembiayaan sungguhan,
               dan seluruh data berasal dari unggahan pekerja (bukan koneksi API
@@ -209,11 +263,9 @@ export default function UntukPembiayaanPage() {
             </p>
           </div>
 
-          <div>
-            <Button href="/pembiayaan" variant="primary" size="lg">
-              Buka portal contoh
-            </Button>
-          </div>
+          <Button href="/pembiayaan" variant="primary" size="lg">
+            Buka portal contoh
+          </Button>
         </div>
       </section>
     </div>
