@@ -34,10 +34,10 @@ export function RoleFieldset({
             <label
               key={option.value}
               className={cn(
-                "duration-fast ease-standard flex min-h-11 cursor-pointer items-center justify-between gap-3 rounded-md border p-3.5 transition-colors",
+                "duration-fast ease-standard flex min-h-14 cursor-pointer items-center justify-between gap-3 rounded-[14px] border p-4 transition-colors",
                 selected
-                  ? "border-primary bg-surface ring-primary shadow-e1 ring-1"
-                  : "border-control-border bg-surface/75 hover:bg-surface"
+                  ? "border-primary bg-surface ring-accent shadow-e1 ring-2"
+                  : "border-control-border bg-surface/80 hover:bg-surface"
               )}
             >
               <span className="flex min-w-0 items-start gap-3">

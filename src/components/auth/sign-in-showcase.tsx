@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import { IncomeTrendChart } from "@/components/marketing/charts";
 import { StatusBadge } from "@/components/ui";
 import {
   BIAYA_BULANAN,
@@ -29,46 +30,27 @@ export function SignInShowcase() {
   return (
     <aside
       aria-label="Ringkasan fitur Slipin"
-      className="bg-primary relative hidden overflow-hidden text-white lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-between lg:px-10 lg:pt-8 lg:pb-10"
+      className="bg-bg text-ink relative z-20 hidden overflow-hidden lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-between lg:px-10 lg:pt-8 lg:pb-10"
     >
-      <svg
+      <div
         aria-hidden="true"
-        viewBox="0 0 600 720"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-        className="text-accent/20 pointer-events-none absolute inset-0 h-full w-full"
-      >
-        <circle
-          cx="480"
-          cy="140"
-          r="220"
-          stroke="currentColor"
-          strokeWidth="1"
-        />
-        <circle
-          cx="480"
-          cy="140"
-          r="140"
-          stroke="currentColor"
-          strokeWidth="1"
-          strokeDasharray="6 6"
-        />
-      </svg>
+        className="luxury-hero-glow pointer-events-none absolute inset-0"
+      />
 
       <div className="relative space-y-6">
         <div className="space-y-3">
-          <span
-            aria-hidden="true"
-            className="bg-accent inline-block h-px w-10"
-          />
-          <h2 className="tracking-heading font-serif text-3xl font-medium text-white">
+          <div className="luxury-hairline w-12" aria-hidden="true" />
+          <h2 className="tracking-heading text-ink font-serif text-3xl leading-[1.15] font-medium">
             Satu ringkasan penghasilan bersih untuk semua platform.
           </h2>
         </div>
 
-        <ul className="space-y-3 text-sm text-white/90">
+        <ul className="divide-border divide-y text-sm">
           {MANFAAT_MASUK.map((butir) => (
-            <li key={butir} className="flex items-start gap-2.5">
+            <li
+              key={butir}
+              className="text-ink-2 flex items-start gap-2.5 py-3"
+            >
               <Check
                 aria-hidden="true"
                 size={16}
@@ -80,38 +62,40 @@ export function SignInShowcase() {
           ))}
         </ul>
 
-        {/* Kartu pratinjau laporan melayang dengan bayangan & garis emas halus */}
-        <div className="border-accent/45 bg-surface text-ink shadow-e2 overflow-hidden rounded-lg border">
-          <div className="border-border bg-surface-sunk flex items-center justify-between border-b px-4 py-2.5">
+        {/* Kartu pratinjau laporan melayang dengan grafik kurva bersih ringkas */}
+        <div className="luxury-card overflow-hidden backdrop-blur-md">
+          <div className="border-border bg-surface-sunk/70 flex items-center justify-between border-b px-4 py-2.5">
             <span className="text-ink-3 font-mono text-xs">
               {contohPemohon.namaSamar} · {contohPemohon.kota}
             </span>
             <StatusBadge status={contohPemohon.status} />
           </div>
           <div className="space-y-3 p-5">
-            <div>
-              <p className="text-ink-2 text-xs font-medium">
-                Pendapatan bersih rata-rata ({periode})
-              </p>
-              <p className="text-ink mt-1 font-serif text-2xl font-semibold tabular-nums">
-                {formatRupiah(rataBersih)}
-              </p>
-            </div>
-            <div className="border-border flex items-center justify-between border-t pt-3 text-xs">
-              <span className="text-ink-2">
-                Konsistensi {KONSISTENSI_PEKERJA.label}
-              </span>
-              <span className="text-accent-ink font-mono font-medium">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <p className="text-ink-2 text-xs font-medium">
+                  Pendapatan bersih rata-rata ({periode})
+                </p>
+                <p className="text-accent mt-1 font-serif text-2xl font-semibold tabular-nums">
+                  {formatRupiah(rataBersih)}
+                </p>
+              </div>
+              <span className="text-ink-3 font-mono text-xs tabular-nums">
                 {KONSISTENSI_PEKERJA.nilai}/100
               </span>
             </div>
+
+            <IncomeTrendChart compact height={150} />
           </div>
         </div>
       </div>
 
-      <p className="text-accent-soft/85 border-accent/25 relative mt-8 border-t pt-4 text-xs">
-        Prototype, semua data adalah data contoh
-      </p>
+      <div className="relative mt-8 space-y-3">
+        <div className="luxury-hairline w-full" aria-hidden="true" />
+        <p className="text-ink-3 text-xs">
+          Prototype, semua data adalah data contoh
+        </p>
+      </div>
     </aside>
   );
 }
