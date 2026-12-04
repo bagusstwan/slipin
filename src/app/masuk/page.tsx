@@ -37,8 +37,9 @@ export default function MasukPage() {
       <svg
         aria-hidden="true"
         viewBox="0 0 1200 640"
+        preserveAspectRatio="xMidYMid slice"
         fill="none"
-        className="text-border-strong/40 pointer-events-none absolute inset-0 h-full w-full object-cover"
+        className="text-border-strong/40 pointer-events-none absolute inset-0 h-full w-full"
       >
         <circle
           cx="980"

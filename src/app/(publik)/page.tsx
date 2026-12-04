@@ -113,8 +113,9 @@ export default function LandingPage() {
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 640"
+          preserveAspectRatio="xMidYMid slice"
           fill="none"
-          className="text-border-strong/50 pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="text-border-strong/50 pointer-events-none absolute inset-0 h-full w-full"
         >
           <path
             d="M780 -40C780 180 940 340 1180 340"
@@ -149,7 +150,7 @@ export default function LandingPage() {
           />
         </svg>
 
-        <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-12 px-4 py-14 sm:px-8 sm:py-20 lg:grid-cols-12 lg:py-24">
+        <div className="relative mx-auto grid max-w-[1200px] grid-cols-1 items-center gap-8 px-4 py-10 sm:px-8 sm:py-16 lg:grid-cols-12 lg:gap-12 lg:py-24">
           <div className="reveal-up space-y-6 lg:col-span-6">
             <div className="flex items-center gap-3">
               <span
@@ -392,13 +393,13 @@ export default function LandingPage() {
                   </span>
                 </li>
               </ul>
-              <div className="border-border bg-bg mt-6 flex items-center justify-between rounded-md border px-4 py-3.5">
+              <div className="border-border bg-bg mt-6 flex flex-wrap items-center justify-between gap-3 rounded-md border px-4 py-3.5">
                 <span className="text-ink text-sm font-medium">
                   Total kotor {formatBulan(pendapatanNov.bulan)}
                 </span>
                 <span
                   data-test="nov-kotor"
-                  className="text-ink font-mono text-xl font-medium tabular-nums"
+                  className="text-ink font-mono text-xl font-medium whitespace-nowrap tabular-nums"
                 >
                   {formatRupiah(kotorNov)}
                 </span>
@@ -436,7 +437,7 @@ export default function LandingPage() {
                   </div>
                   <span
                     data-test="nov-selisih"
-                    className="text-danger font-mono text-lg font-medium tabular-nums sm:text-xl"
+                    className="text-danger font-mono text-lg font-medium whitespace-nowrap tabular-nums sm:text-xl"
                   >
                     -{formatRupiah(selisihNov)}
                   </span>
@@ -449,7 +450,7 @@ export default function LandingPage() {
                   </span>
                   <span
                     data-test="nov-bersih"
-                    className="text-primary font-mono text-2xl font-medium tabular-nums"
+                    className="text-primary font-mono text-2xl font-medium whitespace-nowrap tabular-nums"
                   >
                     {formatRupiah(bersihNov)}
                   </span>

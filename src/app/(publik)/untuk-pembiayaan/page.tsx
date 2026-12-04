@@ -21,8 +21,9 @@ export default function UntukPembiayaanPage() {
         <svg
           aria-hidden="true"
           viewBox="0 0 1200 400"
+          preserveAspectRatio="xMidYMid slice"
           fill="none"
-          className="text-border-strong/45 pointer-events-none absolute inset-0 h-full w-full object-cover"
+          className="text-border-strong/45 pointer-events-none absolute inset-0 h-full w-full"
         >
           <circle
             cx="1040"
@@ -162,7 +163,7 @@ export default function UntukPembiayaanPage() {
             </table>
           </Card>
 
-          <Card className="bg-primary-soft/50 border-border flex flex-col gap-4 sm:flex-row sm:items-start">
+          <div className="border-border bg-primary-soft/50 shadow-e1 flex flex-col gap-4 rounded-md border p-4 sm:flex-row sm:items-start sm:p-6">
             <div className="bg-surface text-primary border-border inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border">
               <ShieldCheck aria-hidden="true" size={18} strokeWidth={1.5} />
             </div>
@@ -177,7 +178,7 @@ export default function UntukPembiayaanPage() {
                 kapan saja dan akses akan terhenti seketika.
               </p>
             </div>
-          </Card>
+          </div>
         </div>
       </section>
 
@@ -232,7 +233,7 @@ export default function UntukPembiayaanPage() {
             </Card>
           </div>
 
-          <Card className="bg-accent-soft border-border">
+          <div className="border-border bg-accent-soft shadow-e1 rounded-md border p-4 sm:p-6">
             <p
               data-test="ethical-stance"
               className="measure text-ink text-sm font-medium"
@@ -241,7 +242,7 @@ export default function UntukPembiayaanPage() {
               bukan perantara pinjaman dan tidak menerima komisi dari pinjaman
               yang disetujui.
             </p>
-          </Card>
+          </div>
         </div>
       </section>
 
