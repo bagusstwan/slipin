@@ -164,7 +164,7 @@ export function DataTable<T>({
         role="region"
         tabIndex={0}
         aria-label={regionLabel ?? caption}
-        className="border-border bg-surface shadow-e1 w-full overflow-x-auto rounded-md border"
+        className="border-border bg-surface shadow-e1 relative w-full overflow-x-auto rounded-md border"
       >
         <table className="w-full border-collapse text-left">
           <caption
@@ -202,7 +202,7 @@ export function DataTable<T>({
                         type="button"
                         onClick={() => handleSort(column.id)}
                         className={cn(
-                          "text-ink-2 duration-fast ease-standard hover:text-ink inline-flex min-h-11 items-center gap-1.5 rounded-sm font-medium transition-colors",
+                          "text-ink-2 duration-fast ease-standard hover:text-ink relative inline-flex min-h-11 items-center gap-1.5 rounded-sm font-medium transition-colors",
                           column.align === "right" && "ml-auto flex-row-reverse"
                         )}
                       >
