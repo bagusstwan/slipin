@@ -1,4 +1,4 @@
-export function SlipinMark() {
+export function SlipinMark({ inverted = false }: { inverted?: boolean }) {
   return (
     <svg
       aria-hidden="true"
@@ -6,7 +6,7 @@ export function SlipinMark() {
       height="22"
       viewBox="0 0 24 24"
       fill="none"
-      className="text-primary shrink-0"
+      className={inverted ? "shrink-0 text-white" : "text-primary shrink-0"}
     >
       <rect
         x="3"
@@ -29,7 +29,11 @@ export function SlipinMark() {
         width="8"
         height="12"
         rx="2.5"
-        className="fill-accent-soft stroke-accent"
+        className={
+          inverted
+            ? "fill-primary stroke-accent"
+            : "fill-accent-soft stroke-accent"
+        }
         strokeWidth="1.5"
       />
     </svg>

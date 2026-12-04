@@ -3,7 +3,8 @@
 import { AlertCircle } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
-import { Button, Card, Field, Input, useToast } from "@/components/ui";
+import { StepTransition } from "@/components/motion";
+import { Button, Field, Input, useToast } from "@/components/ui";
 import {
   KODE_OTP_PROTOTYPE,
   maskPonsel,
@@ -12,9 +13,8 @@ import {
   validasiPonsel,
   type PeranMasuk,
 } from "@/lib/auth";
-import { cn } from "@/lib/cn";
-import { StepTransition } from "@/components/motion";
 import { OtpInput } from "./otp-input";
+import { RoleFieldset } from "./role-fieldset";
 
 // Simulasi alur masuk prototype: tidak mengirim SMS sungguhan dan tidak menyimpan sesi.
 const EMPTY_OTP = ["", "", "", "", "", ""] as const;
@@ -133,15 +133,19 @@ export function SignInFlow() {
   }
 
   return (
-    <Card className="border-border-strong shadow-e2">
+    <div>
       {step === "phone" ? (
         <StepTransition key="phone">
           <form onSubmit={handlePhoneSubmit} noValidate className="space-y-6">
             <div className="space-y-2">
-              <h1 className="tracking-heading text-ink font-serif text-2xl font-medium sm:text-3xl">
+              <span
+                aria-hidden="true"
+                className="bg-accent inline-block h-px w-8"
+              />
+              <h1 className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl">
                 Masuk atau daftar dengan nomor ponsel
               </h1>
-              <p className="text-ink-2 text-sm">
+              <p className="text-ink-2 text-sm leading-relaxed">
                 Masukkan nomor ponsel aktif untuk mencoba alur prototype Slipin.
               </p>
             </div>
@@ -168,57 +172,7 @@ export function SignInFlow() {
               />
             </Field>
 
-            <fieldset className="space-y-2">
-              <legend className="text-ink text-sm font-medium">
-                Masuk sebagai
-              </legend>
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                {(
-                  [
-                    {
-                      value: "pekerja",
-                      title: "Pekerja",
-                      desc: "Kelola rekap pendapatan & laporan",
-                    },
-                    {
-                      value: "pemberi-pembiayaan",
-                      title: "Petugas pembiayaan",
-                      desc: "Tinjau daftar pemohon contoh",
-                    },
-                  ] as const
-                ).map((option) => {
-                  const selected = role === option.value;
-                  return (
-                    <label
-                      key={option.value}
-                      className={cn(
-                        "duration-fast ease-standard flex min-h-11 cursor-pointer items-start gap-3 rounded-md border p-3 transition-colors",
-                        selected
-                          ? "border-primary bg-primary-soft"
-                          : "border-control-border bg-surface hover:bg-bg"
-                      )}
-                    >
-                      <input
-                        type="radio"
-                        name="peran"
-                        value={option.value}
-                        checked={selected}
-                        onChange={() => setRole(option.value)}
-                        className="accent-primary mt-0.5 h-5 w-5 shrink-0"
-                      />
-                      <span className="min-w-0">
-                        <span className="text-ink block text-sm font-medium">
-                          {option.title}
-                        </span>
-                        <span className="text-ink-2 block text-xs">
-                          {option.desc}
-                        </span>
-                      </span>
-                    </label>
-                  );
-                })}
-              </div>
-            </fieldset>
+            <RoleFieldset value={role} onChange={setRole} />
 
             <Button
               type="submit"
@@ -235,7 +189,11 @@ export function SignInFlow() {
         <StepTransition key="otp">
           <div className="space-y-6">
             <div className="space-y-2">
-              <h1 className="tracking-heading text-ink font-serif text-2xl font-medium sm:text-3xl">
+              <span
+                aria-hidden="true"
+                className="bg-accent inline-block h-px w-8"
+              />
+              <h1 className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl">
                 Masukkan kode verifikasi
               </h1>
               <p className="text-ink-2 text-sm">
@@ -247,7 +205,7 @@ export function SignInFlow() {
                 <button
                   type="button"
                   onClick={handleChangePhone}
-                  className="text-primary hover:text-primary-hover inline-flex min-h-11 items-center font-medium underline underline-offset-4 sm:min-h-0"
+                  className="text-primary hover:text-accent-ink inline-flex min-h-11 items-center font-medium underline underline-offset-4 sm:min-h-0"
                 >
                   Ubah nomor
                 </button>
@@ -293,22 +251,21 @@ export function SignInFlow() {
             </div>
 
             <div className="border-border flex flex-wrap items-center justify-between gap-3 border-t pt-4">
-              <Button
+              <button
                 type="button"
-                variant="secondary"
-                size="md"
                 disabled={countdown > 0}
                 onClick={handleResend}
                 data-test="resend-otp"
+                className="text-ink-2 hover:text-ink disabled:text-ink-3 duration-fast ease-standard inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4 transition-colors disabled:cursor-not-allowed disabled:no-underline"
               >
                 {countdown > 0
                   ? `Kirim ulang kode dalam ${countdown} detik`
                   : "Kirim ulang kode"}
-              </Button>
+              </button>
             </div>
           </div>
         </StepTransition>
       )}
-    </Card>
+    </div>
   );
 }
