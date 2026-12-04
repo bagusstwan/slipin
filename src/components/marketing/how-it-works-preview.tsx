@@ -17,7 +17,7 @@ const STATIC_DROPZONE_FILES: readonly DropzoneFile[] = HASIL_BACA_OCR.slice(
 
 export function StaticDropzonePreview() {
   return (
-    <Card className="bg-surface shadow-e1 p-4 sm:p-6">
+    <Card className="bg-surface-sunk/85 border-border p-4 shadow-none sm:p-5">
       <div aria-hidden="true" className="pointer-events-none select-none">
         <Dropzone
           files={STATIC_DROPZONE_FILES}
@@ -45,8 +45,8 @@ export function StaticApprovalPreview({
   masaBerlaku: string;
 }) {
   return (
-    <Card className="border-border-strong bg-surface shadow-e1 space-y-4 p-5 sm:p-6">
-      <div className="bg-accent-soft/65 border-accent/30 flex flex-wrap items-center justify-between gap-2 rounded-md border px-3.5 py-2.5">
+    <Card className="border-border bg-surface-sunk/85 space-y-4 p-5 shadow-none sm:p-6">
+      <div className="bg-accent-soft border-border-strong flex flex-wrap items-center justify-between gap-2 rounded-md border px-3.5 py-2.5">
         <p className="text-ink text-sm font-medium">{lembaga}</p>
         <Badge tone="success">Aktif</Badge>
       </div>
