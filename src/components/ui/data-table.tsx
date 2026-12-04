@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { Button } from "./button";
@@ -100,6 +100,10 @@ export function DataTable<T>({
 }: DataTableProps<T>) {
   const [sort, setSort] = useState<SortState | null>(null);
   const [page, setPage] = useState(1);
+  const regionRef = useRef<HTMLDivElement>(null);
+  const prevButtonRef = useRef<HTMLButtonElement>(null);
+  const nextButtonRef = useRef<HTMLButtonElement>(null);
+  const pendingFocusRef = useRef<"prev" | "next" | "region" | null>(null);
 
   const sortedData = useMemo(() => {
     if (!sort || data.length === 0) {
@@ -138,6 +142,46 @@ export function DataTable<T>({
     });
   }
 
+  const safePageSize = Math.max(1, pageSize);
+  const totalPages = Math.max(1, Math.ceil(sortedData.length / safePageSize));
+  const currentPage = Math.min(Math.max(page, 1), totalPages);
+  const isFirstPage = currentPage <= 1;
+  const isLastPage = currentPage >= totalPages;
+
+  useEffect(() => {
+    const target = pendingFocusRef.current;
+    if (!target) {
+      return;
+    }
+    pendingFocusRef.current = null;
+    if (target === "prev" && !isFirstPage) {
+      prevButtonRef.current?.focus();
+    } else if (target === "next" && !isLastPage) {
+      nextButtonRef.current?.focus();
+    } else {
+      regionRef.current?.focus();
+    }
+  }, [currentPage, isFirstPage, isLastPage]);
+
+  function handlePrevPage() {
+    const nextPage = Math.max(1, currentPage - 1);
+    if (nextPage <= 1 && document.activeElement === prevButtonRef.current) {
+      pendingFocusRef.current = nextPage >= totalPages ? "region" : "next";
+    }
+    setPage(nextPage);
+  }
+
+  function handleNextPage() {
+    const nextPage = Math.min(totalPages, currentPage + 1);
+    if (
+      nextPage >= totalPages &&
+      document.activeElement === nextButtonRef.current
+    ) {
+      pendingFocusRef.current = nextPage <= 1 ? "region" : "prev";
+    }
+    setPage(nextPage);
+  }
+
   if (data.length === 0) {
     return (
       <div className={className}>
@@ -151,9 +195,6 @@ export function DataTable<T>({
     );
   }
 
-  const safePageSize = Math.max(1, pageSize);
-  const totalPages = Math.max(1, Math.ceil(sortedData.length / safePageSize));
-  const currentPage = Math.min(Math.max(page, 1), totalPages);
   const startIndex = (currentPage - 1) * safePageSize;
   const endIndex = Math.min(startIndex + safePageSize, sortedData.length);
   const pageRows = sortedData.slice(startIndex, endIndex);
@@ -161,6 +202,7 @@ export function DataTable<T>({
   return (
     <div className={cn("w-full", className)}>
       <div
+        ref={regionRef}
         role="region"
         tabIndex={0}
         aria-label={regionLabel ?? caption}
@@ -256,18 +298,20 @@ export function DataTable<T>({
         </p>
         <div className="flex items-center gap-2">
           <Button
+            ref={prevButtonRef}
             variant="secondary"
             size="md"
-            disabled={currentPage <= 1}
-            onClick={() => setPage((p) => Math.max(1, p - 1))}
+            disabled={isFirstPage}
+            onClick={handlePrevPage}
           >
             Sebelumnya
           </Button>
           <Button
+            ref={nextButtonRef}
             variant="secondary"
             size="md"
-            disabled={currentPage >= totalPages}
-            onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
+            disabled={isLastPage}
+            onClick={handleNextPage}
           >
             Berikutnya
           </Button>
