@@ -174,7 +174,6 @@ export function ChartFrame<T>({
             variant="ghost"
             size="md"
             aria-controls={contentId}
-            aria-pressed={showTable}
             onClick={() => setShowTable((prev) => !prev)}
           >
             {showTable ? "Lihat sebagai grafik" : "Lihat sebagai tabel"}
