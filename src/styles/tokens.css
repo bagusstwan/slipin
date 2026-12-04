@@ -1,52 +1,55 @@
 :root {
   /* Netral hangat */
-  --bg: #f6f5f1;
+  --bg: #fbf8f3;
   --surface: #ffffff;
-  --surface-sunk: #efede6;
-  --border: #dedbd1;
-  --border-strong: #c4c0b2;
-  --control-border: #8a8678;
+  --surface-sunk: #f3eee4;
+  --border: #e4ddd0;
+  --border-strong: #c9bfae;
+  --control-border: #7d7567;
 
   /* Teks */
-  --ink: #14181b;
-  --ink-2: #454b50;
-  --ink-3: #60666c;
+  --ink: #171a18;
+  --ink-2: #434945;
+  --ink-3: #5e635e;
   --ink-inverse: #ffffff;
 
   /* Primer */
-  --primary: #0b5b55;
-  --primary-hover: #084b46;
-  --primary-soft: #e1efec;
+  --primary: #0d6b57;
+  --primary-hover: #095243;
+  --primary-soft: #e3f2ec;
 
   /* Aksen (--accent hanya untuk isian, garis, ikon, grafik) */
-  --accent: #b7791f;
-  --accent-soft: #f8edd5;
-  --accent-ink: #8a5a12;
+  --accent: #c26d1f;
+  --accent-soft: #fdf0e1;
+  --accent-ink: #8c4a0e;
 
   /* Semantik (--warning hanya untuk isian, garis, ikon, grafik) */
-  --success: #1e7a46;
-  --success-soft: #e0f1e7;
-  --warning: #b7791f;
-  --warning-soft: #f8edd5;
-  --warning-ink: #8a5a12;
-  --danger: #b3322b;
-  --danger-soft: #f7e3e1;
-  --info: #2b5c8a;
-  --info-soft: #e0eaf3;
+  --success: #16794b;
+  --success-soft: #e3f3ea;
+  --warning: #c26d1f;
+  --warning-soft: #fdf0e1;
+  --warning-ink: #8c4a0e;
+  --danger: #b8332a;
+  --danger-soft: #fce8e6;
+  --info: #265c8c;
+  --info-soft: #e5eff7;
 
   /* Seri grafik */
-  --chart-1: #0b5b55;
-  --chart-2: #b7791f;
-  --chart-3: #6b7177;
-  --chart-4: #2b5c8a;
+  --chart-1: #0d6b57;
+  --chart-2: #c26d1f;
+  --chart-3: #646b66;
+  --chart-4: #265c8c;
 
   /* Spasi (grid 4 px), radius, elevasi */
   --space-unit: 4px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --shadow-e1: 0 1px 0 rgba(20, 24, 27, 0.04);
-  --shadow-e2: 0 8px 24px rgba(20, 24, 27, 0.08);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-e1:
+    0 1px 2px rgba(23, 26, 24, 0.05), 0 4px 12px -2px rgba(23, 26, 24, 0.04);
+  --shadow-e2:
+    0 4px 10px -2px rgba(23, 26, 24, 0.06),
+    0 18px 40px -8px rgba(23, 26, 24, 0.12);
 
   /* Gerak */
   --duration-fast: 120ms;

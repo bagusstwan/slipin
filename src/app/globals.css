@@ -55,11 +55,11 @@
   --default-transition-timing-function: var(--ease-standard);
 
   /* Tipografi */
-  --font-sans: var(--font-ibm-plex-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
-  --font-serif: var(--font-ibm-plex-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-serif: var(--font-fraunces), ui-serif, Georgia, serif;
 
-  /* Skala tipografi bagian 2.2 (12/16 sampai 56/60) */
+  /* Skala tipografi docs/04 (12/16 sampai 60/64) */
   --text-*: initial;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
@@ -74,15 +74,15 @@
   --text-2xl: 1.5rem;
   --text-2xl--line-height: 2rem;
   --text-3xl: 2rem;
-  --text-3xl--line-height: 2.5rem;
+  --text-3xl--line-height: 2.4rem;
   --text-4xl: 2.75rem;
-  --text-4xl--line-height: 3.25rem;
-  --text-5xl: 3.5rem;
-  --text-5xl--line-height: 3.75rem;
+  --text-4xl--line-height: 3.15rem;
+  --text-5xl: 3.75rem;
+  --text-5xl--line-height: 4rem;
 
   /* Tracking */
   --tracking-*: initial;
-  --tracking-heading: -0.01em;
+  --tracking-heading: -0.02em;
   --tracking-normal: 0em;
   --tracking-label: 0.06em;
 }
