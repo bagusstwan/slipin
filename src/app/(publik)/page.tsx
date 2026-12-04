@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -44,6 +45,39 @@ const KEAMANAN_BUTIR = [
     judul: "Hapus data kapan saja",
     penjelasan:
       "Anda dapat menghapus unggahan dan catatan biaya operasional kapan pun dibutuhkan.",
+  },
+] as const;
+
+const FAQ_ITEMS = [
+  {
+    pertanyaan: "Apakah Slipin terhubung ke Gojek?",
+    jawaban:
+      "Tidak. Slipin tidak terhubung ke Gojek, Grab, Maxim, atau sistem platform mana pun. Seluruh ringkasan berasal dari tangkapan layar yang Anda unggah sendiri.",
+  },
+  {
+    pertanyaan: "Apakah laporan ini sudah diterima bank?",
+    jawaban:
+      "Belum. Prototype ini dibuat untuk tugas kuliah dan belum memiliki kemitraan dengan bank atau lembaga pembiayaan mana pun. Nama Bank Contoh hanya dipakai sebagai ilustrasi.",
+  },
+  {
+    pertanyaan: "Siapa yang membayar Slipin?",
+    jawaban:
+      "Pekerja memakai Slipin secara gratis. Lembaga pembiayaan membayar biaya per laporan terverifikasi yang dibuka atas persetujuan pekerja atau langganan portal, dengan besaran ditetapkan pada tahap uji coba dengan mitra.",
+  },
+  {
+    pertanyaan: "Seberapa akurat pembacaan tangkapan layar?",
+    jawaban:
+      "Di prototype ini pembacaan masih disimulasikan dengan data contoh. Pada produk penuh, setiap angka yang terbaca dapat Anda periksa dan koreksi terlebih dahulu sebelum disimpan.",
+  },
+  {
+    pertanyaan: "Bagaimana saya mencabut akses bank?",
+    jawaban:
+      "Anda dapat membuka halaman Privasi lalu menghentikan izin akses untuk lembaga terkait. Pencabutan berlaku seketika sehingga tautan tidak lagi menampilkan laporan Anda.",
+  },
+  {
+    pertanyaan: "Apakah Slipin mendorong saya berutang?",
+    jawaban:
+      "Tidak. Slipin menampilkan pendapatan bersih serta batas kapasitas cicilan aman (maksimal 30% dari rata-rata bersih), tanpa tombol ajukan pinjaman dan tanpa komisi dari pinjaman yang disetujui.",
   },
 ] as const;
 
@@ -465,6 +499,71 @@ export default function LandingPage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      {/* Blok 8: FAQ */}
+      <section
+        aria-labelledby="heading-faq"
+        data-test="faq-section"
+        className="border-border border-t py-14 sm:py-16"
+      >
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="max-w-2xl">
+            <h2
+              id="heading-faq"
+              className="tracking-heading text-ink text-2xl font-medium sm:text-3xl"
+            >
+              Pertanyaan yang sering diajukan
+            </h2>
+            <p className="measure text-ink-2 mt-2 text-sm sm:text-base">
+              Penjelasan langsung tentang cara kerja, batasan prototype, dan
+              perlindungan data Anda.
+            </p>
+          </div>
+
+          <div className="border-border mt-8 divide-y border-y">
+            {FAQ_ITEMS.map((item) => (
+              <details key={item.pertanyaan} className="group border-border">
+                <summary className="text-ink duration-fast ease-standard hover:text-primary flex min-h-11 cursor-pointer list-none items-center justify-between gap-4 py-4 text-base font-medium transition-colors">
+                  <span>{item.pertanyaan}</span>
+                  <ChevronDown
+                    aria-hidden="true"
+                    size={16}
+                    strokeWidth={1.5}
+                    className="text-ink-2 duration-fast ease-standard shrink-0 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                  />
+                </summary>
+                <p className="measure text-ink-2 pb-4 text-sm">
+                  {item.jawaban}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Blok 9: CTA penutup */}
+      <section
+        aria-labelledby="heading-cta-penutup"
+        className="border-border bg-surface border-t py-14 sm:py-16"
+      >
+        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-8 md:flex-row md:items-center">
+          <div className="space-y-2">
+            <h2
+              id="heading-cta-penutup"
+              className="tracking-heading text-ink font-serif text-2xl font-medium sm:text-3xl"
+            >
+              Susun laporan pendapatan bersih Anda dalam lima menit.
+            </h2>
+            <p className="measure text-ink-2 text-sm sm:text-base">
+              Coba alur prototype dengan nomor ponsel simulasi dan data contoh
+              Jun-Nov 2026.
+            </p>
+          </div>
+          <Button href="/masuk" variant="primary" size="lg">
+            Coba prototype
+          </Button>
         </div>
       </section>
     </div>
