@@ -103,6 +103,8 @@ export function UiDataGalleryClient() {
   const fileCounterRef = useRef(0);
   const [modalOpen, setModalOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [pemohonRows, setPemohonRows] =
+    useState<readonly PemohonPembiayaan[]>(DAFTAR_PEMOHON);
 
   const kotorList = PENDAPATAN_BULANAN.map(hitungKotor);
   const biayaList = BIAYA_BULANAN.map(totalBiaya);
@@ -466,13 +468,46 @@ export function UiDataGalleryClient() {
           </p>
         </div>
 
+        <div className="flex flex-wrap items-center gap-3">
+          <Button
+            variant="secondary"
+            size="md"
+            data-test="empty-table-data"
+            onClick={() => setPemohonRows([])}
+          >
+            Kosongkan data
+          </Button>
+          <Button
+            variant="secondary"
+            size="md"
+            data-test="restore-table-data"
+            onClick={() => setPemohonRows(DAFTAR_PEMOHON)}
+          >
+            Pulihkan data
+          </Button>
+        </div>
+
         <div className="space-y-8" data-test="datatable-pemohon">
           <DataTable
-            data={DAFTAR_PEMOHON}
+            data={pemohonRows}
             columns={PEMOHON_COLUMNS}
             getRowKey={(row) => row.id}
             caption="Daftar pemohon portal pembiayaan"
             pageSize={5}
+            emptyState={{
+              title: "Daftar pemohon dikosongkan",
+              description:
+                "Klik Pulihkan data untuk menampilkan kembali seluruh pemohon.",
+              action: (
+                <Button
+                  variant="secondary"
+                  size="md"
+                  onClick={() => setPemohonRows(DAFTAR_PEMOHON)}
+                >
+                  Pulihkan data
+                </Button>
+              ),
+            }}
           />
 
           <div data-test="datatable-kosong">

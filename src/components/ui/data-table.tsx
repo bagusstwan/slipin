@@ -102,7 +102,7 @@ export function DataTable<T>({
   const [page, setPage] = useState(1);
 
   const sortedData = useMemo(() => {
-    if (!sort) {
+    if (!sort || data.length === 0) {
       return data;
     }
     const column = columns.find((col) => col.id === sort.columnId);
@@ -180,11 +180,7 @@ export function DataTable<T>({
             <tr>
               {columns.map((column) => {
                 const direction: DataTableSortDirection =
-                  sort?.columnId === column.id
-                    ? sort.direction
-                    : column.sortable
-                      ? "none"
-                      : "none";
+                  sort?.columnId === column.id ? sort.direction : "none";
 
                 return (
                   <th
