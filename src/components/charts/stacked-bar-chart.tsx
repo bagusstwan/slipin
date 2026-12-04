@@ -108,7 +108,8 @@ export function StackedBarChart({
   const marginLeft = 50;
   const tentativelyCompactSlot = (width - marginLeft - 16) / data.length;
   const needTotalStagger = tentativelyCompactSlot < 60;
-  const marginTop = needTotalStagger ? 46 : 28;
+  const marginTop =
+    tentativelyCompactSlot < 42 ? 66 : needTotalStagger ? 48 : 28;
   const marginBottom = 28;
 
   // Compute preliminary bar width to decide whether right margin is needed for outside labels
@@ -187,7 +188,7 @@ export function StackedBarChart({
     };
   });
 
-  // Compute bar total label coordinates; on narrow screens push odd bars above neighbors
+  // Compute bar total label coordinates; resolve collisions upward on narrow widths
   const barTops = bars.map((bar) => {
     const topSeg =
       bar.topPositiveIndex >= 0
@@ -196,28 +197,64 @@ export function StackedBarChart({
     return topSeg ? topSeg.y : plotBottom;
   });
 
+  const placedTotalBoxes: Array<{
+    x1: number;
+    y1: number;
+    x2: number;
+    y2: number;
+  }> = [];
+
   const totalLabelPositions = bars.map((bar, index) => {
     const barTopY = barTops[index];
-    if (!staggerTotals || index % 2 === 0) {
-      return {
-        barTopY,
-        y: Math.max(14, barTopY - 8),
-        needsLeader: false,
-        text: formatJuta(bar.total),
-      };
+    const text = formatJuta(bar.total);
+    const labelW = estimateMonoTextWidth(text, 12);
+    const isLastRightAnchor =
+      staggerTotals && hasLineOverlay && index === bars.length - 1;
+    const isFirstLeftClipped = bar.centerX - labelW / 2 < marginLeft;
+    const anchor: "start" | "middle" | "end" = isLastRightAnchor
+      ? "end"
+      : isFirstLeftClipped
+        ? "start"
+        : "middle";
+    const x = isLastRightAnchor
+      ? bar.barX + barWidth
+      : isFirstLeftClipped
+        ? marginLeft
+        : bar.centerX;
+    const boxLeft =
+      anchor === "start" ? x : anchor === "end" ? x - labelW : x - labelW / 2;
+    const boxRight = boxLeft + labelW;
+
+    let y = Math.max(14, barTopY - 8);
+    if (staggerTotals) {
+      while (
+        y > 16 &&
+        placedTotalBoxes.some(
+          (b) =>
+            boxLeft - 3 < b.x2 &&
+            boxRight + 3 > b.x1 &&
+            y - 14 < b.y2 &&
+            y + 3 > b.y1
+        )
+      ) {
+        y = Math.max(14, y - 17);
+      }
     }
-    const leftEvenY = barTops[index - 1] - 8;
-    const rightEvenY =
-      index + 1 < barTops.length ? barTops[index + 1] - 8 : leftEvenY;
-    const oddY = Math.max(
-      14,
-      Math.min(barTopY - 8, leftEvenY - 17, rightEvenY - 17)
-    );
+
+    placedTotalBoxes.push({
+      x1: boxLeft - 2,
+      y1: y - 13,
+      x2: boxRight + 2,
+      y2: y + 3,
+    });
+
     return {
       barTopY,
-      y: oddY,
-      needsLeader: barTopY - oddY > 12,
-      text: formatJuta(bar.total),
+      y,
+      x,
+      anchor,
+      needsLeader: barTopY - y > 12,
+      text,
     };
   });
 
@@ -406,35 +443,9 @@ export function StackedBarChart({
                   />
                 ) : null}
                 <text
-                  x={
-                    staggerTotals &&
-                    rightLabelsRaw.length > 0 &&
-                    barIdx === bars.length - 1
-                      ? bar.barX + barWidth
-                      : bar.centerX -
-                            estimateMonoTextWidth(
-                              totalLabelPositions[barIdx].text
-                            ) /
-                              2 <
-                          marginLeft
-                        ? marginLeft
-                        : bar.centerX
-                  }
+                  x={totalLabelPositions[barIdx].x}
                   y={totalLabelPositions[barIdx].y}
-                  textAnchor={
-                    staggerTotals &&
-                    rightLabelsRaw.length > 0 &&
-                    barIdx === bars.length - 1
-                      ? "end"
-                      : bar.centerX -
-                            estimateMonoTextWidth(
-                              totalLabelPositions[barIdx].text
-                            ) /
-                              2 <
-                          marginLeft
-                        ? "start"
-                        : "middle"
-                  }
+                  textAnchor={totalLabelPositions[barIdx].anchor}
                   fontSize={12}
                   fontWeight={500}
                   fill="var(--ink)"

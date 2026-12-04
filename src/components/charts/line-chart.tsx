@@ -32,7 +32,7 @@ interface TextBox {
 }
 
 function estimateTextWidth(text: string, fontSize = 12, mono = false): number {
-  return text.length * fontSize * (mono ? 0.62 : 0.56);
+  return text.length * fontSize * (mono ? 0.62 : 0.48);
 }
 
 function makeTextBox(
@@ -50,10 +50,10 @@ function makeTextBox(
         ? anchorX - w
         : anchorX - w / 2;
   return {
-    x1: x1 - 2,
-    y1: baselineY - 12,
-    x2: x1 + w + 2,
-    y2: baselineY + 3,
+    x1: x1 - 4,
+    y1: baselineY - 16,
+    x2: x1 + w + 4,
+    y2: baselineY + 6,
   };
 }
 
@@ -215,11 +215,13 @@ export function LineChart({
 
   if (avgY !== undefined) {
     const candidates = [
-      avgY - 6,
-      avgY + 15,
-      avgY - 20,
+      avgY - 8,
+      avgY + 16,
       avgY + 30,
-      avgY + 44,
+      avgY + 46,
+      avgY + 60,
+      avgY + 74,
+      avgY - 24,
       marginTop - 4,
     ].filter((cy) => cy >= 14 && cy <= plotBottom - 6);
 

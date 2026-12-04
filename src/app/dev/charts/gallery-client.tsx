@@ -323,7 +323,7 @@ export function ChartsGalleryClient() {
           <div data-test="frame-loading">
             <ChartFrame
               title="Contoh keadaan memuat"
-              summary={lineSummary}
+              summary={`Rata-rata bersih ${formatRupiah(rataBersih)} per bulan.`}
               tableColumns={LINE_COLUMNS}
               tableRows={RINGKASAN_ROWS}
               getRowKey={(row) => row.bulan}
