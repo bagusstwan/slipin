@@ -2,6 +2,7 @@
 
 import { AlertCircle, AlertTriangle, CheckCircle2 } from "lucide-react";
 import { useRef, type ReactNode } from "react";
+import { Badge, type BadgeTone } from "@/components/ui";
 import type { ZonaCicilan } from "@/data/types";
 import { cn } from "@/lib/cn";
 import { formatPersen } from "@/lib/format";
@@ -16,7 +17,7 @@ export interface ZoneMeterProps {
 
 interface ZoneMeta {
   label: "Aman" | "Waspada" | "Berisiko";
-  badgeClass: string;
+  tone: BadgeTone;
   summary: string;
   icon: ReactNode;
 }
@@ -24,20 +25,20 @@ interface ZoneMeta {
 const ZONE_META: Record<ZonaCicilan, ZoneMeta> = {
   aman: {
     label: "Aman",
-    badgeClass: "border-success bg-success-soft text-success",
+    tone: "success",
     summary: "Cicilan berada di dalam batas aman 30% pendapatan bersih.",
     icon: <CheckCircle2 aria-hidden="true" size={16} strokeWidth={1.5} />,
   },
   waspada: {
     label: "Waspada",
-    badgeClass: "border-warning-ink bg-warning-soft text-warning-ink",
+    tone: "warning",
     summary:
       "Cicilan berada di rentang 30% hingga 40%, ruang cadangan mulai sempit.",
     icon: <AlertTriangle aria-hidden="true" size={16} strokeWidth={1.5} />,
   },
   berisiko: {
     label: "Berisiko",
-    badgeClass: "border-danger bg-danger-soft text-danger",
+    tone: "danger",
     summary: "Cicilan melampaui 40% pendapatan bersih.",
     icon: <AlertCircle aria-hidden="true" size={16} strokeWidth={1.5} />,
   },
@@ -131,37 +132,56 @@ export function ZoneMeter({
 
           {/* Threshold marks below track */}
           <div aria-hidden="true" className="relative mt-2 h-4">
-            <span className="text-ink-3 absolute left-1/2 -translate-x-1/2 font-mono text-xs tabular-nums">
+            <span
+              data-zone-threshold="30"
+              className="text-ink-3 absolute left-1/2 -translate-x-1/2 font-mono text-xs whitespace-nowrap tabular-nums"
+            >
               30%
             </span>
-            <span className="text-ink-3 absolute left-2/3 -translate-x-1/2 font-mono text-xs tabular-nums">
+            <span
+              data-zone-threshold="40"
+              className="text-ink-3 absolute -translate-x-1/2 font-mono text-xs whitespace-nowrap tabular-nums"
+              style={{ left: "66.6667%" }}
+            >
               40%
             </span>
           </div>
 
-          {/* Zone names below thresholds */}
+          {/* Zone names centered directly beneath each zone */}
           <div
             aria-hidden="true"
-            className="text-ink-2 mt-1 grid grid-cols-[3fr_1fr_2fr] text-xs font-medium"
+            className="text-ink-2 relative mt-1 h-4 text-xs font-medium"
           >
-            <span className="text-center">Aman</span>
-            <span className="text-center">Waspada</span>
-            <span className="text-center">Berisiko</span>
+            <span
+              data-zone-name="aman"
+              className="absolute -translate-x-1/2 whitespace-nowrap"
+              style={{ left: "25%" }}
+            >
+              Aman
+            </span>
+            <span
+              data-zone-name="waspada"
+              className="absolute -translate-x-1/2 whitespace-nowrap"
+              style={{ left: "58.3333%" }}
+            >
+              Waspada
+            </span>
+            <span
+              data-zone-name="berisiko"
+              className="absolute -translate-x-1/2 whitespace-nowrap"
+              style={{ left: "83.3333%" }}
+            >
+              Berisiko
+            </span>
           </div>
         </div>
       </div>
 
       {/* Active zone result statement with icon + text */}
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span
-          className={cn(
-            "inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-0.5 text-xs font-medium",
-            meta.badgeClass
-          )}
-        >
-          {meta.icon}
-          <span>{meta.label}</span>
-        </span>
+        <Badge tone={meta.tone} icon={meta.icon} data-zone-badge="true">
+          {meta.label}
+        </Badge>
         <span className="text-ink-2 text-sm">{meta.summary}</span>
       </div>
     </div>
