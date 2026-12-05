@@ -1,3 +1,60 @@
-export default function PembiayaanDetailPage() {
-  return <h1>Detail Laporan Pemohon</h1>;
+import { Suspense } from "react";
+import { LenderDetailClient } from "@/components/lender-detail/lender-detail-client";
+import { Card, Skeleton } from "@/components/ui";
+import {
+  BIAYA_BULANAN,
+  DAFTAR_PEMOHON,
+  DAFTAR_PIHAK_AKSES,
+  DAFTAR_PLATFORM,
+  DEMO_TODAY,
+  KONSISTENSI_PEKERJA,
+  PENDAPATAN_BULANAN,
+  SKENARIO_SIMULASI_DEFAULT,
+} from "@/data";
+import { susunDetailPemohon } from "@/lib/lender-detail";
+
+export function generateStaticParams() {
+  return DAFTAR_PEMOHON.map((item) => ({ id: item.id }));
+}
+
+async function LenderDetailLoader({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const lembagaNama = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Bank Contoh";
+  const detail = susunDetailPemohon({
+    id,
+    daftarPemohon: DAFTAR_PEMOHON,
+    daftarPlatform: DAFTAR_PLATFORM,
+    pendapatanPekerjaUtama: PENDAPATAN_BULANAN,
+    biayaPekerjaUtama: BIAYA_BULANAN,
+    konsistensiUtama: KONSISTENSI_PEKERJA,
+    skenarioSimulasi: SKENARIO_SIMULASI_DEFAULT,
+    tanggalHariIni: DEMO_TODAY,
+  });
+
+  return <LenderDetailClient detail={detail} lembagaNama={lembagaNama} />;
+}
+
+export default function PembiayaanDetailPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <Card title="Memuat detail pemohon">
+          <div className="space-y-3">
+            <Skeleton variant="line" label="Memuat ringkasan pemohon" />
+            <Skeleton variant="block" label="Memuat grafik" className="h-56" />
+          </div>
+        </Card>
+      }
+    >
+      <LenderDetailLoader params={params} />
+    </Suspense>
+  );
 }
