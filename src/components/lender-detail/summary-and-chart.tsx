@@ -44,7 +44,6 @@ export function SummaryAndChart({ detail }: SummaryAndChartProps) {
           label="Pendapatan bersih rata-rata"
           value={formatRupiah(detail.bersihRataRata)}
           helper={kotorBiayaHelper}
-          emphasis="primary"
           data-test="detail-avg-net"
         />
         <Stat
