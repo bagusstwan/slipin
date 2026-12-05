@@ -39,31 +39,36 @@ export function SummaryAndChart({ detail }: SummaryAndChartProps) {
         Ringkasan pendapatan dan tren 6 bulan
       </h2>
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="space-y-4">
         <Stat
           label="Pendapatan bersih rata-rata"
           value={formatRupiah(detail.bersihRataRata)}
           helper={kotorBiayaHelper}
+          emphasis="primary"
           data-test="detail-avg-net"
         />
-        <Stat
-          label="Kapasitas cicilan aman (30%)"
-          value={formatRupiah(detail.kapasitasAman)}
-          helper="Batas cicilan bulanan yang direkomendasikan"
-          data-test="detail-safe-capacity"
-        />
-        <Stat
-          label="Konsistensi pendapatan"
-          value={detail.konsistensi.label}
-          helper="Evaluasi kestabilan dari unggahan 6 bulan"
-          data-test="detail-consistency"
-        />
-        <Stat
-          label={`Simulasi contoh (${detail.simulasi.jenisPembiayaan})`}
-          value={formatRupiah(detail.simulasi.cicilanBulanan)}
-          helper={`Rasio ${formatPersen(detail.simulasi.rasio, 1)} · zona ${detail.simulasi.labelZona}`}
-          data-test="detail-simulation"
-        />
+
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <Stat
+            label="Kapasitas cicilan aman (30%)"
+            value={formatRupiah(detail.kapasitasAman)}
+            helper="Batas cicilan bulanan yang direkomendasikan"
+            data-test="detail-safe-capacity"
+          />
+          <Stat
+            label="Konsistensi pendapatan"
+            value={detail.konsistensi.label}
+            helper="Evaluasi kestabilan dari unggahan 6 bulan"
+            data-test="detail-consistency"
+          />
+          <Stat
+            label={`Simulasi contoh (${detail.simulasi.jenisPembiayaan})`}
+            value={formatRupiah(detail.simulasi.cicilanBulanan)}
+            helper={`Rasio ${formatPersen(detail.simulasi.rasio, 1)} · zona ${detail.simulasi.labelZona}`}
+            className="sm:col-span-2 lg:col-span-1"
+            data-test="detail-simulation"
+          />
+        </div>
       </div>
 
       <ChartFrame
