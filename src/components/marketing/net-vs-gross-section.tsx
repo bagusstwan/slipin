@@ -23,22 +23,21 @@ export function NetVsGrossSection() {
 
   return (
     <div className="relative z-20">
-      {/* Lengkung lembut transisi dari Deep Emerald ke Ivory */}
-      <div data-theme="luxury-light" className="bg-transparent">
+      {/* Lengkung lembut transisi dari Pearl White ke Putih Murni */}
+      <div className="bg-bg">
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 56"
           preserveAspectRatio="none"
-          className="text-bg block h-10 w-full sm:h-14"
+          className="text-surface block h-10 w-full sm:h-14"
         >
           <path d="M0,56 Q720,0 1440,56 L1440,56 L0,56 Z" fill="currentColor" />
         </svg>
       </div>
 
       <section
-        data-theme="luxury-light"
         aria-labelledby="heading-bersih-kotor"
-        className="bg-bg text-ink py-20 sm:py-28"
+        className="bg-surface text-ink py-20 sm:py-28"
       >
         <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
           <Reveal>
@@ -100,8 +99,8 @@ export function NetVsGrossSection() {
                     y1="0"
                     x2="10"
                     y2="420"
-                    stroke="var(--accent)"
-                    strokeOpacity="0.45"
+                    stroke="var(--accent-dark)"
+                    strokeOpacity="0.32"
                     strokeWidth="1"
                   />
                 </svg>
@@ -168,7 +167,7 @@ export function NetVsGrossSection() {
                     </ul>
                   </div>
 
-                  <div className="bg-primary text-ink-inverse flex flex-wrap items-center justify-between gap-3 rounded-[14px] px-5 py-5">
+                  <div className="border-accent/45 bg-champagne-tint text-ink flex flex-wrap items-center justify-between gap-3 rounded-[14px] border px-5 py-5">
                     <span className="text-sm font-medium">
                       Bersih {formatBulan(pendapatanNov.bulan)} (
                       {formatRupiah(kotorNov)} - {formatRupiah(jumlahBiayaNov)})
@@ -177,7 +176,7 @@ export function NetVsGrossSection() {
                       data-test="nov-bersih"
                       value={bersihNov}
                       format="rupiah"
-                      className="text-accent font-serif text-3xl font-semibold whitespace-nowrap sm:text-4xl"
+                      className="luxury-text-gold font-serif text-3xl font-semibold whitespace-nowrap sm:text-4xl"
                     />
                   </div>
                 </div>
@@ -187,14 +186,13 @@ export function NetVsGrossSection() {
         </div>
       </section>
 
-      {/* Potongan miring 2 derajat kembali ke latar gelap Deep Emerald */}
-      <div data-theme="luxury-light" className="bg-bg">
+      {/* Potongan miring 2 derajat menuju blok tint champagne muda */}
+      <div className="bg-surface">
         <svg
           aria-hidden="true"
-          data-theme="luxury-dark"
           viewBox="0 0 1440 48"
           preserveAspectRatio="none"
-          className="text-surface-sunk block h-9 w-full sm:h-12"
+          className="text-champagne-tint block h-9 w-full sm:h-12"
         >
           <polygon points="0,48 1440,0 1440,48" fill="currentColor" />
         </svg>

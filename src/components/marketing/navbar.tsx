@@ -63,14 +63,19 @@ export function Navbar() {
       data-scrolled={scrolled ? "true" : "false"}
       className="sticky top-0 z-30 bg-transparent"
     >
-      {/* Lapisan kaca gelap bertransisi opacity murni tanpa melompatkan tata letak */}
+      {/* Lapisan kaca putih tipis dengan hairline emas saat scroll tanpa melompatkan tata letak */}
       <div
         aria-hidden="true"
         className={cn(
-          "border-border bg-surface/85 shadow-e1 duration-panel ease-standard pointer-events-none absolute inset-0 border-b backdrop-blur-md transition-opacity motion-reduce:transition-none",
+          "border-border bg-surface/80 shadow-e1 duration-panel ease-standard pointer-events-none absolute inset-0 border-b backdrop-blur-md transition-opacity motion-reduce:transition-none",
           scrolled ? "opacity-100" : "opacity-0"
         )}
-      />
+      >
+        <div
+          className="luxury-hairline absolute inset-x-0 bottom-0"
+          aria-hidden="true"
+        />
+      </div>
 
       <div className="relative mx-auto flex h-18 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-8">
         <Link
@@ -103,7 +108,12 @@ export function Navbar() {
           >
             Masuk
           </Link>
-          <Button href="/sign-in" variant="primary" size="md">
+          <Button
+            href="/sign-in"
+            variant="primary"
+            size="md"
+            className="luxury-btn-gold"
+          >
             Coba prototype
           </Button>
         </div>
@@ -158,7 +168,7 @@ export function Navbar() {
               variant="primary"
               size="md"
               onClick={() => setOpen(false)}
-              className="w-full"
+              className="luxury-btn-gold w-full"
             >
               Coba prototype
             </Button>

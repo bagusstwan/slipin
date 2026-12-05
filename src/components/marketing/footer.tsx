@@ -3,7 +3,7 @@ import { SlipinMark } from "./brand-mark";
 
 export function Footer() {
   return (
-    <footer className="border-border bg-surface-sunk text-ink relative z-20 border-t">
+    <footer className="luxury-navy-band border-border relative z-20 border-t">
       <div className="luxury-hairline" aria-hidden="true" />
       <div className="mx-auto max-w-[1200px] px-4 py-14 sm:px-8">
         <div className="border-border mb-10 flex flex-col justify-between gap-4 border-b pb-8 sm:flex-row sm:items-center">

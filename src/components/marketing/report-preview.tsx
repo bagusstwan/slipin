@@ -25,7 +25,7 @@ export function ReportPreview() {
       </p>
 
       <HeroTiltFrame>
-        <div className="luxury-card overflow-hidden p-5 backdrop-blur-md sm:p-7">
+        <div className="luxury-glass overflow-hidden p-5 sm:p-7">
           <div className="border-border flex flex-wrap items-center justify-between gap-3 border-b pb-4">
             <div>
               <p className="text-ink-2 text-xs font-medium">
@@ -41,11 +41,12 @@ export function ReportPreview() {
               <p className="text-ink-3 text-xs font-medium">
                 Pendapatan bersih rata-rata
               </p>
-              <p className="text-accent mt-1 font-serif text-3xl font-semibold sm:text-4xl">
+              <p className="mt-1 font-serif text-3xl font-semibold sm:text-4xl">
                 <CountUpText
                   data-test="preview-avg-net"
                   value={rataBersih}
                   format="rupiah"
+                  className="luxury-text-gold"
                 />
               </p>
             </div>
@@ -61,7 +62,7 @@ export function ReportPreview() {
       {/* Kartu kedua ringkas menimpa sudut bawah pratinjau untuk kedalaman */}
       <div
         aria-hidden="true"
-        className="border-border-strong bg-surface-sunk shadow-e2 mt-4 flex items-center justify-between gap-4 rounded-[20px] border px-4 py-3 backdrop-blur-md lg:absolute lg:-bottom-2 lg:-left-10 lg:mt-0 lg:w-72 lg:-rotate-2"
+        className="border-border-strong bg-surface shadow-e2 mt-4 flex items-center justify-between gap-4 rounded-[20px] border px-4 py-3 lg:absolute lg:-bottom-2 lg:-left-10 lg:mt-0 lg:w-72 lg:-rotate-2"
       >
         <div className="space-y-1">
           <StatusBadge status="Terverifikasi" />
@@ -69,7 +70,7 @@ export function ReportPreview() {
             Konsistensi {KONSISTENSI_PEKERJA.label}
           </p>
         </div>
-        <p className="text-accent font-mono text-xl font-medium tabular-nums">
+        <p className="text-accent-ink font-mono text-xl font-medium tabular-nums">
           {KONSISTENSI_PEKERJA.nilai}/100
         </p>
       </div>

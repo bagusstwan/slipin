@@ -26,8 +26,8 @@ function StepOutlineNumber({ num }: { num: string }) {
         y="76"
         textAnchor="end"
         fill="none"
-        stroke="var(--accent)"
-        strokeOpacity="0.26"
+        stroke="var(--accent-dark)"
+        strokeOpacity="0.22"
         strokeWidth="1.25"
         className="font-serif text-[74px] font-semibold"
       >
@@ -75,24 +75,26 @@ export function BentoHowItWorks() {
         </Reveal>
 
         <ol className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:grid-rows-2">
-          {/* Sel 01: Bento besar menimpa 2 baris di kiri */}
+          {/* Sel 01: Bento besar menimpa 2 baris di kiri dengan bingkai tipis emas logam */}
           <li className="lg:col-span-5 lg:row-span-2">
-            <Reveal className="luxury-card relative flex h-full flex-col justify-between gap-6 overflow-hidden p-6 sm:p-8">
-              <StepOutlineNumber num="01" />
-              <div className="relative z-10 space-y-3 pr-16">
-                <p className="text-accent-ink font-mono text-xs font-medium tracking-[0.03em]">
-                  Langkah 1
-                </p>
-                <h3 className="text-ink font-serif text-2xl font-medium">
-                  Unggah
-                </h3>
-                <p className="text-ink-2 text-sm leading-relaxed">
-                  Foto atau pilih tangkapan layar rekap mingguan dari aplikasi
-                  yang Anda gunakan (JPG, PNG, atau PDF hingga 10 MB).
-                </p>
-              </div>
-              <div className="relative z-10">
-                <StaticDropzonePreview />
+            <Reveal className="luxury-gold-frame shadow-e2 h-full">
+              <div className="bg-surface relative flex h-full flex-col justify-between gap-6 overflow-hidden rounded-[23px] p-6 sm:p-8">
+                <StepOutlineNumber num="01" />
+                <div className="relative z-10 space-y-3 pr-16">
+                  <p className="text-accent-ink font-mono text-xs font-medium tracking-[0.03em]">
+                    Langkah 1
+                  </p>
+                  <h3 className="text-ink font-serif text-2xl font-medium">
+                    Unggah
+                  </h3>
+                  <p className="text-ink-2 text-sm leading-relaxed">
+                    Foto atau pilih tangkapan layar rekap mingguan dari aplikasi
+                    yang Anda gunakan (JPG, PNG, atau PDF hingga 10 MB).
+                  </p>
+                </div>
+                <div className="relative z-10">
+                  <StaticDropzonePreview />
+                </div>
               </div>
             </Reveal>
           </li>

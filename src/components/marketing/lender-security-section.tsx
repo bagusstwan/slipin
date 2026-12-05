@@ -45,10 +45,10 @@ export function LenderSecuritySection() {
 
   return (
     <>
-      {/* Blok 6: Untuk pemberi pembiayaan (gelap, kontainer 1000px) */}
+      {/* Blok 6: Untuk pemberi pembiayaan (tint champagne muda, kontainer 1000px) */}
       <section
         aria-labelledby="heading-pembiayaan"
-        className="bg-surface-sunk relative z-20 py-24 sm:py-32"
+        className="bg-champagne-tint relative z-20 py-24 sm:py-32"
       >
         <div className="mx-auto max-w-[1000px] px-4 sm:px-8">
           <Reveal>
@@ -69,7 +69,7 @@ export function LenderSecuritySection() {
                   atas persetujuan pekerja atau langganan portal, dengan besaran
                   ditetapkan pada tahap uji coba dengan mitra.
                 </p>
-                <div className="bg-accent-soft border-border rounded-md border p-4">
+                <div className="bg-surface border-border-strong rounded-md border p-4">
                   <p className="measure text-ink text-sm font-medium">
                     Slipin menampilkan pendapatan bersih dan kapasitas cicilan
                     aman; bukan perantara pinjaman dan tidak menerima komisi
@@ -154,24 +154,16 @@ export function LenderSecuritySection() {
         </div>
       </section>
 
-      {/* Transisi miring ke bagian terang Keamanan */}
-      <div className="relative z-20">
-        <div data-theme="luxury-light" className="bg-transparent">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 1440 48"
-            preserveAspectRatio="none"
-            className="text-bg block h-9 w-full sm:h-12"
-          >
-            <polygon points="0,48 1440,0 1440,48" fill="currentColor" />
-          </svg>
+      {/* Garis pemisah emas lembut lalu Blok 7: Keamanan pada latar champagne muda */}
+      <div className="bg-champagne-tint relative z-20">
+        <div className="mx-auto max-w-[1200px] px-4 sm:px-8">
+          <div className="luxury-hairline" aria-hidden="true" />
         </div>
 
         <section
           id="security"
-          data-theme="luxury-light"
           aria-labelledby="heading-keamanan"
-          className="bg-bg text-ink scroll-mt-20 py-24 sm:py-32"
+          className="text-ink scroll-mt-20 py-24 sm:py-32"
         >
           <div className="mx-auto grid max-w-[1200px] grid-cols-1 gap-12 px-4 sm:px-8 lg:grid-cols-12">
             <Reveal className="space-y-4 lg:col-span-4">
@@ -214,10 +206,9 @@ export function LenderSecuritySection() {
           </div>
         </section>
 
-        <div data-theme="luxury-light" className="bg-bg">
+        <div className="bg-champagne-tint">
           <svg
             aria-hidden="true"
-            data-theme="luxury-dark"
             viewBox="0 0 1440 56"
             preserveAspectRatio="none"
             className="text-bg block h-10 w-full sm:h-14"

@@ -52,7 +52,11 @@ const PROOF_ITEMS: readonly ProofItem[] = [
 
 export function ProofBar() {
   return (
-    <section aria-labelledby="heading-bukti" data-test="proof-bar">
+    <section
+      aria-labelledby="heading-bukti"
+      data-test="proof-bar"
+      className="bg-surface"
+    >
       <div className="mx-auto max-w-[1200px] px-4 py-24 sm:px-8 sm:py-32">
         <Reveal>
           <div className="flex flex-col justify-between gap-3 pb-8 sm:flex-row sm:items-end">
@@ -77,13 +81,14 @@ export function ProofBar() {
               className="flex flex-col justify-between gap-6"
             >
               <div>
-                <p className="tracking-heading text-accent font-serif text-[4rem] leading-none font-medium sm:text-[4.75rem] lg:text-[5.25rem]">
+                <p className="tracking-heading font-serif text-[4rem] leading-none font-medium sm:text-[4.75rem] lg:text-[5.25rem]">
                   <CountUpText
                     value={item.value}
                     format={item.format}
                     decimals={item.decimals}
                     prefix={item.prefix}
                     suffix={item.suffix}
+                    className="luxury-text-gold"
                   />
                 </p>
                 <p className="text-ink mt-5 text-base leading-relaxed">

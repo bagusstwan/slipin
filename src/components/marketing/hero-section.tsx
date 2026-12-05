@@ -11,9 +11,9 @@ export function HeroSection() {
           <div className="flex items-center gap-3">
             <span
               aria-hidden="true"
-              className="hero-hairline-draw bg-accent inline-block h-px w-12"
+              className="hero-hairline-draw bg-accent-dark inline-block h-px w-12"
             />
-            <p className="text-ink-2 text-sm font-medium tracking-[0.03em]">
+            <p className="text-accent-ink text-sm font-medium tracking-[0.03em]">
               Untuk pengemudi dan kurir multi-platform
             </p>
           </div>
@@ -25,7 +25,7 @@ export function HeroSection() {
             <span className="block overflow-hidden pb-2">
               <span className="hero-line-delay block">
                 Buktikan dengan{" "}
-                <span className="text-accent font-medium italic">
+                <span className="luxury-text-gold font-medium italic">
                   satu laporan.
                 </span>
               </span>
@@ -39,7 +39,12 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-wrap items-center gap-4 pt-2">
-            <Button href="/sign-in" variant="primary" size="lg">
+            <Button
+              href="/sign-in"
+              variant="primary"
+              size="lg"
+              className="luxury-btn-gold"
+            >
               Coba prototype
             </Button>
             <Link
@@ -62,7 +67,7 @@ export function HeroSection() {
         <div className="reveal-up-delay relative z-10 lg:col-span-5 lg:-ml-6">
           <div
             aria-hidden="true"
-            className="bg-accent/15 pointer-events-none absolute -top-10 -right-12 h-72 w-72 rounded-[999px] blur-3xl"
+            className="bg-accent-light/45 pointer-events-none absolute -top-10 -right-12 h-72 w-72 rounded-[999px] blur-3xl"
           />
           <div className="lg:w-[106%] xl:w-[114%]">
             <ReportPreview />
