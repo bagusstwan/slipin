@@ -30,7 +30,7 @@ export function MiniSparkline({ values }: { values: readonly number[] }) {
         <path
           d={d}
           fill="none"
-          stroke="var(--accent)"
+          stroke="var(--accent-ink)"
           strokeWidth="1.75"
           strokeLinecap="round"
           pathLength={100}
@@ -42,7 +42,7 @@ export function MiniSparkline({ values }: { values: readonly number[] }) {
               : "stroke-dashoffset 700ms var(--ease-standard)",
           }}
         />
-        <circle cx={last.x} cy={last.y} r={3} fill="var(--accent)" />
+        <circle cx={last.x} cy={last.y} r={3} fill="var(--accent-dark)" />
       </svg>
     </div>
   );

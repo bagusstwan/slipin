@@ -28,9 +28,8 @@ export function NetVsGrossBars({ className }: { className?: string }) {
   return (
     <div
       ref={containerRef}
-      data-theme="luxury-dark"
       className={cn(
-        "border-border-strong bg-bg text-ink rounded-[20px] border p-5 sm:p-7",
+        "border-border bg-surface-sunk/75 text-ink rounded-[20px] border p-5 sm:p-7",
         className
       )}
     >
@@ -42,7 +41,7 @@ export function NetVsGrossBars({ className }: { className?: string }) {
       </p>
 
       <div className="space-y-6" aria-hidden="true">
-        {/* Batang 1: Pendapatan Kotor (ivory 25%) */}
+        {/* Batang 1: Pendapatan Kotor (kotak abu kebiruan terang) */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-ink-2 text-xs font-medium">
@@ -52,9 +51,9 @@ export function NetVsGrossBars({ className }: { className?: string }) {
               {formatRupiah(kotorNov)}
             </span>
           </div>
-          <div className="bg-surface-sunk h-7 w-full overflow-hidden rounded-[999px]">
+          <div className="bg-surface border-border h-7 w-full overflow-hidden rounded-sm border">
             <div
-              className="bg-ink/25 h-full w-full rounded-[999px]"
+              className="bg-ink/20 border-ink-3/40 h-full w-full rounded-sm border"
               style={{
                 transformOrigin: "left",
                 transform: revealed ? "scaleX(1)" : "scaleX(0)",
@@ -64,18 +63,18 @@ export function NetVsGrossBars({ className }: { className?: string }) {
           </div>
         </div>
 
-        {/* Batang 2: Pendapatan Bersih (emas) + segmen potongan biaya bergaris miring (pattern SVG) */}
+        {/* Batang 2: Pendapatan Bersih (emas logam pill) + potongan biaya bergaris miring emas muda */}
         <div className="space-y-2">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <span className="text-ink text-xs font-medium">
               Pendapatan bersih vs potongan biaya kerja
             </span>
-            <span className="text-accent font-serif text-xl font-semibold tabular-nums sm:text-2xl">
+            <span className="luxury-text-gold font-serif text-xl font-semibold tabular-nums sm:text-2xl">
               {formatRupiah(bersihNov)}
             </span>
           </div>
 
-          <div className="bg-surface-sunk relative flex h-8 w-full overflow-hidden rounded-[999px]">
+          <div className="bg-surface border-border relative flex h-8 w-full overflow-hidden rounded-[999px] border">
             <div
               className="flex h-full w-full overflow-hidden rounded-[999px]"
               style={{
@@ -87,11 +86,15 @@ export function NetVsGrossBars({ className }: { className?: string }) {
               }}
             >
               <div
-                className="bg-accent h-full shrink-0 rounded-l-[999px]"
-                style={{ width: `${bersihPct.toFixed(2)}%` }}
+                className="h-full shrink-0 rounded-l-[999px]"
+                style={{
+                  width: `${bersihPct.toFixed(2)}%`,
+                  backgroundImage:
+                    "linear-gradient(90deg, var(--accent-light) 0%, var(--accent) 55%, var(--accent-dark) 100%)",
+                }}
               />
               <div
-                className="h-full shrink-0 rounded-r-[999px]"
+                className="bg-champagne-tint h-full shrink-0 rounded-r-[999px]"
                 style={{ width: `${biayaPct.toFixed(2)}%` }}
               >
                 <svg className="block h-full w-full">
@@ -108,8 +111,8 @@ export function NetVsGrossBars({ className }: { className?: string }) {
                         y1="0"
                         x2="0"
                         y2="8"
-                        stroke="var(--danger)"
-                        strokeWidth="2.5"
+                        stroke="var(--accent-dark)"
+                        strokeWidth="2.2"
                         strokeOpacity="0.65"
                       />
                     </pattern>
@@ -125,7 +128,7 @@ export function NetVsGrossBars({ className }: { className?: string }) {
           </div>
 
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
-            <span className="text-accent-ink font-mono">
+            <span className="text-accent-ink font-mono font-medium">
               Bersih {Math.round(bersihPct)}%
             </span>
             <span className="text-danger font-mono font-medium">

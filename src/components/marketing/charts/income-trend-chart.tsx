@@ -89,7 +89,12 @@ export function IncomeTrendChart({
 
         <defs>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.32" />
+            <stop
+              offset="0%"
+              stopColor="var(--accent-light)"
+              stopOpacity="0.65"
+            />
+            <stop offset="48%" stopColor="var(--accent)" stopOpacity="0.22" />
             <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
           </linearGradient>
         </defs>
@@ -112,14 +117,14 @@ export function IncomeTrendChart({
             );
           })}
 
-          {/* Garis rata-rata putus-putus dengan label */}
+          {/* Garis rata-rata putus-putus abu navy dengan label Ink Navy */}
           <line
             x1={padL}
             x2={vbW - padR}
             y1={avgY}
             y2={avgY}
-            stroke="var(--accent)"
-            strokeOpacity="0.55"
+            stroke="var(--ink-3)"
+            strokeOpacity="0.62"
             strokeWidth="1"
             strokeDasharray="4 4"
           />
@@ -128,14 +133,14 @@ export function IncomeTrendChart({
               x={padL}
               y={avgY - 6}
               fontSize="11"
-              fill="var(--accent-ink)"
+              fill="var(--ink)"
               className="font-mono"
             >
               rata-rata {formatRupiah(rata)}
             </text>
           ) : null}
 
-          {/* Isi area gradien emas fade-in */}
+          {/* Isi area gradien emas logam fade-in */}
           <path
             d={areaPath}
             fill={`url(#${gradId})`}
@@ -147,11 +152,11 @@ export function IncomeTrendChart({
             }}
           />
 
-          {/* Kurva halus monotone cubic tergambar dengan stroke-dashoffset */}
+          {/* Kurva halus monotone cubic emas tua tergambar dengan stroke-dashoffset */}
           <path
             d={linePath}
             fill="none"
-            stroke="var(--accent)"
+            stroke="var(--accent-ink)"
             strokeWidth="2.25"
             strokeLinecap="round"
             pathLength={100}
@@ -164,20 +169,20 @@ export function IncomeTrendChart({
             }}
           />
 
-          {/* Sorotan bulan terakhir dengan penanda dan nilai */}
+          {/* Sorotan bulan terakhir dengan pendar champagne dan titik emas tegas */}
           <circle
             cx={lastPt.x}
             cy={lastPt.y}
-            r={compact ? 8 : 11}
-            fill="var(--accent)"
-            fillOpacity={0.22}
+            r={compact ? 9 : 12}
+            fill="var(--accent-light)"
+            fillOpacity={0.85}
           />
           <circle
             cx={lastPt.x}
             cy={lastPt.y}
-            r={compact ? 3.5 : 4.5}
-            fill="var(--accent)"
-            stroke="var(--bg)"
+            r={compact ? 4 : 5}
+            fill="var(--accent-dark)"
+            stroke="var(--surface)"
             strokeWidth="2"
           />
           {activeIdx === null ? (
@@ -221,9 +226,9 @@ export function IncomeTrendChart({
                   cx={pt.x}
                   cy={pt.y}
                   r={6}
-                  fill="var(--ink)"
-                  stroke="var(--accent)"
-                  strokeWidth="2"
+                  fill="var(--surface)"
+                  stroke="var(--accent-ink)"
+                  strokeWidth="2.5"
                 />
               ) : null}
               <circle
@@ -257,7 +262,7 @@ export function IncomeTrendChart({
             left: `${(focusedPt.x / vbW) * 100}%`,
             top: `${Math.max(4, ((focusedPt.y - 44) / vbH) * 100)}%`,
           }}
-          className="border-border-strong bg-surface-sunk text-ink shadow-e1 pointer-events-none absolute -translate-x-1/2 rounded-md border px-2.5 py-1.5 text-xs whitespace-nowrap"
+          className="border-border-strong bg-surface/85 text-ink shadow-e1 pointer-events-none absolute -translate-x-1/2 rounded-md border px-2.5 py-1.5 text-xs whitespace-nowrap backdrop-blur-md"
         >
           <span className="text-ink-2">{formatBulan(focusedPt.bulan)}: </span>
           <span className="text-accent-ink font-mono font-medium tabular-nums">
