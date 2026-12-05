@@ -1,5 +1,6 @@
 export * from "./akses";
 export * from "./aktivitas";
+export * from "./asumsiBiaya";
 export * from "./biaya";
 export * from "./hasilBaca";
 export * from "./konsistensi";
