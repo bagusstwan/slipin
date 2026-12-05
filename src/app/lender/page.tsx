@@ -1,18 +1,14 @@
-import { Card } from "@/components/ui";
+import { LenderListClient } from "@/components/lender/lender-list-client";
+import { DAFTAR_PEMOHON, DAFTAR_PIHAK_AKSES, DEMO_TODAY } from "@/data";
 
 export default function PembiayaanPage() {
+  const lembagaAktif = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Bank Contoh";
+
   return (
-    <div className="bg-bg text-ink min-h-dvh px-4 py-10 sm:px-8">
-      <main className="mx-auto max-w-[1200px] space-y-6">
-        <h1 className="tracking-heading text-ink font-serif text-3xl font-medium">
-          Daftar Pemohon Pembiayaan
-        </h1>
-        <Card title="Portal pemohon pembiayaan">
-          <p className="text-ink-2 text-sm">
-            Halaman ini dibangun pada tahap berikutnya.
-          </p>
-        </Card>
-      </main>
-    </div>
+    <LenderListClient
+      lembagaNama={lembagaAktif}
+      daftarPemohon={DAFTAR_PEMOHON}
+      tanggalHariIni={DEMO_TODAY}
+    />
   );
 }
