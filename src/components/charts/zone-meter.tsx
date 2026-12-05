@@ -11,6 +11,7 @@ import { useElementWidth, useRevealOnce } from "./chart-frame";
 
 export interface ZoneMeterProps {
   ratio: number;
+  zone?: ZonaCicilan;
   ariaLabel?: string;
   className?: string;
 }
@@ -48,6 +49,7 @@ const MAX_DISPLAY_RATIO = 0.6;
 
 export function ZoneMeter({
   ratio,
+  zone: zoneOverride,
   ariaLabel = "Rasio cicilan terhadap pendapatan bersih",
   className,
 }: ZoneMeterProps) {
@@ -60,7 +62,7 @@ export function ZoneMeter({
   const targetPercent = (clampedRatio / MAX_DISPLAY_RATIO) * 100;
   const currentPercent = revealed ? targetPercent : 0;
 
-  const zone = zonaCicilan(safeRatio);
+  const zone = zoneOverride ?? zonaCicilan(safeRatio);
   const meta = ZONE_META[zone];
 
   const percentValue = Number((safeRatio * 100).toFixed(1));

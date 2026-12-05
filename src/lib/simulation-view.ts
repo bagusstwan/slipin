@@ -145,6 +145,16 @@ export interface SimulationSummaryView {
   labelZonaSetelahTurun: "Aman" | "Waspada" | "Berisiko";
 }
 
+export function zonaDariRasioTampil(rasio: number): ZonaCicilan {
+  if (!Number.isFinite(rasio)) {
+    return rasio < 0 ? "aman" : "berisiko";
+  }
+  const rasioAman = Math.max(0, rasio);
+  // Samakan pembulatan 1 desimal dengan formatPersen(rasio, 1) agar label dan zona konsisten.
+  const persenTerbulat = Number((rasioAman * 100).toFixed(1));
+  return zonaCicilan(persenTerbulat / 100);
+}
+
 export function labelZonaCicilan(
   zona: ZonaCicilan
 ): "Aman" | "Waspada" | "Berisiko" {
@@ -178,7 +188,7 @@ export function hitungRingkasanSimulasi(params: {
   const { pokok, bungaTahunan, tenorBulan, bersihRataRata } = params;
   const cicilanBulanan = hitungCicilan(pokok, bungaTahunan, tenorBulan);
   const rasio = rasioCicilan(cicilanBulanan, bersihRataRata);
-  const zona = zonaCicilan(rasio);
+  const zona = zonaDariRasioTampil(rasio);
   const labelZona = labelZonaCicilan(zona);
   const sisaBulanan = sisaSetelahCicilan(bersihRataRata, cicilanBulanan);
 
@@ -188,7 +198,7 @@ export function hitungRingkasanSimulasi(params: {
     bersihRataRata,
     0.2
   );
-  const zonaSetelahTurun = zonaCicilan(rasioSetelahTurun);
+  const zonaSetelahTurun = zonaDariRasioTampil(rasioSetelahTurun);
 
   return {
     cicilanBulanan,
