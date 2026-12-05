@@ -22,7 +22,7 @@ export function DocumentPage({ laporan, zoom = "100" }: DocumentPageProps) {
         "border-border-strong bg-surface shadow-e2 duration-panel ease-standard mx-auto w-full rounded-sm border transition-[max-width]",
         zoom === "75"
           ? "max-w-[528px] p-4 sm:aspect-[210/297] sm:p-5"
-          : "max-w-[704px] p-5 sm:aspect-[210/297] sm:p-7"
+          : "max-w-[704px] p-4 sm:aspect-[210/297] sm:p-5"
       )}
     >
       <div className="flex h-full flex-col justify-between gap-5">
