@@ -4,15 +4,17 @@ export type DataTableAlign = "left" | "right";
 export type DataTableSortType = "string" | "number" | "date";
 export type DataTableSortDirection = "none" | "ascending" | "descending";
 
+export type DataTableCellValue = string | number | null | undefined;
+
 export interface DataTableColumn<T> {
   id: string;
   header: string;
-  accessor?: (row: T) => string | number;
+  accessor?: (row: T) => DataTableCellValue;
   render?: (row: T) => ReactNode;
   align?: DataTableAlign;
   sortable?: boolean;
   sortType?: DataTableSortType;
-  sortValue?: (row: T) => string | number;
+  sortValue?: (row: T) => DataTableCellValue;
 }
 
 export interface DataTableEmptyState {

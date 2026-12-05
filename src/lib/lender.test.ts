@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { DEMO_TODAY } from "../data/konstanta";
 import { DAFTAR_PEMOHON } from "../data/pemohon";
+import { formatJuta } from "./format";
 import {
   bangkitkanNamaFileCsvLender,
   buatCsvPemohon,
@@ -13,7 +14,7 @@ import {
 const RINGKASAN_SEMUA = buildPemohonRingkasan(DAFTAR_PEMOHON, DEMO_TODAY);
 
 describe("buildPemohonRingkasan & hitungKpiPortal", () => {
-  it("menghitung 12 pemohon dengan angka pemohon pertama identik dengan Rp 3.370.000", () => {
+  it("menghitung agregat KPI hanya dari 9 pemohon berakses aktif dan mengabaikan 3 akses berakhir", () => {
     expect(RINGKASAN_SEMUA).toHaveLength(12);
     expect(RINGKASAN_SEMUA[0].id).toBe("pmh-01");
     expect(RINGKASAN_SEMUA[0].bersihRataRata).toBe(3_370_000);
@@ -21,16 +22,19 @@ describe("buildPemohonRingkasan & hitungKpiPortal", () => {
     expect(RINGKASAN_SEMUA[0].labelPeriode).toBe("Jun-Nov 2026");
 
     const kpi = hitungKpiPortal(RINGKASAN_SEMUA);
-    expect(kpi.totalPemohon).toBe(12);
-    expect(kpi.terverifikasi).toBe(5);
+    expect(kpi.totalAktif).toBe(9);
+    expect(kpi.totalBerakhir).toBe(3);
+    expect(kpi.terverifikasi).toBe(3);
     expect(kpi.perluTinjauan).toBe(3);
     expect(kpi.siapDitinjau).toBe(6);
-    expect(kpi.rataBersihSemua).toBeGreaterThan(3_000_000);
+    expect(kpi.rataBersihSemua).toBe(3_729_815);
+    expect(formatJuta(kpi.rataBersihSemua)).toBe("3,73 jt");
   });
 
   it("mengembalikan KPI nol saat daftar kosong", () => {
     expect(hitungKpiPortal([])).toEqual({
-      totalPemohon: 0,
+      totalAktif: 0,
+      totalBerakhir: 0,
       siapDitinjau: 0,
       perluTinjauan: 0,
       terverifikasi: 0,
@@ -40,7 +44,7 @@ describe("buildPemohonRingkasan & hitungKpiPortal", () => {
 });
 
 describe("filterPemohon", () => {
-  it("memfilter status verifikasi dan kombinasi rentang pendapatan", () => {
+  it("memfilter status verifikasi dan rentang pendapatan hanya untuk akses aktif", () => {
     const perlu = filterPemohon(RINGKASAN_SEMUA, {
       kueri: "",
       status: "Perlu tinjauan",
@@ -55,7 +59,7 @@ describe("filterPemohon", () => {
       rentangBersih: "di_atas_5jt",
       tanggalAkses: "semua",
     });
-    expect(tinggi.map((p) => p.id)).toEqual(["pmh-04", "pmh-07", "pmh-12"]);
+    expect(tinggi.map((p) => p.id)).toEqual(["pmh-04", "pmh-12"]);
   });
 
   it("menghormati batas tepat Rp 3.000.000 dan Rp 5.000.000 pada rentang bersih", () => {
@@ -154,6 +158,12 @@ describe("buatCsvPemohon & escapeCsvCell", () => {
     expect(lines).toHaveLength(13);
     expect(lines[0]).toContain("Nama Samaran,Kota,Jenis Pembiayaan");
     expect(lines[1]).toContain("pmh-01,A*** S******,Medan,KPR");
+    expect(lines[7]).toContain(
+      "pmh-07,G***** K********,Jakarta,KPR,Tidak tersedia,Akses berakhir,Akses berakhir,Tidak tersedia,Kedaluwarsa"
+    );
+    expect(lines[9]).toContain(
+      "pmh-09,I*** M*******,Bekasi,KUR,Tidak tersedia,Akses berakhir,Akses berakhir,Tidak tersedia,Dicabut"
+    );
   });
 
   it("hanya menghasilkan baris header saat daftar pemohon kosong", () => {
