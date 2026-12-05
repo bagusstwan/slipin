@@ -94,7 +94,7 @@ export function InputPanel({
           <Input
             type="text"
             inputMode="decimal"
-            suffix="% / thn"
+            suffix={<span className="whitespace-nowrap">% / thn</span>}
             value={bungaRaw}
             onChange={(event) => onChangeBunga(event.target.value)}
             data-test="sim-bunga"
