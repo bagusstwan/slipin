@@ -7,6 +7,7 @@ export interface EmptyStateProps extends HTMLAttributes<HTMLDivElement> {
   title: string;
   description: string;
   action?: ReactNode;
+  headingAs?: "h2" | "h3";
   ref?: Ref<HTMLDivElement>;
 }
 
@@ -15,10 +16,12 @@ export function EmptyState({
   title,
   description,
   action,
+  headingAs = "h3",
   className,
   ref,
   ...props
 }: EmptyStateProps) {
+  const Heading = headingAs;
   return (
     <div
       ref={ref}
@@ -34,7 +37,7 @@ export function EmptyState({
       >
         {icon ?? <Inbox size={32} strokeWidth={1.5} />}
       </div>
-      <h3 className="text-ink mt-4 text-base font-medium">{title}</h3>
+      <Heading className="text-ink mt-4 text-base font-medium">{title}</Heading>
       <p className="measure text-ink-2 mt-1 text-sm">{description}</p>
       {action ? <div className="mt-6">{action}</div> : null}
     </div>

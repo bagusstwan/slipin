@@ -19,6 +19,7 @@ export function DetailStates({ detail }: DetailStatesProps) {
         </h1>
 
         <EmptyState
+          headingAs="h2"
           icon={<FileQuestion size={32} strokeWidth={1.5} />}
           title="Data pemohon tidak tersedia"
           description="Tautan atau ID pemohon tidak terdaftar dalam daftar persetujuan lembaga ini."

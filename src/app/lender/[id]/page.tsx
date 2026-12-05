@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LenderDetailClient } from "@/components/lender-detail/lender-detail-client";
 import { Card, Skeleton } from "@/components/ui";
@@ -17,12 +18,7 @@ export function generateStaticParams() {
   return DAFTAR_PEMOHON.map((item) => ({ id: item.id }));
 }
 
-async function LenderDetailLoader({
-  params,
-}: {
-  params: Promise<{ id: string }>;
-}) {
-  const { id } = await params;
+async function LenderDetailLoader({ id }: { id: string }) {
   const lembagaNama = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Bank Contoh";
   const detail = susunDetailPemohon({
     id,
@@ -35,14 +31,24 @@ async function LenderDetailLoader({
     tanggalHariIni: DEMO_TODAY,
   });
 
+  if (detail.statusAkses === "tidak_ditemukan") {
+    notFound();
+  }
+
   return <LenderDetailClient detail={detail} lembagaNama={lembagaNama} />;
 }
 
-export default function PembiayaanDetailPage({
+export default async function PembiayaanDetailPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const { id } = await params;
+  const terdaftar = DAFTAR_PEMOHON.some((item) => item.id === id);
+  if (!terdaftar) {
+    notFound();
+  }
+
   return (
     <Suspense
       fallback={
@@ -54,7 +60,7 @@ export default function PembiayaanDetailPage({
         </Card>
       }
     >
-      <LenderDetailLoader params={params} />
+      <LenderDetailLoader id={id} />
     </Suspense>
   );
 }
