@@ -240,23 +240,28 @@ export function buatCsvPemohon(daftar: readonly PemohonBarisTampil[]): string {
     .map(escapeCsvCell)
     .join(",");
 
-  const rows = daftar.map((item) =>
-    [
+  const rows = daftar.map((item) => {
+    const aksesAktif = item.status !== "Dicabut" && !item.aksesKedaluwarsa;
+    const statusTampil =
+      item.aksesKedaluwarsa && item.status !== "Dicabut"
+        ? "Kedaluwarsa"
+        : item.status;
+    return [
       item.id,
       item.namaSamar,
       item.kota,
       item.jenisPembiayaan,
-      item.labelPeriode,
-      item.bersihRataRata,
-      item.kapasitasAman,
-      item.kepercayaanSumber,
-      item.status,
+      aksesAktif ? item.labelPeriode : "Tidak tersedia",
+      aksesAktif ? item.bersihRataRata : "Akses berakhir",
+      aksesAktif ? item.kapasitasAman : "Akses berakhir",
+      aksesAktif ? item.kepercayaanSumber : "Tidak tersedia",
+      statusTampil,
       item.tanggalAkses,
       item.batasAkses,
     ]
       .map(escapeCsvCell)
-      .join(",")
-  );
+      .join(",");
+  });
 
   return [header, ...rows].join("\n");
 }

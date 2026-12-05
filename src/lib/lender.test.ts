@@ -154,6 +154,12 @@ describe("buatCsvPemohon & escapeCsvCell", () => {
     expect(lines).toHaveLength(13);
     expect(lines[0]).toContain("Nama Samaran,Kota,Jenis Pembiayaan");
     expect(lines[1]).toContain("pmh-01,A*** S******,Medan,KPR");
+    expect(lines[7]).toContain(
+      "pmh-07,G***** K********,Jakarta,KPR,Tidak tersedia,Akses berakhir,Akses berakhir,Tidak tersedia,Kedaluwarsa"
+    );
+    expect(lines[9]).toContain(
+      "pmh-09,I*** M*******,Bekasi,KUR,Tidak tersedia,Akses berakhir,Akses berakhir,Tidak tersedia,Dicabut"
+    );
   });
 
   it("hanya menghasilkan baris header saat daftar pemohon kosong", () => {

@@ -1,6 +1,12 @@
 "use client";
 
-import { AlertTriangle, ArrowRight, BadgeCheck, Users } from "lucide-react";
+import {
+  AlertTriangle,
+  ArrowRight,
+  BadgeCheck,
+  Clock,
+  Users,
+} from "lucide-react";
 import {
   Badge,
   Button,
@@ -18,6 +24,10 @@ export interface ApplicantTableProps {
   isLoading: boolean;
   hasActiveFilters: boolean;
   onResetAll: () => void;
+}
+
+function isAccessActive(row: PemohonBarisTampil): boolean {
+  return row.status !== "Dicabut" && !row.aksesKedaluwarsa;
 }
 
 export function ApplicantTable({
@@ -52,7 +62,9 @@ export function ApplicantTable({
       id: "periode",
       header: "Periode",
       render: (row) => (
-        <span className="text-ink-2 whitespace-nowrap">{row.labelPeriode}</span>
+        <span className="text-ink-2 whitespace-nowrap">
+          {isAccessActive(row) ? row.labelPeriode : "—"}
+        </span>
       ),
     },
     {
@@ -61,41 +73,59 @@ export function ApplicantTable({
       align: "right",
       sortable: true,
       sortType: "number",
-      sortValue: (row) => row.bersihRataRata,
-      render: (row) => (
-        <span className="text-ink font-mono font-medium whitespace-nowrap tabular-nums">
-          {formatRupiah(row.bersihRataRata)}
-        </span>
-      ),
+      sortValue: (row) => (isAccessActive(row) ? row.bersihRataRata : -1),
+      render: (row) =>
+        isAccessActive(row) ? (
+          <span className="text-ink font-mono font-medium whitespace-nowrap tabular-nums">
+            {formatRupiah(row.bersihRataRata)}
+          </span>
+        ) : (
+          <span className="text-ink-3 text-xs whitespace-nowrap">
+            Akses berakhir
+          </span>
+        ),
     },
     {
       id: "kepercayaanSumber",
       header: "Kepercayaan sumber",
       sortable: true,
       sortType: "string",
-      sortValue: (row) => row.kepercayaanSumber,
-      render: (row) => (
-        <Badge
-          tone={row.kepercayaanSumber === "Tinggi" ? "success" : "warning"}
-          icon={
-            row.kepercayaanSumber === "Tinggi" ? (
-              <BadgeCheck size={14} strokeWidth={1.5} />
-            ) : (
-              <AlertTriangle size={14} strokeWidth={1.5} />
-            )
-          }
-        >
-          {row.kepercayaanSumber}
-        </Badge>
-      ),
+      sortValue: (row) => (isAccessActive(row) ? row.kepercayaanSumber : ""),
+      render: (row) =>
+        isAccessActive(row) ? (
+          <Badge
+            tone={row.kepercayaanSumber === "Tinggi" ? "success" : "warning"}
+            icon={
+              row.kepercayaanSumber === "Tinggi" ? (
+                <BadgeCheck size={14} strokeWidth={1.5} />
+              ) : (
+                <AlertTriangle size={14} strokeWidth={1.5} />
+              )
+            }
+          >
+            {row.kepercayaanSumber}
+          </Badge>
+        ) : (
+          <span className="text-ink-3 text-xs">—</span>
+        ),
     },
     {
       id: "status",
       header: "Status",
       sortable: true,
       sortType: "string",
-      sortValue: (row) => row.status,
-      render: (row) => <StatusBadge status={row.status} />,
+      sortValue: (row) =>
+        row.aksesKedaluwarsa && row.status !== "Dicabut"
+          ? "Kedaluwarsa"
+          : row.status,
+      render: (row) =>
+        row.aksesKedaluwarsa && row.status !== "Dicabut" ? (
+          <Badge tone="warning" icon={<Clock size={14} strokeWidth={1.5} />}>
+            Kedaluwarsa
+          </Badge>
+        ) : (
+          <StatusBadge status={row.status} />
+        ),
     },
     {
       id: "tanggalAkses",

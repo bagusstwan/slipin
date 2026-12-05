@@ -44,11 +44,20 @@ export interface SumberDetailPemohon {
   halamanDifoto: string;
 }
 
+export interface IdentitasPemohonTerbatas {
+  id: string;
+  namaSamar: string;
+  kota: string;
+  jenisPembiayaan: PemohonPembiayaan["jenisPembiayaan"];
+  tanggalAkses: string;
+  batasAkses: string;
+}
+
 export type DetailPemohonView =
   | { statusAkses: "tidak_ditemukan" }
   | {
       statusAkses: "kedaluwarsa" | "dicabut";
-      pemohon: PemohonPembiayaan;
+      identitas: IdentitasPemohonTerbatas;
     }
   | {
       statusAkses: "aktif";
@@ -122,11 +131,31 @@ export function susunDetailPemohon(params: {
   }
 
   if (pemohon.status === "Dicabut") {
-    return { statusAkses: "dicabut", pemohon };
+    return {
+      statusAkses: "dicabut",
+      identitas: {
+        id: pemohon.id,
+        namaSamar: pemohon.namaSamar,
+        kota: pemohon.kota,
+        jenisPembiayaan: pemohon.jenisPembiayaan,
+        tanggalAkses: pemohon.tanggalAkses,
+        batasAkses: pemohon.batasAkses,
+      },
+    };
   }
 
   if (pemohon.batasAkses < tanggalHariIni) {
-    return { statusAkses: "kedaluwarsa", pemohon };
+    return {
+      statusAkses: "kedaluwarsa",
+      identitas: {
+        id: pemohon.id,
+        namaSamar: pemohon.namaSamar,
+        kota: pemohon.kota,
+        jenisPembiayaan: pemohon.jenisPembiayaan,
+        tanggalAkses: pemohon.tanggalAkses,
+        batasAkses: pemohon.batasAkses,
+      },
+    };
   }
 
   const labelPeriode = formatRentangBulan(

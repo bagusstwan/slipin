@@ -54,14 +54,54 @@ describe("susunDetailPemohon & tanda perhatian otomatis", () => {
     );
   });
 
-  it("mengembalikan status kedaluwarsa untuk pmh-07 yang melewati DEMO_TODAY", () => {
+  it("mengembalikan status kedaluwarsa untuk pmh-07 tanpa angka laporan", () => {
     const detail = ambilDetail("pmh-07");
     expect(detail.statusAkses).toBe("kedaluwarsa");
+    if (detail.statusAkses !== "kedaluwarsa") return;
+    expect(detail.identitas).toEqual({
+      id: "pmh-07",
+      namaSamar: "G***** K********",
+      kota: "Jakarta",
+      jenisPembiayaan: "KPR",
+      tanggalAkses: "2026-10-28",
+      batasAkses: "2026-11-28",
+    });
+    expect("bersihRataRata" in detail).toBe(false);
+    expect("barisBulanan" in detail).toBe(false);
+    expect("tandaPerhatian" in detail).toBe(false);
+    expect("bersihPerBulan" in detail.identitas).toBe(false);
   });
 
-  it("mengembalikan status dicabut untuk pmh-09", () => {
+  it("mengembalikan status dicabut untuk pmh-09 tanpa angka laporan meski batas akses masih berlaku", () => {
     const detail = ambilDetail("pmh-09");
     expect(detail.statusAkses).toBe("dicabut");
+    if (detail.statusAkses !== "dicabut") return;
+    expect(detail.identitas).toEqual({
+      id: "pmh-09",
+      namaSamar: "I*** M*******",
+      kota: "Bekasi",
+      jenisPembiayaan: "KUR",
+      tanggalAkses: "2026-11-05",
+      batasAkses: "2026-12-05",
+    });
+    expect("bersihRataRata" in detail).toBe(false);
+    expect("barisBulanan" in detail).toBe(false);
+    expect("simulasi" in detail).toBe(false);
+    expect("bersihPerBulan" in detail.identitas).toBe(false);
+  });
+
+  it("status aktif menampilkan seluruh isi laporan dan mempertahankan batas tanggal hari ini sebagai aktif", () => {
+    const exactBoundary = susunDetailPemohon({
+      id: "pmh-07",
+      daftarPemohon: DAFTAR_PEMOHON,
+      daftarPlatform: DAFTAR_PLATFORM,
+      skenarioSimulasi: SKENARIO_SIMULASI_DEFAULT,
+      tanggalHariIni: "2026-11-28",
+    });
+    expect(exactBoundary.statusAkses).toBe("aktif");
+    if (exactBoundary.statusAkses !== "aktif") return;
+    expect(exactBoundary.bersihRataRata).toBe(5_980_000);
+    expect(exactBoundary.barisBulanan).toHaveLength(6);
   });
 
   it("mengembalikan tidak_ditemukan untuk id asing tanpa melempar error", () => {
