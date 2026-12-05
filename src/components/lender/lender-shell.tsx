@@ -57,7 +57,7 @@ function LenderNavLinks({ active }: { active: boolean }) {
 
 function LenderNavWithPathname() {
   const pathname = usePathname();
-  const active = pathname === "/lender" || pathname.startsWith("/lender/");
+  const active = pathname === "/lender";
   return <LenderNavLinks active={active} />;
 }
 
@@ -92,7 +92,7 @@ export function LenderShell({ lembagaNama, children }: LenderShellProps) {
             </div>
           </div>
 
-          <Suspense fallback={<LenderNavLinks active />}>
+          <Suspense fallback={<LenderNavLinks active={false} />}>
             <LenderNavWithPathname />
           </Suspense>
         </div>
