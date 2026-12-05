@@ -41,7 +41,7 @@ export type ButtonProps = ButtonAsButtonProps | ButtonAsLinkProps;
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   primary:
-    "bg-primary text-white hover:bg-primary-hover active:bg-primary-hover active:brightness-95",
+    "btn-luxury-sheen bg-primary text-white hover:bg-primary-hover active:bg-primary-hover active:brightness-95",
   secondary:
     "border border-control-border bg-surface text-ink hover:bg-surface-sunk active:bg-border",
   ghost:

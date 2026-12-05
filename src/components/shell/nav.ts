@@ -25,31 +25,31 @@ export const PEKERJA_NAV_ITEMS: readonly PekerjaNavItem[] = [
   {
     id: "sumber",
     label: "Sumber Data",
-    href: "/app/sumber",
+    href: "/app/sources",
     icon: Upload,
   },
   {
     id: "biaya",
     label: "Biaya",
-    href: "/app/biaya",
+    href: "/app/expenses",
     icon: Wallet,
   },
   {
     id: "simulasi",
     label: "Simulasi",
-    href: "/app/simulasi",
+    href: "/app/simulation",
     icon: Calculator,
   },
   {
     id: "laporan",
     label: "Laporan",
-    href: "/app/laporan",
+    href: "/app/reports",
     icon: FileText,
   },
   {
     id: "privasi",
     label: "Privasi",
-    href: "/app/privasi",
+    href: "/app/privacy",
     icon: ShieldCheck,
   },
 ];

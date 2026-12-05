@@ -26,7 +26,7 @@ export function TabBar() {
         className={cn(
           "duration-fast ease-standard inline-flex min-h-11 min-w-11 flex-col items-center justify-center gap-0.5 rounded-md px-1 py-1 text-xs transition-colors",
           active
-            ? "bg-surface-sunk text-ink font-medium"
+            ? "bg-champagne-tint text-ink font-medium"
             : "text-ink-2 hover:text-ink"
         )}
       >
@@ -34,7 +34,7 @@ export function TabBar() {
           aria-hidden="true"
           size={20}
           strokeWidth={1.5}
-          className={active ? "text-primary" : "text-ink-2"}
+          className={active ? "text-accent-ink" : "text-ink-2"}
         />
         <span className="truncate">{item.label}</span>
       </Link>
