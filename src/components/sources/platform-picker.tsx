@@ -122,8 +122,10 @@ export function PlatformPicker({
           onClick={onNext}
           data-test="btn-to-step-2"
         >
-          <span>Lanjut ke unggah berkas</span>
-          <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
+          <span className="inline-flex items-center gap-2">
+            <span>Lanjut ke unggah berkas</span>
+            <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
+          </span>
         </Button>
       </div>
     </section>

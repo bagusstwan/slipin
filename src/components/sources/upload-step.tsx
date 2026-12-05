@@ -198,11 +198,11 @@ export function UploadStep({
           type="button"
           variant="secondary"
           size="md"
+          leadingIcon={<ArrowLeft size={16} strokeWidth={1.5} />}
           onClick={onBack}
           data-test="btn-back-to-step-1"
         >
-          <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.5} />
-          <span>Kembali ke pilih platform</span>
+          Kembali ke pilih platform
         </Button>
 
         {hasSuccessReads && !isProcessingReads && !hasFailedReads ? (
@@ -213,8 +213,10 @@ export function UploadStep({
             onClick={onNext}
             data-test="btn-to-step-3"
           >
-            <span>Tinjau hasil baca</span>
-            <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
+            <span className="inline-flex items-center gap-2">
+              <span>Tinjau hasil baca</span>
+              <ArrowRight aria-hidden="true" size={16} strokeWidth={1.5} />
+            </span>
           </Button>
         ) : null}
       </div>

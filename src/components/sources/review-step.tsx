@@ -207,11 +207,11 @@ export function ReviewStep({
           type="button"
           variant="secondary"
           size="md"
+          leadingIcon={<ArrowLeft size={16} strokeWidth={1.5} />}
           onClick={onBack}
           data-test="btn-back-to-step-2"
         >
-          <ArrowLeft aria-hidden="true" size={16} strokeWidth={1.5} />
-          <span>Kembali ke unggahan</span>
+          Kembali ke unggahan
         </Button>
 
         <Button
