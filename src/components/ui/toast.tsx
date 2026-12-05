@@ -156,12 +156,13 @@ export function ToastProvider({ children }: ToastProviderProps) {
       description,
       variant = "neutral",
       durationMs = 4000,
+      action,
     }: ToastInput) => {
       counterRef.current += 1;
       const id = `toast-${counterRef.current}`;
       setToasts((prev) => [
         ...prev,
-        { id, title, description, variant, durationMs },
+        { id, title, description, variant, durationMs, action },
       ]);
       return id;
     },
