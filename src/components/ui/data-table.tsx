@@ -39,6 +39,7 @@ export function DataTable<T>({
     title: "Belum ada data",
     description: "Data akan tampil di sini setelah tersedia.",
   },
+  getRowClassName,
   regionLabel,
   className,
 }: DataTableProps<T>) {
@@ -184,32 +185,38 @@ export function DataTable<T>({
             </tr>
           </thead>
           <tbody>
-            {pageRows.map((row, index) => (
-              <tr
-                key={getRowKey(row, startIndex + index)}
-                className="border-border bg-surface duration-fast ease-standard hover:bg-bg h-12 border-b transition-colors last:border-b-0"
-              >
-                {columns.map((column) => {
-                  const content = column.render
-                    ? column.render(row)
-                    : column.accessor
-                      ? column.accessor(row)
-                      : null;
-                  return (
-                    <td
-                      key={column.id}
-                      data-cell-col={column.id}
-                      className={cn(
-                        "text-ink h-12 px-4 py-2 text-sm whitespace-nowrap",
-                        column.align === "right" && "text-right tabular-nums"
-                      )}
-                    >
-                      {content}
-                    </td>
-                  );
-                })}
-              </tr>
-            ))}
+            {pageRows.map((row, index) => {
+              const rowClassName = getRowClassName?.(row);
+              return (
+                <tr
+                  key={getRowKey(row, startIndex + index)}
+                  className={cn(
+                    "border-border duration-fast ease-standard h-12 border-b transition-colors last:border-b-0",
+                    rowClassName ?? "bg-surface hover:bg-bg"
+                  )}
+                >
+                  {columns.map((column) => {
+                    const content = column.render
+                      ? column.render(row)
+                      : column.accessor
+                        ? column.accessor(row)
+                        : null;
+                    return (
+                      <td
+                        key={column.id}
+                        data-cell-col={column.id}
+                        className={cn(
+                          "text-ink h-12 px-4 py-2 text-sm whitespace-nowrap",
+                          column.align === "right" && "text-right tabular-nums"
+                        )}
+                      >
+                        {content}
+                      </td>
+                    );
+                  })}
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </div>

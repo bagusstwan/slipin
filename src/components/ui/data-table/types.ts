@@ -30,6 +30,7 @@ export interface DataTableProps<T> {
   captionHidden?: boolean;
   pageSize?: number;
   emptyState?: DataTableEmptyState;
+  getRowClassName?: (row: T) => string | undefined;
   regionLabel?: string;
   className?: string;
 }
