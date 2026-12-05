@@ -9,16 +9,23 @@ import {
   useRef,
   useState,
 } from "react";
+import Link from "next/link";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 export type ToastVariant = "neutral" | "success" | "error";
+
+export interface ToastAction {
+  label: string;
+  href: string;
+}
 
 export interface ToastInput {
   title: string;
   description?: string;
   variant?: ToastVariant;
   durationMs?: number;
+  action?: ToastAction;
 }
 
 export interface ToastItem extends ToastInput {
@@ -106,6 +113,17 @@ function ToastCard({ item, onDismiss }: ToastCardProps) {
           >
             {item.description}
           </p>
+        ) : null}
+        {item.action ? (
+          <div className="mt-1.5">
+            <Link
+              href={item.action.href}
+              onClick={() => onDismiss(item.id)}
+              className="inline-flex min-h-6 items-center text-xs font-semibold underline underline-offset-4"
+            >
+              {item.action.label}
+            </Link>
+          </div>
         ) : null}
       </div>
       <button

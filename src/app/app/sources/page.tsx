@@ -1,12 +1,12 @@
-import { Card } from "@/components/ui";
+import { SourcesClient } from "@/components/sources/sources-client";
+import { DAFTAR_PLATFORM, HASIL_BACA_OCR } from "@/data";
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */
 export default function SumberDataPage() {
   return (
-    <Card title="Sumber data dan unggahan">
-      <p className="text-ink-2 text-sm">
-        Halaman ini dibangun pada tahap berikutnya.
-      </p>
-    </Card>
+    <SourcesClient
+      platforms={DAFTAR_PLATFORM}
+      initialOcrRows={HASIL_BACA_OCR}
+    />
   );
 }

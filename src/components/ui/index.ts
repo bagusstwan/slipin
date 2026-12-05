@@ -71,6 +71,7 @@ export type { TextareaProps } from "./textarea";
 
 export { ToastProvider, useToast } from "./toast";
 export type {
+  ToastAction,
   ToastContextValue,
   ToastInput,
   ToastItem,

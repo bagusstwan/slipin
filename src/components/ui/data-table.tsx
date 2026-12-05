@@ -39,6 +39,7 @@ export function DataTable<T>({
     title: "Belum ada data",
     description: "Data akan tampil di sini setelah tersedia.",
   },
+  getRowClassName,
   regionLabel,
   className,
 }: DataTableProps<T>) {
@@ -187,7 +188,10 @@ export function DataTable<T>({
             {pageRows.map((row, index) => (
               <tr
                 key={getRowKey(row, startIndex + index)}
-                className="border-border bg-surface duration-fast ease-standard hover:bg-bg h-12 border-b transition-colors last:border-b-0"
+                className={cn(
+                  "border-border bg-surface duration-fast ease-standard hover:bg-bg h-12 border-b transition-colors last:border-b-0",
+                  getRowClassName?.(row)
+                )}
               >
                 {columns.map((column) => {
                   const content = column.render

@@ -55,7 +55,7 @@ export function DashboardHeader({
               <label
                 key={option.id}
                 className={cn(
-                  "duration-fast ease-standard inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors sm:min-h-10",
+                  "duration-fast ease-standard has-[:focus-visible]:outline-primary inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm border px-3 py-1.5 text-xs font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 sm:min-h-10",
                   active
                     ? "border-primary bg-primary text-ink-inverse"
                     : "border-control-border bg-surface text-ink-2 hover:bg-primary-soft hover:text-ink"
@@ -107,7 +107,7 @@ export function DashboardHeader({
                     key={opt.value}
                     data-test={`period-${opt.value}`}
                     className={cn(
-                      "duration-fast ease-standard inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm px-3 text-sm font-medium transition-colors sm:min-h-10",
+                      "duration-fast ease-standard has-[:focus-visible]:outline-primary inline-flex min-h-11 cursor-pointer items-center gap-1.5 rounded-sm px-3 text-sm font-medium transition-colors has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 sm:min-h-10",
                       selected
                         ? "bg-primary text-ink-inverse"
                         : "text-ink-2 hover:bg-primary-soft hover:text-ink"
