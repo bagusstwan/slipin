@@ -30,7 +30,7 @@ export function SignInShowcase() {
   return (
     <aside
       aria-label="Ringkasan fitur Slipin"
-      className="bg-bg text-ink relative z-20 hidden overflow-hidden lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-between lg:px-10 lg:pt-8 lg:pb-10"
+      className="bg-champagne-tint text-ink border-border relative z-20 hidden overflow-hidden lg:col-span-5 lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col lg:justify-between lg:border-r lg:px-10 lg:pt-8 lg:pb-10"
     >
       <div
         aria-hidden="true"
@@ -55,16 +55,16 @@ export function SignInShowcase() {
                 aria-hidden="true"
                 size={16}
                 strokeWidth={1.75}
-                className="text-accent mt-0.5 shrink-0"
+                className="text-accent-ink mt-0.5 shrink-0"
               />
               <span>{butir}</span>
             </li>
           ))}
         </ul>
 
-        {/* Kartu pratinjau laporan melayang dengan grafik kurva bersih ringkas */}
-        <div className="luxury-card overflow-hidden backdrop-blur-md">
-          <div className="border-border bg-surface-sunk/70 flex items-center justify-between border-b px-4 py-2.5">
+        {/* Kartu pratinjau kaca tipis di atas cahaya emas lembut */}
+        <div className="luxury-glass overflow-hidden">
+          <div className="border-border bg-surface/65 flex items-center justify-between border-b px-4 py-2.5">
             <span className="text-ink-3 font-mono text-xs">
               {contohPemohon.namaSamar} · {contohPemohon.kota}
             </span>
@@ -76,7 +76,7 @@ export function SignInShowcase() {
                 <p className="text-ink-2 text-xs font-medium">
                   Pendapatan bersih rata-rata ({periode})
                 </p>
-                <p className="text-accent mt-1 font-serif text-2xl font-semibold tabular-nums">
+                <p className="luxury-text-gold mt-1 font-serif text-2xl font-semibold tabular-nums">
                   {formatRupiah(rataBersih)}
                 </p>
               </div>
