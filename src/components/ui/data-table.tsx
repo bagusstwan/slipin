@@ -1,88 +1,32 @@
 "use client";
 
-import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
-import { Button } from "./button";
+import {
+  renderSortIcon,
+  sortAnnouncement,
+  sortTableRows,
+} from "./data-table/helpers";
+import { DataTablePagination } from "./data-table/pagination";
+import type {
+  DataTableAlign,
+  DataTableColumn,
+  DataTableEmptyState,
+  DataTableProps,
+  DataTableSortDirection,
+  DataTableSortType,
+  SortState,
+} from "./data-table/types";
 import { EmptyState } from "./empty-state";
 
-export type DataTableAlign = "left" | "right";
-export type DataTableSortType = "string" | "number" | "date";
-export type DataTableSortDirection = "none" | "ascending" | "descending";
-
-export interface DataTableColumn<T> {
-  id: string;
-  header: string;
-  accessor?: (row: T) => string | number;
-  render?: (row: T) => ReactNode;
-  align?: DataTableAlign;
-  sortable?: boolean;
-  sortType?: DataTableSortType;
-  sortValue?: (row: T) => string | number;
-}
-
-export interface DataTableEmptyState {
-  title: string;
-  description: string;
-  action?: ReactNode;
-  icon?: ReactNode;
-}
-
-export interface DataTableProps<T> {
-  data: readonly T[];
-  columns: readonly DataTableColumn<T>[];
-  getRowKey: (row: T, index: number) => string;
-  caption: string;
-  captionHidden?: boolean;
-  pageSize?: number;
-  emptyState?: DataTableEmptyState;
-  regionLabel?: string;
-  className?: string;
-}
-
-interface SortState {
-  columnId: string;
-  direction: Exclude<DataTableSortDirection, "none">;
-}
-
-function compareValues(
-  a: string | number,
-  b: string | number,
-  sortType: DataTableSortType
-): number {
-  if (sortType === "number") {
-    return Number(a) - Number(b);
-  }
-  const strA = String(a);
-  const strB = String(b);
-  if (sortType === "date") {
-    return strA < strB ? -1 : strA > strB ? 1 : 0;
-  }
-  return strA.localeCompare(strB, "id");
-}
-
-function renderSortIcon(direction: DataTableSortDirection): ReactNode {
-  switch (direction) {
-    case "ascending":
-      return <ArrowUp aria-hidden="true" size={16} strokeWidth={1.5} />;
-    case "descending":
-      return <ArrowDown aria-hidden="true" size={16} strokeWidth={1.5} />;
-    case "none":
-      return <ArrowUpDown aria-hidden="true" size={16} strokeWidth={1.5} />;
-  }
-}
-
-function sortAnnouncement(direction: DataTableSortDirection): string {
-  switch (direction) {
-    case "ascending":
-      return ", urut naik";
-    case "descending":
-      return ", urut turun";
-    case "none":
-      return ", belum diurutkan";
-  }
-}
+export type {
+  DataTableAlign,
+  DataTableColumn,
+  DataTableEmptyState,
+  DataTableProps,
+  DataTableSortDirection,
+  DataTableSortType,
+};
 
 export function DataTable<T>({
   data,
@@ -105,29 +49,10 @@ export function DataTable<T>({
   const nextButtonRef = useRef<HTMLButtonElement>(null);
   const pendingFocusRef = useRef<"prev" | "next" | "region" | null>(null);
 
-  const sortedData = useMemo(() => {
-    if (!sort || data.length === 0) {
-      return data;
-    }
-    const column = columns.find((col) => col.id === sort.columnId);
-    if (!column) {
-      return data;
-    }
-    const extractor = column.sortValue ?? column.accessor;
-    if (!extractor) {
-      return data;
-    }
-    const inferredType: DataTableSortType =
-      column.sortType ??
-      (typeof extractor(data[0]) === "number" ? "number" : "string");
-
-    const copied = [...data];
-    copied.sort((rowA, rowB) => {
-      const cmp = compareValues(extractor(rowA), extractor(rowB), inferredType);
-      return sort.direction === "ascending" ? cmp : -cmp;
-    });
-    return copied;
-  }, [columns, data, sort]);
+  const sortedData = useMemo(
+    () => sortTableRows(data, columns, sort),
+    [columns, data, sort]
+  );
 
   function handleSort(columnId: string) {
     setPage(1);
@@ -289,36 +214,18 @@ export function DataTable<T>({
         </table>
       </div>
 
-      {totalPages > 1 ? (
-        <nav
-          aria-label="Paginasi tabel"
-          className="mt-4 flex flex-wrap items-center justify-between gap-3"
-        >
-          <p className="text-ink-2 text-sm tabular-nums">
-            Menampilkan {startIndex + 1}-{endIndex} dari {sortedData.length}
-          </p>
-          <div className="flex items-center gap-2">
-            <Button
-              ref={prevButtonRef}
-              variant="secondary"
-              size="md"
-              disabled={isFirstPage}
-              onClick={handlePrevPage}
-            >
-              Sebelumnya
-            </Button>
-            <Button
-              ref={nextButtonRef}
-              variant="secondary"
-              size="md"
-              disabled={isLastPage}
-              onClick={handleNextPage}
-            >
-              Berikutnya
-            </Button>
-          </div>
-        </nav>
-      ) : null}
+      <DataTablePagination
+        totalPages={totalPages}
+        startIndex={startIndex}
+        endIndex={endIndex}
+        totalCount={sortedData.length}
+        isFirstPage={isFirstPage}
+        isLastPage={isLastPage}
+        prevButtonRef={prevButtonRef}
+        nextButtonRef={nextButtonRef}
+        onPrevPage={handlePrevPage}
+        onNextPage={handleNextPage}
+      />
     </div>
   );
 }
