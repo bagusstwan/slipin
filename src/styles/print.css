@@ -1,0 +1,65 @@
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  body {
+    background: var(--surface) !important;
+    color: var(--ink) !important;
+  }
+
+  aside,
+  header,
+  nav,
+  a[href="#konten"],
+  dialog,
+  [role="status"][aria-label="Notifikasi"],
+  [data-print-hide="true"] {
+    display: none !important;
+  }
+
+  main,
+  [data-report-grid="true"] {
+    display: block !important;
+    max-width: none !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  [data-report-preview-shell="true"],
+  [data-report-canvas="true"] {
+    background: transparent !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  [data-report-document="true"] {
+    max-width: none !important;
+    width: 100% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    aspect-ratio: auto !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: var(--surface) !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  [data-report-document="true"] header {
+    display: block !important;
+  }
+
+  [data-report-document="true"] tr,
+  [data-report-document="true"] section,
+  [data-report-document="true"] tfoot,
+  [data-report-document="true"] footer {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
