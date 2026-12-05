@@ -1,80 +1,19 @@
 "use client";
 
-import { AlertCircle, CheckCircle2, FileText, Upload, X } from "lucide-react";
+import { AlertCircle, Upload } from "lucide-react";
 import { useId, useRef, useState } from "react";
-import type { DragEvent, KeyboardEvent, Ref } from "react";
+import type { DragEvent, KeyboardEvent } from "react";
 import { cn } from "@/lib/cn";
+import { DropzoneFileList } from "./dropzone/file-list";
+import {
+  DEFAULT_ACCEPT,
+  type DropzoneFile,
+  type DropzoneFileStatus,
+  type DropzoneProps,
+  validateIncomingFiles,
+} from "./dropzone/helpers";
 
-export type DropzoneFileStatus = "menunggu" | "memproses" | "selesai" | "gagal";
-
-export interface DropzoneFile {
-  id: string;
-  name: string;
-  size: number;
-  progress: number;
-  status: DropzoneFileStatus;
-  errorMessage?: string;
-}
-
-export interface DropzoneProps {
-  accept?: readonly string[];
-  maxSizeMB?: number;
-  files: readonly DropzoneFile[];
-  onFilesAdded: (files: File[]) => void;
-  onRemove: (id: string) => void;
-  label?: string;
-  multiple?: boolean;
-  disabled?: boolean;
-  className?: string;
-  ref?: Ref<HTMLDivElement>;
-}
-
-const DEFAULT_ACCEPT = [
-  ".jpg",
-  ".jpeg",
-  ".png",
-  ".pdf",
-  "image/jpeg",
-  "image/png",
-  "application/pdf",
-] as const;
-
-const STATUS_LABEL: Record<DropzoneFileStatus, string> = {
-  menunggu: "Menunggu",
-  memproses: "Memproses",
-  selesai: "Selesai",
-  gagal: "Gagal",
-};
-
-function formatFileSize(bytes: number): string {
-  if (bytes < 1024) {
-    return `${bytes} B`;
-  }
-  const kb = bytes / 1024;
-  if (kb < 1024) {
-    return `${Math.round(kb)} KB`;
-  }
-  const mb = (kb / 1024).toFixed(1).replace(".", ",");
-  return `${mb} MB`;
-}
-
-function isFileAccepted(file: File, accept: readonly string[]): boolean {
-  const mime = file.type.toLowerCase();
-  const lowerName = file.name.toLowerCase();
-  return accept.some((rule) => {
-    const normalized = rule.trim().toLowerCase();
-    if (!normalized) {
-      return false;
-    }
-    if (normalized.startsWith(".")) {
-      return lowerName.endsWith(normalized);
-    }
-    if (normalized.endsWith("/*")) {
-      return mime.startsWith(normalized.slice(0, -1));
-    }
-    return mime === normalized;
-  });
-}
+export type { DropzoneFile, DropzoneFileStatus, DropzoneProps };
 
 export function Dropzone({
   accept = DEFAULT_ACCEPT,
@@ -102,24 +41,16 @@ export function Dropzone({
       return;
     }
 
-    const valid: File[] = [];
-    let nextError: string | null = null;
-
-    for (const file of Array.from(fileList)) {
-      if (!isFileAccepted(file, accept)) {
-        nextError = "Format berkas tidak didukung. Gunakan JPG, PNG, atau PDF.";
-        continue;
-      }
-      if (file.size > maxBytes) {
-        nextError = `Ukuran berkas melebihi ${maxSizeMB} MB.`;
-        continue;
-      }
-      valid.push(file);
-    }
-
-    setErrorMessage(nextError);
-    if (valid.length > 0) {
-      onFilesAdded(multiple ? valid : [valid[0]]);
+    const result = validateIncomingFiles({
+      fileList,
+      accept,
+      maxBytes,
+      maxSizeMB,
+      multiple,
+    });
+    setErrorMessage(result.errorMessage);
+    if (result.accepted.length > 0) {
+      onFilesAdded(result.accepted);
     }
   }
 
@@ -231,81 +162,7 @@ export function Dropzone({
         </p>
       ) : null}
 
-      {files.length > 0 ? (
-        <ul className="space-y-3" aria-label="Daftar berkas unggahan">
-          {files.map((file) => {
-            const clamped = Math.min(
-              Math.max(Math.round(file.progress), 0),
-              100
-            );
-            return (
-              <li
-                key={file.id}
-                className="border-border bg-surface shadow-e1 rounded-md border p-4"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div className="flex min-w-0 items-start gap-3">
-                    <span
-                      aria-hidden="true"
-                      className="bg-surface-sunk text-ink-2 mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm"
-                    >
-                      {file.status === "selesai" ? (
-                        <CheckCircle2
-                          size={16}
-                          strokeWidth={1.5}
-                          className="text-success"
-                        />
-                      ) : (
-                        <FileText size={16} strokeWidth={1.5} />
-                      )}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="text-ink truncate text-sm font-medium">
-                        {file.name}
-                      </p>
-                      <p className="text-ink-3 mt-0.5 font-mono text-xs tabular-nums">
-                        {formatFileSize(file.size)} ·{" "}
-                        {STATUS_LABEL[file.status]} ({clamped}%)
-                      </p>
-                      {file.errorMessage ? (
-                        <p className="text-danger mt-1 text-xs font-medium">
-                          {file.errorMessage}
-                        </p>
-                      ) : null}
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    onClick={() => onRemove(file.id)}
-                    aria-label={`Hapus ${file.name}`}
-                    className="text-ink-2 duration-fast ease-standard hover:bg-surface-sunk hover:text-ink inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md transition-colors"
-                  >
-                    <X aria-hidden="true" size={16} strokeWidth={1.5} />
-                  </button>
-                </div>
-
-                <div
-                  role="progressbar"
-                  aria-label={`Progres ${file.name}`}
-                  aria-valuemin={0}
-                  aria-valuemax={100}
-                  aria-valuenow={clamped}
-                  className="border-control-border bg-surface-sunk mt-3 h-2 w-full overflow-hidden rounded-sm border"
-                >
-                  <div
-                    className={cn(
-                      "duration-panel ease-standard h-full transition-[width]",
-                      file.status === "gagal" ? "bg-danger" : "bg-primary"
-                    )}
-                    style={{ width: `${clamped}%` }}
-                  />
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      ) : null}
+      <DropzoneFileList files={files} onRemove={onRemove} />
     </div>
   );
 }
