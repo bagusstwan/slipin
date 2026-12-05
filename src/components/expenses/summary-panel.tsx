@@ -62,14 +62,16 @@ export function SummaryPanel({
             </div>
 
             <div className="border-border border-t pt-3">
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-ink font-medium">Pendapatan bersih</dt>
+              <div className="space-y-1">
+                <dt className="text-ink-2 text-xs font-medium">
+                  Pendapatan bersih
+                </dt>
                 <dd
                   data-test="summary-bersih"
                   className={
                     isDeficit
-                      ? "text-danger font-mono text-2xl font-medium tabular-nums"
-                      : "text-ink font-mono text-2xl font-medium tabular-nums"
+                      ? "text-danger font-mono text-2xl font-medium whitespace-nowrap tabular-nums"
+                      : "text-ink font-mono text-2xl font-medium whitespace-nowrap tabular-nums"
                   }
                 >
                   {formatRupiah(bersih)}
