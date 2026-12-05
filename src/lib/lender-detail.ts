@@ -16,7 +16,7 @@ import {
   temukanPenurunan,
   totalBiaya,
 } from "./income";
-import { hitungBersihRataPemohon } from "./lender";
+import { evaluasiStatusAksesPemohon, hitungBersihRataPemohon } from "./lender";
 import {
   hitungRingkasanSimulasi,
   type SimulationSummaryView,
@@ -130,23 +130,10 @@ export function susunDetailPemohon(params: {
     return { statusAkses: "tidak_ditemukan" };
   }
 
-  if (pemohon.status === "Dicabut") {
+  const statusAkses = evaluasiStatusAksesPemohon(pemohon, tanggalHariIni);
+  if (statusAkses !== "aktif") {
     return {
-      statusAkses: "dicabut",
-      identitas: {
-        id: pemohon.id,
-        namaSamar: pemohon.namaSamar,
-        kota: pemohon.kota,
-        jenisPembiayaan: pemohon.jenisPembiayaan,
-        tanggalAkses: pemohon.tanggalAkses,
-        batasAkses: pemohon.batasAkses,
-      },
-    };
-  }
-
-  if (pemohon.batasAkses < tanggalHariIni) {
-    return {
-      statusAkses: "kedaluwarsa",
+      statusAkses,
       identitas: {
         id: pemohon.id,
         namaSamar: pemohon.namaSamar,

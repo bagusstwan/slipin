@@ -14,9 +14,13 @@ export function KpiStrip({ kpi, loading = false }: KpiStripProps) {
       className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4"
     >
       <Stat
-        label="Total pemohon aktif"
-        value={String(kpi.totalPemohon)}
-        helper="Membagikan laporan atas persetujuan"
+        label="Akses aktif"
+        value={String(kpi.totalAktif)}
+        helper={
+          kpi.totalBerakhir > 0
+            ? `${kpi.totalBerakhir} akses berakhir atau dicabut tidak dihitung`
+            : "Membagikan laporan atas persetujuan"
+        }
         emphasis="primary"
         loading={loading}
         data-test="lender-kpi-total"
@@ -31,16 +35,16 @@ export function KpiStrip({ kpi, loading = false }: KpiStripProps) {
       <Stat
         label="Terverifikasi"
         value={String(kpi.terverifikasi)}
-        helper="Telah diperiksa lembaga"
+        helper="Di antara pemohon berakses aktif"
         loading={loading}
         data-test="lender-kpi-verified"
       />
       <Stat
-        label="Rata-rata bersih pemohon"
+        label="Rata-rata bersih akses aktif"
         value={
           kpi.rataBersihSemua > 0 ? formatJuta(kpi.rataBersihSemua) : "Rp 0"
         }
-        helper="Akumulasi 6 bulan tersedia"
+        helper="Rata-rata 6 bulan dari akses aktif"
         loading={loading}
         data-test="lender-kpi-avg-net"
       />

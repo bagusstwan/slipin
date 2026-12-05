@@ -4,6 +4,8 @@ import { tambahHari } from "./calendar";
 import { formatRentangBulan } from "./format";
 import { kapasitasCicilanAman, rataRata } from "./income";
 
+export type StatusAksesPemohon = "aktif" | "kedaluwarsa" | "dicabut";
+
 export type FilterStatusPemohon = "Semua" | StatusVerifikasiPemohon;
 export type FilterRentangBersih =
   "semua" | "di_bawah_3jt" | "3jt_5jt" | "di_atas_5jt";
@@ -24,10 +26,12 @@ export interface PemohonBarisTampil extends PemohonPembiayaan {
   kapasitasAman: number;
   labelPeriode: string;
   aksesKedaluwarsa: boolean;
+  aksesAktif: boolean;
 }
 
 export interface KpiPortalPembiayaan {
-  totalPemohon: number;
+  totalAktif: number;
+  totalBerakhir: number;
   siapDitinjau: number;
   perluTinjauan: number;
   terverifikasi: number;
@@ -62,6 +66,26 @@ export const FILTER_TANGGAL_AKSES_OPTIONS: readonly {
   { value: "lebih_30h", label: "Lebih dari 30 hari lalu" },
 ];
 
+export function evaluasiStatusAksesPemohon(
+  pemohon: Pick<PemohonPembiayaan, "status" | "batasAkses">,
+  tanggalHariIni = DEMO_TODAY
+): StatusAksesPemohon {
+  if (pemohon.status === "Dicabut") {
+    return "dicabut";
+  }
+  if (pemohon.batasAkses < tanggalHariIni) {
+    return "kedaluwarsa";
+  }
+  return "aktif";
+}
+
+export function apakahAksesPemohonAktif(
+  pemohon: Pick<PemohonPembiayaan, "status" | "batasAkses">,
+  tanggalHariIni = DEMO_TODAY
+): boolean {
+  return evaluasiStatusAksesPemohon(pemohon, tanggalHariIni) === "aktif";
+}
+
 export function hitungBersihRataPemohon(pemohon: PemohonPembiayaan): number {
   return Math.round(rataRata(pemohon.bersihPerBulan.map((b) => b.bersih)));
 }
@@ -72,12 +96,14 @@ export function buildPemohonRingkasan(
 ): PemohonBarisTampil[] {
   return daftar.map((item) => {
     const bersihRataRata = hitungBersihRataPemohon(item);
+    const statusAkses = evaluasiStatusAksesPemohon(item, tanggalHariIni);
     return {
       ...item,
       bersihRataRata,
       kapasitasAman: kapasitasCicilanAman(bersihRataRata),
       labelPeriode: formatRentangBulan(item.periodeMulai, item.periodeSelesai),
-      aksesKedaluwarsa: item.batasAkses < tanggalHariIni,
+      aksesKedaluwarsa: statusAkses === "kedaluwarsa",
+      aksesAktif: statusAkses === "aktif",
     };
   });
 }
@@ -143,7 +169,11 @@ export function filterPemohon(
     if (status !== "Semua" && row.status !== status) {
       return false;
     }
-    if (!cocokRentangBersih(row.bersihRataRata, rentangBersih)) {
+    if (
+      rentangBersih !== "semua" &&
+      (!row.aksesAktif ||
+        !cocokRentangBersih(row.bersihRataRata, rentangBersih))
+    ) {
       return false;
     }
     if (
@@ -157,13 +187,13 @@ export function filterPemohon(
     ) {
       return false;
     }
-    if (q) {
-      const cocokNama = row.namaSamar.toLowerCase().includes(q);
-      const cocokKota = row.kota.toLowerCase().includes(q);
-      const cocokJenis = row.jenisPembiayaan.toLowerCase().includes(q);
-      if (!cocokNama && !cocokKota && !cocokJenis) {
-        return false;
-      }
+    if (
+      q &&
+      ![row.namaSamar, row.kota, row.jenisPembiayaan].some((v) =>
+        v.toLowerCase().includes(q)
+      )
+    ) {
+      return false;
     }
     return true;
   });
@@ -172,39 +202,27 @@ export function filterPemohon(
 export function hitungKpiPortal(
   daftar: readonly PemohonBarisTampil[]
 ): KpiPortalPembiayaan {
-  const totalPemohon = daftar.length;
-  if (totalPemohon === 0) {
-    return {
-      totalPemohon: 0,
-      siapDitinjau: 0,
-      perluTinjauan: 0,
-      terverifikasi: 0,
-      rataBersihSemua: 0,
-    };
-  }
-
+  const aktif = daftar.filter((row) => row.aksesAktif);
   let perluTinjauan = 0;
   let menunggu = 0;
   let terverifikasi = 0;
 
-  for (const row of daftar) {
-    if (row.status === "Terverifikasi") {
-      terverifikasi += 1;
-    } else if (row.status === "Perlu tinjauan") {
-      perluTinjauan += 1;
-    } else if (row.status === "Menunggu") {
-      menunggu += 1;
-    }
+  for (const row of aktif) {
+    if (row.status === "Terverifikasi") terverifikasi += 1;
+    else if (row.status === "Perlu tinjauan") perluTinjauan += 1;
+    else if (row.status === "Menunggu") menunggu += 1;
   }
 
   return {
-    totalPemohon,
+    totalAktif: aktif.length,
+    totalBerakhir: daftar.length - aktif.length,
     siapDitinjau: menunggu + perluTinjauan,
     perluTinjauan,
     terverifikasi,
-    rataBersihSemua: Math.round(
-      rataRata(daftar.map((item) => item.bersihRataRata))
-    ),
+    rataBersihSemua:
+      aktif.length > 0
+        ? Math.round(rataRata(aktif.map((item) => item.bersihRataRata)))
+        : 0,
   };
 }
 
@@ -241,7 +259,6 @@ export function buatCsvPemohon(daftar: readonly PemohonBarisTampil[]): string {
     .join(",");
 
   const rows = daftar.map((item) => {
-    const aksesAktif = item.status !== "Dicabut" && !item.aksesKedaluwarsa;
     const statusTampil =
       item.aksesKedaluwarsa && item.status !== "Dicabut"
         ? "Kedaluwarsa"
@@ -251,10 +268,10 @@ export function buatCsvPemohon(daftar: readonly PemohonBarisTampil[]): string {
       item.namaSamar,
       item.kota,
       item.jenisPembiayaan,
-      aksesAktif ? item.labelPeriode : "Tidak tersedia",
-      aksesAktif ? item.bersihRataRata : "Akses berakhir",
-      aksesAktif ? item.kapasitasAman : "Akses berakhir",
-      aksesAktif ? item.kepercayaanSumber : "Tidak tersedia",
+      item.aksesAktif ? item.labelPeriode : "Tidak tersedia",
+      item.aksesAktif ? item.bersihRataRata : "Akses berakhir",
+      item.aksesAktif ? item.kapasitasAman : "Akses berakhir",
+      item.aksesAktif ? item.kepercayaanSumber : "Tidak tersedia",
       statusTampil,
       item.tanggalAkses,
       item.batasAkses,

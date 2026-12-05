@@ -26,10 +26,6 @@ export interface ApplicantTableProps {
   onResetAll: () => void;
 }
 
-function isAccessActive(row: PemohonBarisTampil): boolean {
-  return row.status !== "Dicabut" && !row.aksesKedaluwarsa;
-}
-
 export function ApplicantTable({
   rows,
   isLoading,
@@ -63,7 +59,7 @@ export function ApplicantTable({
       header: "Periode",
       render: (row) => (
         <span className="text-ink-2 whitespace-nowrap">
-          {isAccessActive(row) ? row.labelPeriode : "—"}
+          {row.aksesAktif ? row.labelPeriode : "—"}
         </span>
       ),
     },
@@ -73,9 +69,9 @@ export function ApplicantTable({
       align: "right",
       sortable: true,
       sortType: "number",
-      sortValue: (row) => (isAccessActive(row) ? row.bersihRataRata : -1),
+      sortValue: (row) => (row.aksesAktif ? row.bersihRataRata : null),
       render: (row) =>
-        isAccessActive(row) ? (
+        row.aksesAktif ? (
           <span className="text-ink font-mono font-medium whitespace-nowrap tabular-nums">
             {formatRupiah(row.bersihRataRata)}
           </span>
@@ -90,9 +86,9 @@ export function ApplicantTable({
       header: "Kepercayaan sumber",
       sortable: true,
       sortType: "string",
-      sortValue: (row) => (isAccessActive(row) ? row.kepercayaanSumber : ""),
+      sortValue: (row) => (row.aksesAktif ? row.kepercayaanSumber : null),
       render: (row) =>
-        isAccessActive(row) ? (
+        row.aksesAktif ? (
           <Badge
             tone={row.kepercayaanSumber === "Tinggi" ? "success" : "warning"}
             icon={

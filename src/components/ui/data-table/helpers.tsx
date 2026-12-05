@@ -39,13 +39,28 @@ export function sortTableRows<T>(
   if (!extractor) {
     return data;
   }
+  const sampleValue = data
+    .map((row) => extractor(row))
+    .find((val) => val !== null && val !== undefined);
   const inferredType: DataTableSortType =
-    column.sortType ??
-    (typeof extractor(data[0]) === "number" ? "number" : "string");
+    column.sortType ?? (typeof sampleValue === "number" ? "number" : "string");
 
   const copied = [...data];
   copied.sort((rowA, rowB) => {
-    const cmp = compareValues(extractor(rowA), extractor(rowB), inferredType);
+    const valA = extractor(rowA);
+    const valB = extractor(rowB);
+    const missingA = valA === null || valA === undefined;
+    const missingB = valB === null || valB === undefined;
+    if (missingA && missingB) {
+      return 0;
+    }
+    if (missingA) {
+      return 1;
+    }
+    if (missingB) {
+      return -1;
+    }
+    const cmp = compareValues(valA, valB, inferredType);
     return sort.direction === "ascending" ? cmp : -cmp;
   });
   return copied;
