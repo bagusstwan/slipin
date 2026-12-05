@@ -75,6 +75,7 @@ export function IncomeTrendChart({
       </p>
 
       <svg
+        role="img"
         aria-labelledby={`${titleId} ${descId}`}
         viewBox={`0 0 ${vbW} ${vbH}`}
         className="block h-full w-full overflow-visible"

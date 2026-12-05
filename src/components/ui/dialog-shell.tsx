@@ -123,8 +123,8 @@ export function DialogShell({
     <dialog
       ref={dialogRef}
       tabIndex={-1}
-      aria-labelledby={titleId}
-      aria-describedby={description ? descriptionId : undefined}
+      aria-labelledby={open ? titleId : undefined}
+      aria-describedby={open && description ? descriptionId : undefined}
       onCancel={(event) => {
         event.preventDefault();
         onClose();
