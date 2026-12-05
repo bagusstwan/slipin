@@ -1,12 +1,19 @@
-import { Card } from "@/components/ui";
+import { ExpensesClient } from "@/components/expenses/expenses-client";
+import {
+  ASUMSI_PERKIRAAN_BENSIN,
+  BIAYA_BULANAN,
+  KATEGORI_BIAYA_META,
+  PENDAPATAN_BULANAN,
+} from "@/data";
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */
 export default function BiayaOperasionalPage() {
   return (
-    <Card title="Biaya operasional">
-      <p className="text-ink-2 text-sm">
-        Halaman ini dibangun pada tahap berikutnya.
-      </p>
-    </Card>
+    <ExpensesClient
+      pendapatan={PENDAPATAN_BULANAN}
+      biayaAwal={BIAYA_BULANAN}
+      kategoriMeta={KATEGORI_BIAYA_META}
+      asumsiBensin={ASUMSI_PERKIRAAN_BENSIN}
+    />
   );
 }
