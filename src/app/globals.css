@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 @import "../styles/luxury-v2.css";
+@import "../styles/print.css";
 
 @theme inline {
   /* Kosongkan palet warna bawaan Tailwind, hanya izinkan warna token Slipin */

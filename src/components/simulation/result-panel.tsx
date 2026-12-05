@@ -75,6 +75,7 @@ export function ResultPanel({
           <div data-test="sim-zone-meter">
             <ZoneMeter
               ratio={summary.rasio}
+              zone={summary.zona}
               ariaLabel="Meter zona rasio cicilan terhadap pendapatan bersih rata-rata"
             />
           </div>

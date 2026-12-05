@@ -5,6 +5,7 @@ export * from "./biaya";
 export * from "./hasilBaca";
 export * from "./konsistensi";
 export * from "./konstanta";
+export * from "./laporan";
 export * from "./pekerja";
 export * from "./pemohon";
 export * from "./pendapatan";

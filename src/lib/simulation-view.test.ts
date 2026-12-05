@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import { SKENARIO_SIMULASI_DEFAULT } from "../data/konstanta";
+import { formatPersen } from "./format";
 import {
   hitungRingkasanSimulasi,
   validasiBungaTahunan,
   validasiPokokPinjaman,
   validasiTenorBulan,
+  zonaDariRasioTampil,
 } from "./simulation-view";
 
 const BERSIH_RATA_RATA_DEMO = 3_370_000;
@@ -84,6 +86,55 @@ describe("ringkasan simulasi dan penentuan zona sesuai perilaku installment.ts",
     });
     expect(nolBunga.cicilanBulanan).toBe(500_000);
     expect(nolBunga.zona).toBe("aman");
+  });
+
+  it("menentukan zona berdasarkan persen terbulat 1 desimal agar konsisten dengan formatPersen", () => {
+    // 0.3000 -> "30,0%" -> aman
+    expect(formatPersen(0.3, 1)).toBe("30,0%");
+    expect(zonaDariRasioTampil(0.3)).toBe("aman");
+
+    // 0.3004 -> "30,0%" -> aman (tidak pernah "30,0% Waspada")
+    expect(formatPersen(0.3004, 1)).toBe("30,0%");
+    expect(zonaDariRasioTampil(0.3004)).toBe("aman");
+
+    // Dalam IEEE 754: 0.3005 * 100 === 30.049999999999997 -> toFixed(1) = "30.0" -> aman
+    expect(formatPersen(0.3005, 1)).toBe("30,0%");
+    expect(zonaDariRasioTampil(0.3005)).toBe("aman");
+
+    // 0.3006 -> "30,1%" -> waspada
+    expect(formatPersen(0.3006, 1)).toBe("30,1%");
+    expect(zonaDariRasioTampil(0.3006)).toBe("waspada");
+
+    // 0.4000 -> "40,0%" -> waspada
+    expect(formatPersen(0.4, 1)).toBe("40,0%");
+    expect(zonaDariRasioTampil(0.4)).toBe("waspada");
+
+    // 0.4004 -> "40,0%" -> waspada (tidak pernah "40,0% Berisiko")
+    expect(formatPersen(0.4004, 1)).toBe("40,0%");
+    expect(zonaDariRasioTampil(0.4004)).toBe("waspada");
+
+    // Dalam IEEE 754: 0.4005 * 100 === 40.050000000000004 -> toFixed(1) = "40.1" -> berisiko
+    expect(formatPersen(0.4005, 1)).toBe("40,1%");
+    expect(zonaDariRasioTampil(0.4005)).toBe("berisiko");
+
+    // End-to-end melalui hitungRingkasanSimulasi untuk 30,04% & 40,04%
+    const dekat30 = hitungRingkasanSimulasi({
+      pokok: 300_400,
+      bungaTahunan: 0,
+      tenorBulan: 1,
+      bersihRataRata: 1_000_000,
+    });
+    expect(dekat30.kalimatRasio).toContain("30,0%");
+    expect(dekat30.zona).toBe("aman");
+
+    const dekat40 = hitungRingkasanSimulasi({
+      pokok: 400_400,
+      bungaTahunan: 0,
+      tenorBulan: 1,
+      bersihRataRata: 1_000_000,
+    });
+    expect(dekat40.kalimatRasio).toContain("40,0%");
+    expect(dekat40.zona).toBe("waspada");
   });
 });
 
