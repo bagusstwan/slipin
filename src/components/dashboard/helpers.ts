@@ -96,12 +96,17 @@ function gabungkanBulan(
 
 function hitungDeltaBulan(
   selisih: number,
+  bulanTerakhir: string,
   bulanPembanding: string,
   naikBermaknaPositif: boolean
 ): StatDelta {
-  const namaBulan = formatBulan(bulanPembanding).split(" ")[0];
+  const namaTerakhir = formatBulan(bulanTerakhir).split(" ")[0];
+  const namaPembanding = formatBulan(bulanPembanding).split(" ")[0];
   if (selisih === 0) {
-    return { text: `sama seperti ${namaBulan}`, direction: "flat" };
+    return {
+      text: `${namaTerakhir} sama seperti ${namaPembanding}`,
+      direction: "flat",
+    };
   }
   const kata = selisih > 0 ? "naik" : "turun";
   const direction = naikBermaknaPositif
@@ -112,7 +117,7 @@ function hitungDeltaBulan(
       ? "down"
       : "up";
   return {
-    text: `${kata} ${formatRupiah(Math.abs(selisih))} dari ${namaBulan}`,
+    text: `${namaTerakhir} ${kata} ${formatRupiah(Math.abs(selisih))} dari ${namaPembanding}`,
     direction,
   };
 }
@@ -192,18 +197,33 @@ export function siapkanDataDashboard(params: {
       kotorExact: formatRupiah(kotorAvg),
       kotorDelta:
         prev && last
-          ? hitungDeltaBulan(last.kotor - prev.kotor, prev.bulan, true)
+          ? hitungDeltaBulan(
+              last.kotor - prev.kotor,
+              last.bulan,
+              prev.bulan,
+              true
+            )
           : undefined,
       biayaFormatted: formatJuta(biayaAvg),
       biayaExact: formatRupiah(biayaAvg),
       biayaDelta:
         prev && last
-          ? hitungDeltaBulan(last.biaya - prev.biaya, prev.bulan, false)
+          ? hitungDeltaBulan(
+              last.biaya - prev.biaya,
+              last.bulan,
+              prev.bulan,
+              false
+            )
           : undefined,
       bersihFormatted: formatRupiah(bersihAvg),
       bersihDelta:
         prev && last
-          ? hitungDeltaBulan(last.bersih - prev.bersih, prev.bulan, true)
+          ? hitungDeltaBulan(
+              last.bersih - prev.bersih,
+              last.bulan,
+              prev.bulan,
+              true
+            )
           : undefined,
       kapasitasFormatted: formatRupiah(kapasitas),
       rentangLabel: rentang,
