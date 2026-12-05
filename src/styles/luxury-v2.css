@@ -1,15 +1,16 @@
 .luxury-hero-glow {
   background-image: radial-gradient(
-    ellipse 64% 56% at 74% 38%,
-    color-mix(in srgb, var(--accent) 12%, transparent),
-    transparent 72%
+    ellipse 68% 58% at 72% 38%,
+    color-mix(in srgb, var(--accent-light) 30%, transparent),
+    color-mix(in srgb, var(--champagne-tint) 42%, transparent) 46%,
+    transparent 74%
   );
 }
 
 .luxury-cta-glow {
   background-image: radial-gradient(
-    ellipse 62% 70% at 50% 50%,
-    color-mix(in srgb, var(--accent) 13%, transparent),
+    ellipse 64% 72% at 50% 50%,
+    color-mix(in srgb, var(--accent) 16%, transparent),
     transparent 72%
   );
 }
@@ -19,17 +20,80 @@
   background: linear-gradient(
     90deg,
     transparent,
-    color-mix(in srgb, var(--accent) 55%, transparent) 30%,
-    color-mix(in srgb, var(--accent) 55%, transparent) 70%,
+    color-mix(in srgb, var(--accent-dark) 48%, transparent) 28%,
+    var(--accent) 50%,
+    color-mix(in srgb, var(--accent-dark) 48%, transparent) 72%,
     transparent
   );
 }
 
 .luxury-card {
-  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 24px;
   box-shadow: var(--shadow-e2);
+}
+
+.luxury-glass {
+  background-color: color-mix(in srgb, var(--surface) 72%, transparent);
+  border: 1px solid color-mix(in srgb, var(--surface) 64%, transparent);
+  border-radius: 24px;
+  box-shadow:
+    var(--shadow-e2),
+    inset 0 1px 0 color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.luxury-gold-frame {
+  background: linear-gradient(
+    135deg,
+    var(--accent-light),
+    var(--accent),
+    var(--accent-dark)
+  );
+  padding: 1px;
+  border-radius: 24px;
+}
+
+.luxury-btn-gold {
+  background-image: linear-gradient(
+    135deg,
+    var(--accent-light) 0%,
+    var(--grad-gold-button-mid) 54%,
+    var(--accent) 100%
+  );
+  border: 1px solid color-mix(in srgb, var(--accent-dark) 45%, transparent);
+  color: var(--ink);
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--ink) 8%, transparent),
+    0 8px 20px -6px color-mix(in srgb, var(--accent-dark) 30%, transparent);
+}
+
+.luxury-btn-gold:hover {
+  background-image: linear-gradient(
+    135deg,
+    var(--grad-gold-button-hover) 0%,
+    var(--accent-light) 52%,
+    var(--grad-gold-button-mid) 100%
+  );
+}
+
+.luxury-text-gold {
+  color: var(--accent-ink);
+  background-image: linear-gradient(
+    135deg,
+    var(--grad-gold-text-mid) 0%,
+    var(--accent-dark) 50%,
+    var(--accent-ink) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .luxury-text-gold {
+    -webkit-text-fill-color: transparent;
+  }
 }
 
 .luxury-display-hero {
@@ -39,11 +103,25 @@
 }
 
 .luxury-btn-secondary {
-  border-color: color-mix(in srgb, var(--accent) 40%, transparent);
-  background-color: transparent;
+  border-color: color-mix(in srgb, var(--ink) 20%, transparent);
+  background-color: color-mix(in srgb, var(--surface) 75%, transparent);
   color: var(--ink);
 }
 
 .luxury-btn-secondary:hover {
-  background-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  background-color: var(--surface);
+  border-color: color-mix(in srgb, var(--ink) 35%, transparent);
+}
+
+/* Ruang gelap Ink Navy (khusus CTA penutup & footer) */
+.luxury-navy-band {
+  background-color: var(--primary);
+  color: var(--ink-inverse);
+  --ink: var(--ink-inverse);
+  --ink-2: var(--ink-inverse-2);
+  --ink-3: var(--ink-inverse-3);
+  --accent-ink: var(--accent-light);
+  --border: color-mix(in srgb, var(--ink-inverse) 14%, transparent);
+  --border-strong: color-mix(in srgb, var(--accent) 42%, transparent);
+  --control-border: color-mix(in srgb, var(--ink-inverse) 32%, transparent);
 }

@@ -1,113 +1,67 @@
-:root,
-[data-theme="luxury-light"] {
-  /* Keluarga Ivory & Deep Emerald untuk area aplikasi /app, /lender, dan blok terang */
-  --bg: #f4efe6;
+:root {
+  /* 1. Pearl White & netral dingin (berbasis netral / tinta navy) */
+  --bg: #faf9f7;
   --surface: #ffffff;
-  --surface-sunk: #eae3d5;
-  --border: #ded6c6;
-  --border-strong: #c8a465;
-  --control-border: #5b6b65;
+  --surface-sunk: #f2f4f8;
+  --champagne-tint: #f6f1e7;
+  --border: rgba(17, 28, 51, 0.08);
+  --border-strong: rgba(17, 28, 51, 0.16);
+  --control-border: rgba(17, 28, 51, 0.48);
 
-  /* Teks (Deep Emerald & turunan) */
-  --ink: #06231d;
-  --ink-2: #25433c;
-  --ink-3: #4a625b;
-  --ink-inverse: #f4efe6;
+  /* 2. Ink Navy & abu kebiruan */
+  --ink: #111c33;
+  --ink-2: #364158;
+  --ink-3: #525e75;
+  --ink-inverse: #faf9f7;
+  --ink-inverse-2: #d6dce8;
+  --ink-inverse-3: #b8c1d4;
 
-  /* Primer (Deep Emerald di tema terang) */
-  --primary: #06231d;
-  --primary-hover: #0f382f;
-  --primary-soft: #e4ece9;
+  /* Primer gelap (untuk kontrol form, /app, dan /lender) */
+  --primary: #111c33;
+  --primary-hover: #1d2b4a;
+  --primary-soft: #eef1f6;
 
-  /* Aksen (Brass Gold; teks beraksen di latar terang pakai --accent-ink) */
-  --accent: #c8a465;
-  --accent-soft: #f3ebd9;
-  --accent-ink: #6c5222;
+  /* 3. Champagne Gold logam & emas tua berteks aman */
+  --accent: #c9a45e;
+  --accent-light: #ebd9ae;
+  --accent-dark: #9a7632;
+  --accent-soft: #f6f1e7;
+  --accent-ink: #7a5c22;
+  --grad-gold-button-mid: #d5b36e;
+  --grad-gold-button-hover: #f0dfba;
+  --grad-gold-text-mid: #a88238;
 
-  /* Status fungsional (hanya untuk indikator status & aksesibilitas) */
-  --success: #246a4d;
-  --success-soft: #e4f0ea;
-  --warning: #c8a465;
-  --warning-soft: #f3ebd9;
-  --warning-ink: #6c5222;
-  --danger: #a63a3a;
-  --danger-soft: #f6e6e6;
-  --info: #2d5a52;
-  --info-soft: #e4efea;
+  /* Status fungsional tidak terlalu jenuh (indikator status saja) */
+  --success: #2f6a52;
+  --success-soft: #e8f1ec;
+  --warning: #c9a45e;
+  --warning-soft: #f6f1e7;
+  --warning-ink: #7a5c22;
+  --danger: #9e3f3f;
+  --danger-soft: #f7ebeb;
+  --info: #2e4f75;
+  --info-soft: #eaeff6;
 
-  /* Seri grafik (Deep Emerald, Brass Gold & turunan) */
-  --chart-1: #06231d;
-  --chart-2: #c8a465;
-  --chart-3: #4a625b;
-  --chart-4: #6c5222;
+  /* Seri grafik selaras tema terang (kontras >= 4.19:1 di atas putih) */
+  --chart-1: #111c33;
+  --chart-2: #9a7632;
+  --chart-3: #525e75;
+  --chart-4: #7a5c22;
 
-  /* Spasi (grid 4 px), radius, elevasi */
+  /* Spasi (grid 4 px), radius, bayangan berlapis halus bernuansa navy */
   --space-unit: 4px;
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 24px;
   --shadow-e1:
-    0 1px 2px rgba(6, 35, 29, 0.06), 0 4px 12px -2px rgba(6, 35, 29, 0.05);
+    0 1px 2px rgba(17, 28, 51, 0.04), 0 6px 16px -4px rgba(17, 28, 51, 0.06);
   --shadow-e2:
-    0 8px 20px -4px rgba(6, 35, 29, 0.1),
-    0 20px 44px -10px rgba(6, 35, 29, 0.14);
+    0 2px 4px rgba(17, 28, 51, 0.03), 0 12px 28px -6px rgba(17, 28, 51, 0.07),
+    0 28px 56px -12px rgba(17, 28, 51, 0.08);
 
   /* Gerak */
   --duration-fast: 140ms;
   --duration-panel: 240ms;
   --duration-slow: 650ms;
   --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-[data-theme="luxury-dark"] {
-  /* Tema gelap-dahulu untuk halaman publik (/ , /for-lenders , /sign-in) */
-  --bg: #06231d;
-  --surface: #0b2d26;
-  --surface-sunk: #041813;
-  --border: rgba(200, 164, 101, 0.22);
-  --border-strong: rgba(200, 164, 101, 0.42);
-  --control-border: #94825d;
-
-  /* Teks Ivory di atas Deep Emerald */
-  --ink: #f4efe6;
-  --ink-2: #d4cdc0;
-  --ink-3: #b2ab9e;
-  --ink-inverse: #06231d;
-
-  /* Primer (Brass Gold dengan teks Deep Emerald) */
-  --primary: #c8a465;
-  --primary-hover: #d7b67b;
-  --primary-soft: rgba(200, 164, 101, 0.14);
-
-  /* Aksen Brass Gold */
-  --accent: #c8a465;
-  --accent-soft: rgba(200, 164, 101, 0.16);
-  --accent-ink: #dfc18a;
-
-  /* Status fungsional pada latar gelap */
-  --success: #7ec49e;
-  --success-soft: #133a2e;
-  --warning: #c8a465;
-  --warning-soft: #2d2818;
-  --warning-ink: #e0c38c;
-  --danger: #e8928c;
-  --danger-soft: #3a1c1c;
-  --info: #93c0b4;
-  --info-soft: #12352e;
-
-  /* Seri grafik di tema gelap */
-  --chart-1: #c8a465;
-  --chart-2: #f4efe6;
-  --chart-3: #7a958c;
-  --chart-4: #a6864d;
-
-  /* Radius luxury & bayangan dalam lembut */
-  --radius-sm: 8px;
-  --radius-md: 12px;
-  --radius-lg: 24px;
-  --shadow-e1:
-    0 2px 6px rgba(2, 14, 11, 0.35), 0 10px 28px -6px rgba(2, 14, 11, 0.45);
-  --shadow-e2:
-    0 12px 32px -8px rgba(2, 14, 11, 0.55),
-    0 28px 64px -16px rgba(2, 14, 11, 0.7);
 }

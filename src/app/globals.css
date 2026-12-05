@@ -8,6 +8,7 @@
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-sunk: var(--surface-sunk);
+  --color-champagne-tint: var(--champagne-tint);
   --color-border: var(--border);
   --color-border-strong: var(--border-strong);
   --color-control-border: var(--control-border);
@@ -19,6 +20,8 @@
   --color-primary-hover: var(--primary-hover);
   --color-primary-soft: var(--primary-soft);
   --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-accent-dark: var(--accent-dark);
   --color-accent-soft: var(--accent-soft);
   --color-accent-ink: var(--accent-ink);
   --color-success: var(--success);
@@ -211,15 +214,6 @@
 .btn-luxury-sheen:hover::after,
 .btn-luxury-sheen:focus-visible::after {
   transform: translateX(130%);
-}
-
-[data-theme="luxury-dark"] .btn-luxury-sheen::after {
-  background: linear-gradient(
-    110deg,
-    transparent 20%,
-    color-mix(in srgb, var(--ink) 40%, transparent) 50%,
-    transparent 80%
-  );
 }
 
 .link-luxury {

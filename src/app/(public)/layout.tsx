@@ -3,10 +3,7 @@ import { SkipLink } from "@/components/shell";
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
-    <div
-      data-theme="luxury-dark"
-      className="bg-bg text-ink relative flex min-h-dvh flex-col"
-    >
+    <div className="bg-bg text-ink relative flex min-h-dvh flex-col">
       <GrainOverlay />
       <SkipLink />
       <Navbar />

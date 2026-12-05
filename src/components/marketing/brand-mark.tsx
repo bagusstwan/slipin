@@ -6,7 +6,9 @@ export function SlipinMark({ inverted = false }: { inverted?: boolean }) {
       height="22"
       viewBox="0 0 24 24"
       fill="none"
-      className={inverted ? "text-ink shrink-0" : "text-primary shrink-0"}
+      className={
+        inverted ? "text-ink-inverse shrink-0" : "text-primary shrink-0"
+      }
     >
       <rect
         x="3"
