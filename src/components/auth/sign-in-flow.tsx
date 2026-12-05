@@ -205,7 +205,7 @@ export function SignInFlow() {
                 <button
                   type="button"
                   onClick={handleChangePhone}
-                  className="text-primary hover:text-accent-ink inline-flex min-h-11 items-center font-medium underline underline-offset-4 sm:min-h-0"
+                  className="text-primary hover:text-accent-ink inline-flex min-h-11 items-center font-medium underline underline-offset-4 lg:min-h-0"
                 >
                   Ubah nomor
                 </button>

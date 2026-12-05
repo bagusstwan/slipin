@@ -50,7 +50,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
-  md: "h-11 px-4 text-sm sm:h-10",
+  md: "h-11 px-4 text-sm lg:h-10",
   lg: "h-12 px-5 text-base",
 };
 
