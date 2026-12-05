@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertCircle, RotateCcw } from "lucide-react";
+import { AlertCircle, Info, RotateCcw } from "lucide-react";
 import { type FormEvent } from "react";
 import { Button, Card, Field, Input, Skeleton } from "@/components/ui";
 import type { InfoKategoriBiaya, KunciKategoriBiaya } from "@/data/asumsiBiaya";
@@ -156,6 +156,22 @@ export function ExpenseForm({
               Simpan catatan biaya
             </Button>
           </div>
+
+          <p
+            data-test="expenses-save-prototype-note"
+            className="border-border bg-surface-sunk text-ink-2 flex items-start gap-2 rounded-sm border px-3 py-2.5 text-xs leading-relaxed"
+          >
+            <Info
+              aria-hidden="true"
+              size={15}
+              strokeWidth={1.5}
+              className="text-info mt-0.5 shrink-0"
+            />
+            <span>
+              Catatan prototype: simpanan hanya dicatat pada sesi ini dan tidak
+              mengubah angka rata-rata di halaman Ringkasan.
+            </span>
+          </p>
         </form>
       )}
     </Card>
