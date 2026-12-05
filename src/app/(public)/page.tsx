@@ -9,7 +9,7 @@ import {
 } from "@/components/marketing";
 
 export const metadata: Metadata = {
-  title: "Slipin — Laporan pendapatan bersih terverifikasi untuk pekerja gig",
+  title: "Beranda | Slipin",
   description:
     "Gabungkan rekap pendapatan dari semua platform, hitung pendapatan bersih setelah biaya operasional, dan bagikan laporan hanya dengan persetujuan Anda.",
 };

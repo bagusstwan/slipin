@@ -5,7 +5,7 @@ import { GrainOverlay, SlipinMark } from "@/components/marketing";
 import { SkipLink } from "@/components/shell";
 
 export const metadata: Metadata = {
-  title: "Masuk — Slipin",
+  title: "Masuk | Slipin",
   description:
     "Masuk ke prototype Slipin sebagai pekerja gig atau petugas pembiayaan menggunakan verifikasi OTP simulasi.",
 };

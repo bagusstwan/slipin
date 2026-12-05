@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { LenderDetailClient } from "@/components/lender-detail/lender-detail-client";
@@ -16,6 +17,21 @@ import { susunDetailPemohon } from "@/lib/lender-detail";
 
 export function generateStaticParams() {
   return DAFTAR_PEMOHON.map((item) => ({ id: item.id }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}): Promise<Metadata> {
+  const { id } = await params;
+  const pemohon = DAFTAR_PEMOHON.find((item) => item.id === id);
+  if (!pemohon) {
+    return { title: "Pemohon Tidak Ditemukan | Slipin" };
+  }
+  return {
+    title: `Detail Pemohon ${pemohon.namaSamar} | Slipin`,
+  };
 }
 
 async function LenderDetailLoader({ id }: { id: string }) {

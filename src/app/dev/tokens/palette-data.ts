@@ -15,12 +15,12 @@ export type SwatchGroup = {
 
 export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
   {
-    title: "Netral hangat",
+    title: "Pearl White & netral dingin",
     description: "Latar halaman, permukaan kartu, batas, dan pemisah.",
     items: [
       {
         token: "--bg",
-        hex: "#F6F5F1",
+        hex: "#FAF9F7",
         bgClass: "bg-bg",
         textClass: "text-ink",
         sample: "Latar halaman utama",
@@ -36,7 +36,7 @@ export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
       },
       {
         token: "--surface-sunk",
-        hex: "#EFEDE6",
+        hex: "#F2F4F8",
         bgClass: "bg-surface-sunk",
         textClass: "text-ink",
         sample: "Header tabel dan area cekung",
@@ -44,21 +44,21 @@ export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
       },
       {
         token: "--border",
-        hex: "#DEDBD1",
+        hex: "rgba(17, 28, 51, 0.08)",
         bgClass: "bg-border",
         textClass: "text-ink",
         sample: "Garis batas standar",
       },
       {
         token: "--border-strong",
-        hex: "#C4C0B2",
+        hex: "rgba(17, 28, 51, 0.16)",
         bgClass: "bg-border-strong",
         textClass: "text-ink",
         sample: "Garis batas penekanan",
       },
       {
         token: "--control-border",
-        hex: "#8A8678",
+        hex: "rgba(17, 28, 51, 0.48)",
         bgClass: "bg-control-border",
         textClass: "text-ink",
         sample: "Garis batas kontrol formulir",
@@ -67,32 +67,32 @@ export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
   },
   {
     title: "Teks",
-    description: "Tiga peran teks netral dan teks terbalik.",
+    description: "Tiga peran teks Ink Navy dan teks terbalik.",
     items: [
       {
         token: "--ink",
-        hex: "#14181B",
+        hex: "#111C33",
         bgClass: "bg-ink",
         textClass: "text-white",
         sample: "Teks utama dan angka kunci",
       },
       {
         token: "--ink-2",
-        hex: "#454B50",
+        hex: "#364158",
         bgClass: "bg-ink-2",
         textClass: "text-white",
         sample: "Teks sekunder dan keterangan",
       },
       {
         token: "--ink-3",
-        hex: "#60666C",
+        hex: "#525E75",
         bgClass: "bg-ink-3",
         textClass: "text-white",
         sample: "Label dan teks tersier",
       },
       {
         token: "--ink-inverse",
-        hex: "#FFFFFF",
+        hex: "#FAF9F7",
         bgClass: "bg-white",
         textClass: "text-ink",
         sample: "Teks di atas permukaan gelap",
@@ -102,25 +102,25 @@ export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
   },
   {
     title: "Primer",
-    description: "Hijau-teal tua untuk aksi utama dan penanda aktif.",
+    description: "Ink Navy untuk kontrol utama, /app, dan /lender.",
     items: [
       {
         token: "--primary",
-        hex: "#0B5B55",
+        hex: "#111C33",
         bgClass: "bg-primary",
         textClass: "text-white",
         sample: "Aksi primer dan fokus",
       },
       {
         token: "--primary-hover",
-        hex: "#084B46",
+        hex: "#1D2B4A",
         bgClass: "bg-primary-hover",
         textClass: "text-white",
         sample: "Keadaan hover primer",
       },
       {
         token: "--primary-soft",
-        hex: "#E1EFEC",
+        hex: "#EEF1F6",
         bgClass: "bg-primary-soft",
         textClass: "text-primary",
         sample: "Lencana aktif dan seleksi teks",
@@ -135,14 +135,14 @@ export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
     items: [
       {
         token: "--accent",
-        hex: "#B7791F",
+        hex: "#C9A45E",
         bgClass: "bg-accent",
         textClass: "text-ink",
         sample: "Isian, garis, dan ikon saja",
       },
       {
         token: "--accent-soft",
-        hex: "#F8EDD5",
+        hex: "#F6F1E7",
         bgClass: "bg-accent-soft",
         textClass: "text-accent-ink",
         sample: "Latar sorotan perhatian",
@@ -150,7 +150,7 @@ export const CORE_SWATCH_GROUPS: SwatchGroup[] = [
       },
       {
         token: "--accent-ink",
-        hex: "#8A5A12",
+        hex: "#7A5C22",
         bgClass: "bg-accent-ink",
         textClass: "text-white",
         sample: "Teks aksen kontras AA",

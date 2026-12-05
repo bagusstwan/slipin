@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { ReportsClient } from "@/components/reports/reports-client";
 import {
   BIAYA_BULANAN,
@@ -10,6 +11,10 @@ import {
   SKENARIO_SIMULASI_DEFAULT,
   SUMBER_TERVERIFIKASI_LAPORAN,
 } from "@/data";
+
+export const metadata: Metadata = {
+  title: "Laporan Pendapatan | Slipin",
+};
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */
 export default function LaporanPendapatanPage() {

@@ -1,7 +1,12 @@
 import { ArrowLeft, FileQuestion } from "lucide-react";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { SkipLink } from "@/components/shell/skip-link";
 import { Button, EmptyState } from "@/components/ui";
+
+export const metadata: Metadata = {
+  title: "Halaman Tidak Ditemukan | Slipin",
+};
 
 export default function GlobalNotFoundPage() {
   return (
