@@ -97,7 +97,7 @@ export function LenderSecuritySection() {
                     <caption className="sr-only">
                       Ringkasan data yang diterima lembaga pembiayaan
                     </caption>
-                    <thead className="border-border border-b">
+                    <thead className="bg-champagne-tint border-border border-b">
                       <tr>
                         <th className="text-ink-3 px-5 py-3.5 text-xs font-medium">
                           Komponen laporan

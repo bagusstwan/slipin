@@ -12,8 +12,8 @@ export const metadata: Metadata = {
 export default function UntukPembiayaanPage() {
   return (
     <div>
-      {/* Header halaman Deep Emerald dengan pendar emas halus */}
-      <section className="relative overflow-hidden py-16 sm:py-24 lg:py-28">
+      {/* Header halaman Pearl White dengan pendar champagne halus */}
+      <section className="bg-bg relative overflow-hidden py-16 sm:py-24 lg:py-28">
         <div
           aria-hidden="true"
           className="luxury-hero-glow pointer-events-none absolute inset-0"
@@ -49,7 +49,12 @@ export default function UntukPembiayaanPage() {
             </p>
           </div>
           <div>
-            <Button href="/lender" variant="primary" size="lg">
+            <Button
+              href="/lender"
+              variant="primary"
+              size="lg"
+              className="luxury-btn-gold"
+            >
               Buka portal contoh
             </Button>
           </div>
@@ -58,12 +63,12 @@ export default function UntukPembiayaanPage() {
 
       <LenderApplicantSection />
 
-      {/* Model kerja sama (Deep Emerald, tanpa nominal harga) */}
+      {/* Model kerja sama (latar tint champagne muda, tanpa nominal harga) */}
       <section
         id="business-model"
         data-test="model-kerja-sama"
         aria-labelledby="heading-model-kerja-sama"
-        className="scroll-mt-20 py-20 sm:py-24"
+        className="bg-champagne-tint scroll-mt-20 py-20 sm:py-24"
       >
         <div className="mx-auto max-w-[1200px] space-y-10 px-4 sm:px-8">
           <div className="max-w-2xl space-y-3">
@@ -85,7 +90,7 @@ export default function UntukPembiayaanPage() {
 
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <Reveal>
-              <Card className="luxury-card h-full space-y-3 p-6 backdrop-blur-sm sm:p-8">
+              <Card className="luxury-card h-full space-y-3 p-6 sm:p-8">
                 <div className="luxury-hairline w-10" aria-hidden="true" />
                 <span className="text-accent-ink block font-mono text-xs font-medium">
                   Skema 01
@@ -101,7 +106,7 @@ export default function UntukPembiayaanPage() {
               </Card>
             </Reveal>
             <Reveal delayMs={100}>
-              <Card className="luxury-card h-full space-y-3 p-6 backdrop-blur-sm sm:p-8">
+              <Card className="luxury-card h-full space-y-3 p-6 sm:p-8">
                 <div className="luxury-hairline w-10" aria-hidden="true" />
                 <span className="text-accent-ink block font-mono text-xs font-medium">
                   Skema 02
@@ -118,7 +123,7 @@ export default function UntukPembiayaanPage() {
             </Reveal>
           </div>
 
-          <div className="luxury-card p-5 backdrop-blur-sm sm:p-6">
+          <div className="luxury-card p-5 sm:p-6">
             <p
               data-test="ethical-stance"
               className="measure text-ink text-sm leading-relaxed font-medium"
@@ -131,11 +136,15 @@ export default function UntukPembiayaanPage() {
         </div>
       </section>
 
-      {/* Batasan prototype */}
+      {/* Batasan prototype (blok jangkar Ink Navy beraksen champagne gold) */}
       <section
         aria-labelledby="heading-batasan"
-        className="luxury-cta-glow border-border border-t py-20 sm:py-24"
+        className="luxury-navy-band luxury-cta-glow border-border relative border-t py-20 sm:py-24"
       >
+        <div
+          className="luxury-hairline absolute inset-x-0 top-0"
+          aria-hidden="true"
+        />
         <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-4 sm:px-8 md:flex-row md:items-center">
           <div className="max-w-2xl space-y-3">
             <h2
@@ -152,7 +161,12 @@ export default function UntukPembiayaanPage() {
             </p>
           </div>
 
-          <Button href="/lender" variant="primary" size="lg">
+          <Button
+            href="/lender"
+            variant="primary"
+            size="lg"
+            className="luxury-btn-gold"
+          >
             Buka portal contoh
           </Button>
         </div>

@@ -113,7 +113,7 @@ export function Sidebar() {
                     "duration-fast ease-standard flex min-h-11 items-center gap-3 rounded-md px-3 text-sm transition-colors",
                     collapsed && "justify-center px-0",
                     active
-                      ? "bg-surface-sunk text-ink font-medium"
+                      ? "bg-champagne-tint text-ink font-medium"
                       : "text-ink-2 hover:bg-bg hover:text-ink"
                   )}
                 >
@@ -123,7 +123,7 @@ export function Sidebar() {
                     strokeWidth={1.5}
                     className={cn(
                       "shrink-0",
-                      active ? "text-primary" : "text-ink-2"
+                      active ? "text-accent-ink" : "text-ink-2"
                     )}
                   />
                   <span className={cn("truncate", collapsed && "sr-only")}>

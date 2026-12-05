@@ -10,23 +10,22 @@ export function LenderApplicantSection() {
 
   return (
     <>
-      {/* Lengkungan lembut transisi dari Deep Emerald ke Ivory */}
-      <div data-theme="luxury-light" className="bg-transparent">
+      {/* Lengkungan lembut transisi dari Pearl White ke Putih Murni */}
+      <div className="bg-bg">
         <svg
           aria-hidden="true"
           viewBox="0 0 1440 56"
           preserveAspectRatio="none"
-          className="text-bg block h-10 w-full sm:h-14"
+          className="text-surface block h-10 w-full sm:h-14"
         >
           <path d="M0,56 Q720,0 1440,56 L1440,56 L0,56 Z" fill="currentColor" />
         </svg>
       </div>
 
-      {/* Blok Ivory terang: tabel pemohon contoh yang diterima lembaga */}
+      {/* Blok putih murni: tabel pemohon contoh yang diterima lembaga */}
       <section
-        data-theme="luxury-light"
         aria-labelledby="heading-yang-diterima"
-        className="bg-bg text-ink py-16 sm:py-24"
+        className="bg-surface text-ink py-16 sm:py-24"
       >
         <div className="mx-auto max-w-[1200px] space-y-10 px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
@@ -56,7 +55,7 @@ export function LenderApplicantSection() {
                 <caption className="sr-only">
                   Daftar contoh pemohon pembiayaan dengan nama tersamar
                 </caption>
-                <thead className="border-border border-b">
+                <thead className="bg-champagne-tint border-border border-b">
                   <tr>
                     <th className="text-ink-2 px-5 py-3.5 text-xs font-medium">
                       Pemohon
@@ -121,8 +120,8 @@ export function LenderApplicantSection() {
           </Reveal>
 
           <Reveal delayMs={100}>
-            <div className="border-border-strong bg-surface-sunk flex flex-col gap-4 rounded-[20px] border p-5 sm:flex-row sm:items-start sm:p-6">
-              <div className="bg-primary text-accent inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]">
+            <div className="border-border-strong bg-champagne-tint flex flex-col gap-4 rounded-[20px] border p-5 sm:flex-row sm:items-start sm:p-6">
+              <div className="bg-primary text-accent-light inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px]">
                 <ShieldCheck aria-hidden="true" size={18} strokeWidth={1.5} />
               </div>
               <div className="space-y-1">
@@ -141,14 +140,13 @@ export function LenderApplicantSection() {
         </div>
       </section>
 
-      {/* Potongan miring kembali ke tema gelap Deep Emerald */}
-      <div data-theme="luxury-light" className="bg-bg">
+      {/* Potongan miring menuju blok Model kerja sama bertint champagne muda */}
+      <div className="bg-surface">
         <svg
           aria-hidden="true"
-          data-theme="luxury-dark"
           viewBox="0 0 1440 48"
           preserveAspectRatio="none"
-          className="text-bg block h-9 w-full sm:h-12"
+          className="text-champagne-tint block h-9 w-full sm:h-12"
         >
           <polygon points="0,48 1440,0 1440,48" fill="currentColor" />
         </svg>

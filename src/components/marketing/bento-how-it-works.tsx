@@ -130,7 +130,7 @@ export function BentoHowItWorks() {
                     <caption className="sr-only">
                       Contoh hasil baca tangkapan layar
                     </caption>
-                    <thead className="border-border border-b">
+                    <thead className="bg-champagne-tint/80 border-border border-b">
                       <tr>
                         <th className="text-ink-2 px-4 py-2.5 text-xs font-medium">
                           Tanggal
