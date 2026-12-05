@@ -88,7 +88,7 @@ export function PlatformPicker({
                         : "border-control-border bg-surface text-transparent"
                     )}
                   >
-                    <Check size={14} strokeWidth={2} />
+                    <Check size={14} strokeWidth={1.5} />
                   </span>
                 </span>
 

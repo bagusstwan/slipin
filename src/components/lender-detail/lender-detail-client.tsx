@@ -169,7 +169,7 @@ export function LenderDetailClient({ detail }: LenderDetailClientProps) {
       <p className="border-border bg-surface-sunk text-ink-2 flex items-start gap-2 rounded-sm border px-3.5 py-2.5 text-xs leading-relaxed">
         <Info
           aria-hidden="true"
-          size={15}
+          size={16}
           strokeWidth={1.5}
           className="mt-0.5 shrink-0"
         />

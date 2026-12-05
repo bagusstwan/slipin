@@ -51,7 +51,7 @@ export function AccessTimeline({
                 aria-hidden="true"
                 className="border-border-strong bg-surface text-accent-ink absolute top-0.5 -left-9 flex h-6 w-6 items-center justify-center rounded-lg border"
               >
-                <Eye size={13} strokeWidth={1.5} />
+                <Eye size={14} strokeWidth={1.5} />
               </span>
 
               <div className="flex flex-wrap items-baseline justify-between gap-2">

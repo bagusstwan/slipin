@@ -115,7 +115,7 @@ export function AccessTable({
             type="button"
             variant="secondary"
             size="md"
-            leadingIcon={<ShieldOff size={15} strokeWidth={1.5} />}
+            leadingIcon={<ShieldOff size={16} strokeWidth={1.5} />}
             disabled={sudahDicabut}
             aria-label={`Cabut akses ${row.lembaga}`}
             onClick={() => onRevokeClick(row)}

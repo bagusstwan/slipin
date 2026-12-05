@@ -54,7 +54,7 @@ export function SignInShowcase() {
               <Check
                 aria-hidden="true"
                 size={16}
-                strokeWidth={1.75}
+                strokeWidth={1.5}
                 className="text-accent-ink mt-0.5 shrink-0"
               />
               <span>{butir}</span>
