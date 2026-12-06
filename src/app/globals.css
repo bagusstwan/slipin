@@ -190,6 +190,17 @@
 .motion-reveal-pending {
   opacity: 0;
   transform: translateY(20px);
+  transition: none;
+}
+
+.motion-reveal-instant {
+  transition: none !important;
+}
+
+.motion-reveal-pending:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 .btn-luxury-sheen {
@@ -273,5 +284,14 @@
   .btn-luxury-sheen::after,
   .link-luxury::after {
     transition: none;
+  }
+}
+
+@media print {
+  .motion-reveal,
+  .motion-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }
