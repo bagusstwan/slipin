@@ -31,7 +31,7 @@ Dokumen ini memandu presentasi langsung (live demo) prototype **Slipin** selama 
 - **Aksi**:
   1. Masukkan nomor ponsel contoh `081234564821`, klik **Kirim kode verifikasi**.
   2. Pada layar OTP, masukkan `123456` untuk masuk ke aplikasi pekerja (`/app`).
-  3. Di **Ringkasan** (`/app`), tunjukkan KPI utama **Andi Saputra**: rata-rata pendapatan bersih **`Rp 3.370.000/bulan`**, kapasitas cicilan aman 30% **`Rp 1.011.000/bulan`**, serta skor konsistensi **86/100 (Stabil)**.
+  3. Di **Ringkasan** (`/app`), tunjukkan KPI utama **Andi Saputra**: rata-rata pendapatan bersih **`Rp 3.370.000/bulan`**, kapasitas cicilan aman 30% **`Rp 1.011.000/bulan`**, serta status konsistensi **Stabil**.
 - **Poin bicara kunci**:
   > *"Tanpa formulir panjang, pekerja masuk dengan nomor ponsel dan langsung melihat pendapatan bersih rata-rata 6 bulan terakhir beserta batas aman cicilannya."*
 
@@ -81,7 +81,7 @@ Gunakan urutan ringkas berikut tanpa kehilangan alur utama kedua sisi:
 | Segmen | Waktu | Rute & Fokus |
 | --- | --- | --- |
 | 1. Masalah & nilai | `0:00 - 0:35` | `/` — Hero headline + pratinjau laporan bersih `Rp 3.370.000` |
-| 2. Masuk & Ringkasan | `0:35 - 1:15` | `/sign-in` (`081234564821` + OTP `123456`) -> `/app` (KPI bersih, kapasitas aman `Rp 1.011.000`, skor `86/100`) |
+| 2. Masuk & Ringkasan | `0:35 - 1:15` | `/sign-in` (`081234564821` + OTP `123456`) -> `/app` (KPI bersih, kapasitas aman `Rp 1.011.000`, status `Stabil`) |
 | 3. Simulasi & Laporan | `1:15 - 2:10` | `/app/simulation` (ubah slider lihat zona berubah) -> `/app/reports` (pratinjau A4 + Bagikan tautan) |
 | 4. Privasi & Portal Lembaga | `2:10 - 3:00` | `/app/privacy` (perlihatkan status akses) -> `/lender` -> `/lender/pmh-01` |
 

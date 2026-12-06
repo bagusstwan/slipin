@@ -92,7 +92,7 @@ npm run start
   - Nomor ponsel contoh: `081234564821` (menerima awalan `08`, `8`, `62`, atau `+62`, panjang 9–13 digit setelah `62`).
   - Kode OTP tetap prototype: **`123456`**.
 - **Tautan cepat demo tanpa login ulang**:
-  - Aplikasi Pekerja: `/app` (`Andi Saputra`, periode `Jun-Nov 2026`, bersih rata-rata `Rp 3.370.000`, kapasitas aman `Rp 1.011.000`).
+  - Aplikasi Pekerja: `/app` (`Andi Saputra`, periode `Jun-Nov 2026`, bersih rata-rata `Rp 3.370.000`, kapasitas aman `Rp 1.011.000`, status konsistensi `Stabil`).
   - Portal Lembaga: `/lender` dan detail contoh `/lender/pmh-01`.
   - Halaman informasi mitra: `/for-lenders`.
 
