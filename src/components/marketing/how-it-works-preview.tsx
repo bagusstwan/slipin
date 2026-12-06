@@ -18,7 +18,7 @@ const STATIC_DROPZONE_FILES: readonly DropzoneFile[] = HASIL_BACA_OCR.slice(
 export function StaticDropzonePreview() {
   return (
     <Card className="bg-surface-sunk/85 border-border p-4 shadow-none sm:p-5">
-      <div aria-hidden="true" className="pointer-events-none select-none">
+      <div aria-hidden="true" inert className="pointer-events-none select-none">
         <Dropzone
           files={STATIC_DROPZONE_FILES}
           onFilesAdded={() => {}}

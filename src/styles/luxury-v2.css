@@ -82,9 +82,9 @@
   color: var(--accent-ink);
   background-image: linear-gradient(
     135deg,
-    var(--grad-gold-text-mid) 0%,
-    var(--accent-dark) 50%,
-    var(--accent-ink) 100%
+    color-mix(in srgb, var(--accent-ink) 80%, var(--accent-dark)) 0%,
+    var(--accent-ink) 55%,
+    color-mix(in srgb, var(--ink) 22%, var(--accent-ink)) 100%
   );
   -webkit-background-clip: text;
   background-clip: text;

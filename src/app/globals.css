@@ -139,8 +139,8 @@
 
 @keyframes slipin-rise {
   from {
-    opacity: 0;
-    transform: translateY(14px);
+    opacity: 1;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -150,8 +150,8 @@
 
 @keyframes slipin-hero-mask {
   from {
-    opacity: 0;
-    transform: translateY(105%);
+    opacity: 1;
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
@@ -190,6 +190,17 @@
 .motion-reveal-pending {
   opacity: 0;
   transform: translateY(20px);
+  transition: none;
+}
+
+.motion-reveal-instant {
+  transition: none !important;
+}
+
+.motion-reveal-pending:focus-within {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
 }
 
 .btn-luxury-sheen {
@@ -250,11 +261,11 @@
   }
 
   .hero-line {
-    animation: slipin-hero-mask 680ms var(--ease-standard) both;
+    animation: slipin-hero-mask 420ms var(--ease-standard) both;
   }
 
   .hero-line-delay {
-    animation: slipin-hero-mask 680ms var(--ease-standard) 110ms both;
+    animation: slipin-hero-mask 420ms var(--ease-standard) 60ms both;
   }
 
   .hero-hairline-draw {
@@ -273,5 +284,14 @@
   .btn-luxury-sheen::after,
   .link-luxury::after {
     transition: none;
+  }
+}
+
+@media print {
+  .motion-reveal,
+  .motion-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
   }
 }

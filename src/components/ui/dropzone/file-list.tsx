@@ -5,9 +5,11 @@ import { formatFileSize, STATUS_LABEL, type DropzoneFile } from "./helpers";
 export function DropzoneFileList({
   files,
   onRemove,
+  disabled = false,
 }: {
   files: readonly DropzoneFile[];
   onRemove: (id: string) => void;
+  disabled?: boolean;
 }) {
   if (files.length === 0) {
     return null;
@@ -56,9 +58,11 @@ export function DropzoneFileList({
 
               <button
                 type="button"
+                disabled={disabled}
+                tabIndex={disabled ? -1 : undefined}
                 onClick={() => onRemove(file.id)}
                 aria-label={`Hapus ${file.name}`}
-                className="text-ink-2 duration-fast ease-standard hover:bg-surface-sunk hover:text-ink inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md transition-colors"
+                className="text-ink-2 duration-fast ease-standard hover:bg-surface-sunk hover:text-ink inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-md transition-colors disabled:pointer-events-none disabled:opacity-60"
               >
                 <X aria-hidden="true" size={16} strokeWidth={1.5} />
               </button>
