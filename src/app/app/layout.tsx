@@ -1,4 +1,13 @@
+import type { Metadata } from "next";
 import { AppShell } from "@/components/shell";
+
+export const metadata: Metadata = {
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: null,
+};
 
 export default function AppLayout({ children }: LayoutProps<"/app">) {
   return (

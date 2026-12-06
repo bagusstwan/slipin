@@ -5,9 +5,14 @@ import { GrainOverlay, SlipinMark } from "@/components/marketing";
 import { SkipLink } from "@/components/shell";
 
 export const metadata: Metadata = {
-  title: "Masuk | Slipin",
+  title: "Masuk",
   description:
     "Masuk ke pratinjau Slipin sebagai pekerja gig atau petugas pembiayaan menggunakan verifikasi OTP simulasi.",
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: null,
 };
 
 export default function SignInPage() {

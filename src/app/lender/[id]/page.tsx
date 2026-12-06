@@ -27,10 +27,22 @@ export async function generateMetadata({
   const { id } = await params;
   const pemohon = DAFTAR_PEMOHON.find((item) => item.id === id);
   if (!pemohon) {
-    return { title: "Pemohon Tidak Ditemukan | Slipin" };
+    return {
+      title: "Pemohon Tidak Ditemukan",
+      robots: {
+        index: false,
+        follow: false,
+      },
+      alternates: null,
+    };
   }
   return {
-    title: `Detail Pemohon ${pemohon.namaSamar} | Slipin`,
+    title: `Detail Pemohon ${pemohon.namaSamar}`,
+    robots: {
+      index: false,
+      follow: false,
+    },
+    alternates: null,
   };
 }
 

@@ -8,7 +8,7 @@ import {
 } from "@/data";
 
 export const metadata: Metadata = {
-  title: "Biaya Operasional | Slipin",
+  title: "Biaya Operasional",
 };
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */

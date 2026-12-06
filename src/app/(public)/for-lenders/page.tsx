@@ -2,11 +2,31 @@ import type { Metadata } from "next";
 import { LenderApplicantSection } from "@/components/marketing";
 import { Reveal } from "@/components/motion";
 import { Button, Card } from "@/components/ui";
+import { SITE_NAME } from "@/lib/site";
+
+const FOR_LENDERS_TITLE = "Untuk Lembaga Pembiayaan";
+const FOR_LENDERS_DESCRIPTION =
+  "Ringkasan penghasilan bersih pekerja gig setelah biaya kerja yang dibuka atas persetujuan pemilik data untuk membantu peninjauan lembaga pembiayaan.";
 
 export const metadata: Metadata = {
-  title: "Untuk Lembaga Pembiayaan | Slipin",
-  description:
-    "Informasi laporan pendapatan bersih pekerja gig yang dibuka atas persetujuan pekerja, model kerja sama, serta batasan pratinjau Slipin.",
+  title: FOR_LENDERS_TITLE,
+  description: FOR_LENDERS_DESCRIPTION,
+  alternates: {
+    canonical: "/for-lenders",
+  },
+  openGraph: {
+    type: "website",
+    locale: "id_ID",
+    siteName: SITE_NAME,
+    url: "/for-lenders",
+    title: `${FOR_LENDERS_TITLE} | ${SITE_NAME}`,
+    description: FOR_LENDERS_DESCRIPTION,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${FOR_LENDERS_TITLE} | ${SITE_NAME}`,
+    description: FOR_LENDERS_DESCRIPTION,
+  },
 };
 
 export default function UntukPembiayaanPage() {

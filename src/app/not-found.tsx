@@ -5,7 +5,12 @@ import { SkipLink } from "@/components/shell/skip-link";
 import { Button, EmptyState } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Halaman Tidak Ditemukan | Slipin",
+  title: "Halaman Tidak Ditemukan",
+  robots: {
+    index: false,
+    follow: false,
+  },
+  alternates: null,
 };
 
 export default function GlobalNotFoundPage() {
