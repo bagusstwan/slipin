@@ -115,10 +115,9 @@ export function CountUpText({
     <span className={cn("inline-grid tabular-nums", className)}>
       <span
         aria-hidden="true"
+        data-countup-reserve={finalText}
         className="invisible col-start-1 row-start-1 select-none"
-      >
-        {finalText}
-      </span>
+      />
       <span
         ref={spanRef}
         data-test={dataTest}

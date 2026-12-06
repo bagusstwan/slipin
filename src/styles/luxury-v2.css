@@ -125,3 +125,8 @@
   --border-strong: color-mix(in srgb, var(--accent) 42%, transparent);
   --control-border: color-mix(in srgb, var(--ink-inverse) 32%, transparent);
 }
+
+/* Spacer ukuran tetap CountUpText agar textContent dan pembaca layar tidak menggandakan nilai */
+[data-countup-reserve]::before {
+  content: attr(data-countup-reserve);
+}
