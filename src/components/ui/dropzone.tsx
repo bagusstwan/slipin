@@ -162,7 +162,7 @@ export function Dropzone({
         </p>
       ) : null}
 
-      <DropzoneFileList files={files} onRemove={onRemove} />
+      <DropzoneFileList files={files} onRemove={onRemove} disabled={disabled} />
     </div>
   );
 }
