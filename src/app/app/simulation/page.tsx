@@ -8,7 +8,7 @@ import {
 import { hitungBersih, rataRata, totalBiaya } from "@/lib/income";
 
 export const metadata: Metadata = {
-  title: "Simulasi Cicilan Aman | Slipin",
+  title: "Simulasi Cicilan Aman",
 };
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */

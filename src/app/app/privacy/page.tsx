@@ -10,7 +10,7 @@ import {
 } from "@/data";
 
 export const metadata: Metadata = {
-  title: "Persetujuan dan Privasi | Slipin",
+  title: "Persetujuan dan Privasi",
 };
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */

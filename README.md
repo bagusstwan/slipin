@@ -154,17 +154,20 @@ Buka [https://slipin-azure.vercel.app](https://slipin-azure.vercel.app) (atau ja
 - **Arsitektur & Stack**: Next.js `16.5.0` (_Cache Components_, _Partial Prefetching_, Turbopack), React `19.3.1`, TypeScript strict, Tailwind CSS `4.3.3`, dan tiga _variable font_ lokal (`Plus Jakarta Sans`, `Fraunces`, `JetBrains Mono`) dengan `display: "swap"`.
 - **Zero library UI & chart eksternal**: Primitif komponen (`Button`, `Card`, `DataTable`, `Dialog`, `Dropzone`, `Stepper`), grafik SVG responsif, dan tata letak dokumen A4 cetak dibangun sendiri di `src/components/`.
 - **Aksesibilitas**: Kontras piksel terverifikasi WCAG 2.2 AA (`4,5:1` teks normal, `3:1` teks besar), navigasi keyboard penuh, jebakan fokus modal dengan pemulihan fokus, tautan lewati (`#konten`), dukungan `prefers-reduced-motion`, media `@media print` yang menampakkan semua blok `Reveal`, dan nilai tunggal pembaca layar pada `CountUpText`.
+- **SEO teknis & pratinjau tautan**: Metadata per rute (`noindex, nofollow` pada `/sign-in`, `/app/*`, `/lender/*`, dan `noindex` pada 404 tanpa tag `canonical`), data terstruktur JSON-LD (`WebSite`, `Organization`, `WebApplication`, `FAQPage`) di `/`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, serta gambar `opengraph-image`, `twitter-image` (`1200x630`), dan `apple-icon` (`180x180`).
 - **Performa (Lighthouse)**: Diukur pada build produksi lokal (`next start`) pada tanggal `2026-12-06`:
 
 | Rute           | Perf (M / D) | A11y (M / D) | Best Practices (M / D) | SEO (M / D) | LCP (Desktop) |
 | -------------- | ------------ | ------------ | ---------------------- | ----------- | ------------- |
-| `/`            | 100 / 100    | 100 / 100    | 100 / 100              | 100 / 100   | 284 ms        |
-| `/for-lenders` | 100 / 100    | 100 / 100    | 100 / 100              | 100 / 100   | 214 ms        |
-| `/sign-in`     | 100 / 100    | 100 / 100    | 100 / 100              | 100 / 100   | 215 ms        |
-| `/app`         | 100 / 100    | 100 / 100    | 100 / 100              | 100 / 100   | 214 ms        |
-| `/lender`      | 100 / 100    | 100 / 100    | 100 / 100              | 100 / 100   | 226 ms        |
+| `/`            | 99 / 100     | 100 / 100    | 100 / 100              | 100 / 100   | 269 ms        |
+| `/for-lenders` | 99 / 100     | 100 / 100    | 100 / 100              | 100 / 100   | 217 ms        |
+| `/sign-in`     | 99 / 100     | 100 / 100    | 100 / 100              | 63 / 63     | 214 ms        |
+| `/app`         | 99 / 100     | 100 / 100    | 100 / 100              | 63 / 63     | 214 ms        |
+| `/lender`      | 99 / 100     | 100 / 100    | 100 / 100              | 63 / 63     | 227 ms        |
 
-- **Disiplin kode & pengujian**: Batas maksimal 300 baris per berkas kode dijaga oleh aturan ESLint `max-lines` dan tes otomatis; **18 file / 119 unit test** Vitest; seluruh warna memakai token CSS di `src/styles/tokens.css`; tanggal deterministik berbasis `DEMO_TODAY` (`"2026-12-03"`) tanpa ketergantungan `new Date()`/`Intl`. Metadata rute dan ikon aplikasi lokal dikonfigurasi lewat `Metadata` Next.js dan `src/app/icon.svg`.
+> Skor SEO `63` pada `/sign-in`, `/app`, dan `/lender` disebabkan secara sengaja oleh `<meta name="robots" content="noindex, nofollow">` (audit `is-crawlable`) agar rute aplikasi privat tidak diindeks mesin pencari.
+
+- **Disiplin kode & pengujian**: Batas maksimal 300 baris per berkas kode dijaga oleh aturan ESLint `max-lines` dan tes otomatis; **20 file / 130 unit test** Vitest; seluruh warna memakai token CSS di `src/styles/tokens.css`; tanggal deterministik berbasis `DEMO_TODAY` (`"2026-12-03"`) tanpa ketergantungan `new Date()`/`Intl`. Metadata rute dan ikon aplikasi lokal dikonfigurasi lewat `Metadata` Next.js dan `src/app/icon.svg`.
 
 ---
 
@@ -196,19 +199,19 @@ fnm exec --using=22 npm run start
 
 ## Peta rute
 
-| Rute              | Layar             | Ringkasan                                                                     | Status            |
-| ----------------- | ----------------- | ----------------------------------------------------------------------------- | ----------------- |
-| `/`               | Landing           | Pengenalan produk, riset bukti, cara kerja, perbandingan kotor vs bersih, FAQ | Publik            |
-| `/for-lenders`    | Untuk Pembiayaan  | Manfaat portal, model kerja sama, dan batasan pratinjau                       | Publik            |
-| `/sign-in`        | Masuk & OTP       | Autentikasi simulasi nomor ponsel dan OTP `123456`                            | Publik            |
-| `/app`            | Ringkasan         | KPI bersih, kapasitas aman 30%, grafik pendapatan, konsistensi, aktivitas     | Area pekerja      |
-| `/app/sources`    | Sumber Data       | Alur 3 langkah unggah dan penyuntingan hasil baca tangkapan layar             | Area pekerja      |
-| `/app/expenses`   | Biaya Operasional | Kalkulator perkiraan bensin dan formulir biaya bulanan                        | Area pekerja      |
-| `/app/simulation` | Simulasi Cicilan  | Kalkulator angsuran dan meteran zona Aman / Waspada / Berisiko                | Area pekerja      |
-| `/app/reports`    | Laporan A4        | Pratinjau cetak A4, modal tautan bagikan berbatas waktu, unduh JSON           | Area pekerja      |
-| `/app/privacy`    | Privasi           | Pengaturan izin per lembaga, riwayat akses, ekspor & hapus data               | Area pekerja      |
-| `/lender`         | Daftar Pemohon    | KPI akses aktif, filter multi-kriteria, tabel pemohon tersamar, ekspor CSV    | Portal pembiayaan |
-| `/lender/[id]`    | Detail Pemohon    | Rincian `pmh-01` s.d. `pmh-12`, tanda perhatian, pengamanan akses berakhir    | Portal pembiayaan |
+| Rute              | Layar             | Ringkasan                                                                        | Status                        |
+| ----------------- | ----------------- | -------------------------------------------------------------------------------- | ----------------------------- |
+| `/`               | Landing           | Pengenalan produk, riset bukti, cara kerja, perbandingan kotor vs bersih, FAQ    | Publik (diindeks)             |
+| `/for-lenders`    | Untuk Pembiayaan  | Manfaat portal, model kerja sama, dan batasan pratinjau                          | Publik (diindeks)             |
+| `/sign-in`        | Masuk & OTP       | Autentikasi simulasi nomor ponsel dan OTP `123456`                               | Publik (`noindex`)            |
+| `/app`            | Ringkasan         | KPI bersih, kapasitas aman 30%, grafik pendapatan, konsistensi, aktivitas        | Area pekerja (`noindex`)      |
+| `/app/sources`    | Sumber Data       | Alur 3 langkah unggah dan penyuntingan hasil baca tangkapan layar                | Area pekerja (`noindex`)      |
+| `/app/expenses`   | Biaya Operasional | Kalkulator perkiraan bensin dan formulir biaya bulanan                           | Area pekerja (`noindex`)      |
+| `/app/simulation` | Simulasi Cicilan  | Kalkulator angsuran dan meteran zona Aman / Waspada / Berisiko                   | Area pekerja (`noindex`)      |
+| `/app/reports`    | Laporan A4        | Pratinjau cetak A4, pengaturan komponen, dan modal tautan bagikan berbatas waktu | Area pekerja (`noindex`)      |
+| `/app/privacy`    | Privasi           | Pengaturan izin per lembaga, riwayat akses, unduh JSON pribadi, & hapus data     | Area pekerja (`noindex`)      |
+| `/lender`         | Daftar Pemohon    | KPI akses aktif, filter multi-kriteria, tabel pemohon tersamar, ekspor CSV       | Portal pembiayaan (`noindex`) |
+| `/lender/[id]`    | Detail Pemohon    | Rincian `pmh-01` s.d. `pmh-12`, tanda perhatian, pengamanan akses berakhir       | Portal pembiayaan (`noindex`) |
 
 ---
 
