@@ -2,7 +2,7 @@
 
 **Slipin** adalah prototype frontend platform laporan pendapatan bersih terverifikasi untuk pekerja ekonomi gig (pengemudi ojek daring, kurir, dan pekerja lepas multi-platform) di Indonesia. Pekerja dapat menyatukan catatan penghasilan dari berbagai aplikasi, memperhitungkan biaya operasional harian, menguji kapasitas cicilan aman, serta membagikan laporan standar berbasis persetujuan kepada lembaga pembiayaan.
 
-> Prototype ini disusun untuk keperluan tugas kuliah **Teknopreneur**. Seluruh data pekerja, transaksi, verifikasi OCR, riwayat akses, dan daftar pemohon di portal lembaga merupakan data contoh lokal (_dummy_) untuk demonstrasi alur produk, bukan layanan keuangan resmi atau penilaian kelayakan kredit langsung.
+> Pratinjau produk fungsional. Seluruh data pekerja, transaksi, verifikasi OCR, riwayat akses, dan daftar pemohon di portal lembaga merupakan data ilustrasi lokal (_dummy_) untuk demonstrasi alur produk, bukan layanan keuangan resmi atau penilaian kelayakan kredit langsung.
 
 ---
 

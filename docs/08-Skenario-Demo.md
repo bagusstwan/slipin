@@ -57,8 +57,8 @@ Dokumen ini memandu presentasi langsung (live demo) prototype **Slipin** selama 
 
 - **Rute**: Klik menu **Privasi** di header -> `/app/privacy`
 - **Aksi**:
-  1. Tunjukkan daftar pihak dengan akses: **Bank Contoh** berstatus `Aktif` (berlaku `12 Nov - 12 Des 2026`), sementara **Koperasi Maju Bersama** (`Kedaluwarsa`) dan **PT Dana Mikro Nusantara** (`Dicabut`).
-  2. Klik **Cabut akses** pada **Bank Contoh** (dengan dialog konfirmasi) untuk mendemonstrasikan pencabutan izin satu klik beserta log riwayat akses.
+  1. Tunjukkan daftar pihak dengan akses: **Lembaga Pembiayaan A** berstatus `Aktif` (berlaku `12 Nov - 12 Des 2026`), sementara **Koperasi Maju Bersama** (`Kedaluwarsa`) dan **PT Dana Mikro Nusantara** (`Dicabut`).
+  2. Klik **Cabut akses** pada **Lembaga Pembiayaan A** (dengan dialog konfirmasi) untuk mendemonstrasikan pencabutan izin satu klik beserta log riwayat akses.
 - **Poin bicara kunci**:
   > *"Pemilik data adalah pekerja. Setiap lembaga memiliki masa berlaku akses eksplisit dan dapat dicabut kapan saja tanpa menghapus riwayat audit."*
 

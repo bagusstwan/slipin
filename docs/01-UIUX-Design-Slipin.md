@@ -2,7 +2,7 @@
 
 > **Nama "Slipin" adalah nama kerja.** Ganti dengan satu pencarian-ganti saja jika sudah punya nama final.
 > **Cakupan dokumen:** spesifikasi UI/UX untuk prototype **frontend** (tanpa backend, tanpa database). Semua data adalah data dummy lokal. Rincian tugas ada di berkas terpisah: `02-Task-Breakdown-Slipin.md`.
-> **Konteks:** tugas kuliah Teknopreneur. Prototype harus terlihat seperti produk fintech enterprise yang matang, bukan template.
+> **Konteks:** proyek pratinjau produk fintech. Tampilan disusun agar terlihat seperti produk fintech enterprise yang matang, bukan template.
 
 ---
 
@@ -198,7 +198,7 @@ Setiap layar: tujuan, struktur, komponen, state, dan aksi utama. Wireframe ASCII
 6. **Untuk pemberi pembiayaan:** tabel kecil berisi apa yang diterima (ringkasan 6 bulan, konsistensi, status verifikasi) dan jaminan persetujuan.
 7. **Keamanan dan kendali:** 4 butir singkat (persetujuan per pihak, bisa dicabut, masa berlaku tautan, hapus data kapan saja).
 8. **FAQ** akordeon (6 pertanyaan, termasuk "Apakah Slipin terhubung ke Gojek?" dijawab jujur: tidak, data berasal dari unggahan Anda).
-9. **CTA penutup** dan **footer** 4 kolom (produk, perusahaan, hukum, kontak) dengan catatan "Prototype untuk tugas kuliah Teknopreneur".
+9. **CTA penutup** dan **footer** 4 kolom (produk, perusahaan, hukum, kontak) dengan catatan "Pratinjau produk. Data yang tampil adalah data ilustrasi."
 
 **State:** skeleton tidak diperlukan; pastikan LCP cepat (tanpa video, tanpa gambar berat).
 
@@ -324,7 +324,7 @@ Setiap layar: tujuan, struktur, komponen, state, dan aksi utama. Wireframe ASCII
 
 - **Rata-rata bersih:** Rp 3.370.000 per bulan.
 - **Kapasitas cicilan aman (30%):** Rp 1.011.000 per bulan.
-- **Konsistensi:** "Stabil" (nilai dummy 86/100, ditampilkan sebagai label, bukan skor kredit).
+- **Konsistensi:** "Stabil" (ditampilkan sebagai label, bukan skor kredit).
 - **Pemohon di portal pembiayaan:** buat 12 baris dummy dengan nama disamarkan ("A\*\*\* S\*\*\*\*\*\*"), variasi pendapatan Rp 2,4 jt sampai Rp 6,1 jt, status campuran.
 - Simpan semua di `src/data/` sebagai berkas TypeScript bertipe, **tidak ada angka dikarang di dalam komponen**.
 
@@ -340,7 +340,7 @@ Setiap layar: tujuan, struktur, komponen, state, dan aksi utama. Wireframe ASCII
 | Tombol utama | "Unggah rekap pendapatan" | "Mulai sekarang!" |
 | Empty state dashboard | "Belum ada data. Unggah rekap mingguan pertama Anda untuk melihat pendapatan bersih." | "Ups, kosong!" |
 | Error unggahan | "Angka pada gambar ini sulit dibaca. Coba foto ulang dengan layar lebih terang." | "Terjadi kesalahan." |
-| Persetujuan | "Bank Contoh bisa melihat laporan Jun-Nov 2026 sampai 12 Des 2026. Anda bisa mencabutnya kapan saja." | "Dengan melanjutkan, Anda menyetujui semua." |
+| Persetujuan | "Lembaga Pembiayaan A bisa melihat laporan Jun-Nov 2026 sampai 12 Des 2026. Anda bisa mencabutnya kapan saja." | "Dengan melanjutkan, Anda menyetujui semua." |
 | Simulasi berisiko | "Cicilan ini mengambil 46% pendapatan bersih rata-rata Anda." | "Wah, terlalu besar!" |
 
 Aturan: kalimat aktif, kata kerja di awal tombol, angka selalu dengan satuan, tanggal format `12 Des 2026`.
