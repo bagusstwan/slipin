@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 export default function PembiayaanPage() {
-  const lembagaAktif = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Bank Contoh";
+  const lembagaAktif = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Lembaga Pembiayaan A";
 
   return (
     <LenderListClient

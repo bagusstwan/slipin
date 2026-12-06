@@ -18,7 +18,7 @@ export const AKTIVITAS_TERBARU: AktivitasTerbaru[] = [
     tanggal: "2026-11-20",
     jenis: "persetujuan",
     keterangan:
-      "Memberikan izin akses laporan kepada Bank Contoh hingga 12 Des 2026",
+      "Memberikan izin akses laporan kepada Lembaga Pembiayaan A hingga 12 Des 2026",
   },
   {
     id: "akt-04",

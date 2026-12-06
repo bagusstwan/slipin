@@ -41,11 +41,11 @@ export function DashboardHeader({
     <div className="space-y-5">
       <fieldset className="border-border bg-surface-sunk rounded-md border px-3 py-2.5 sm:px-4">
         <legend className="text-ink-3 px-1 text-xs font-medium">
-          Kontrol prototype · Tampilan demo
+          Kontrol pratinjau · Tampilan simulasi
         </legend>
         <div
           role="radiogroup"
-          aria-label="Pilih kondisi tampilan dashboard prototype"
+          aria-label="Pilih kondisi tampilan ringkasan pratinjau"
           className="flex flex-wrap gap-2"
         >
           {DEMO_MODE_OPTIONS.map((option) => {

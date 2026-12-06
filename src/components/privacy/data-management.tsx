@@ -26,7 +26,7 @@ export function DataManagement({
     <Card
       as="h3"
       title="Kelola data & prinsip privasi"
-      description="Kendali penuh atas salinan data pribadi dan penghapusan sesi prototype."
+      description="Kendali penuh atas salinan data pribadi dan penghapusan sesi pratinjau."
       data-test="privacy-data-management-card"
     >
       <div className="space-y-5">
@@ -78,7 +78,7 @@ export function DataManagement({
               onClick={onRestoreDemo}
               data-test="btn-restore-demo-data"
             >
-              Pulihkan data contoh (prototype)
+              Pulihkan data ilustrasi
             </Button>
           ) : null}
         </div>
@@ -90,7 +90,7 @@ export function DataManagement({
             strokeWidth={1.5}
             className="mt-0.5 shrink-0"
           />
-          <span>Prototype: perubahan tidak tersimpan antarhalaman.</span>
+          <span>Pratinjau: perubahan tidak tersimpan antarhalaman.</span>
         </p>
       </div>
     </Card>

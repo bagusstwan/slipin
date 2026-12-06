@@ -11,7 +11,7 @@ const FAQ_ITEMS = [
   {
     pertanyaan: "Apakah laporan ini sudah diterima bank?",
     jawaban:
-      "Belum. Prototype ini dibuat untuk tugas kuliah dan belum memiliki kemitraan dengan bank atau lembaga pembiayaan mana pun. Nama Bank Contoh hanya dipakai sebagai ilustrasi.",
+      "Belum. Slipin masih dalam tahap pengembangan awal dan belum bermitra dengan bank atau lembaga pembiayaan mana pun. Nama lembaga yang tampil di pratinjau bersifat ilustrasi.",
   },
   {
     pertanyaan: "Siapa yang membayar Slipin?",
@@ -21,7 +21,7 @@ const FAQ_ITEMS = [
   {
     pertanyaan: "Seberapa akurat pembacaan tangkapan layar?",
     jawaban:
-      "Di prototype ini pembacaan masih disimulasikan dengan data contoh. Pada produk penuh, setiap angka yang terbaca dapat Anda periksa dan koreksi terlebih dahulu sebelum disimpan.",
+      "Pada pratinjau ini pembacaan masih disimulasikan dengan data ilustrasi. Pada penggunaan penuh, setiap angka yang terbaca dapat Anda periksa dan koreksi terlebih dahulu sebelum disimpan.",
   },
   {
     pertanyaan: "Bagaimana saya mencabut akses bank?",
@@ -56,7 +56,7 @@ export function FaqCtaSection() {
               Pertanyaan yang sering diajukan
             </h2>
             <p className="measure text-ink-2 text-sm leading-relaxed sm:text-base">
-              Penjelasan langsung tentang cara kerja, batasan prototype, dan
+              Penjelasan langsung tentang cara kerja, batasan pratinjau, dan
               perlindungan data Anda.
             </p>
           </Reveal>
@@ -97,8 +97,8 @@ export function FaqCtaSection() {
               Susun laporan pendapatan bersih Anda dalam lima menit.
             </h2>
             <p className="measure text-ink-2 text-base leading-relaxed">
-              Coba alur prototype dengan nomor ponsel simulasi dan data contoh
-              Jun-Nov 2026.
+              Coba alur pratinjau dengan nomor ponsel simulasi dan data
+              ilustrasi Jun-Nov 2026.
             </p>
           </Reveal>
           <Button
@@ -107,7 +107,7 @@ export function FaqCtaSection() {
             size="lg"
             className="luxury-btn-gold"
           >
-            Coba prototype
+            Coba Slipin
           </Button>
         </div>
       </section>

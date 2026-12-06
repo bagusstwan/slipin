@@ -174,8 +174,7 @@ export function useSourceFlow(initialOcrRows: readonly HasilBacaOCR[]) {
     showToast({
       variant: "success",
       title: "Sumber data disimpan ke ringkasan",
-      description:
-        "Catatan pendapatan siap dilihat pada ringkasan prototype Anda.",
+      description: "Catatan pendapatan siap dilihat pada ringkasan sesi ini.",
       action: { label: "Buka Ringkasan", href: "/app" },
       durationMs: 6000,
     });

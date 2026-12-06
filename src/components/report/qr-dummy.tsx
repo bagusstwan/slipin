@@ -11,7 +11,7 @@ export function QrDummy({ matriks, kodeVerifikasi }: QrDummyProps) {
       <div className="border-border-strong bg-surface shrink-0 rounded-sm border p-1.5">
         <svg
           role="img"
-          aria-label="QR contoh (dummy), tidak dapat dipindai"
+          aria-label="QR ilustrasi (dummy), tidak dapat dipindai"
           data-test="report-qr-dummy"
           width={76}
           height={76}
@@ -19,7 +19,7 @@ export function QrDummy({ matriks, kodeVerifikasi }: QrDummyProps) {
           shapeRendering="crispEdges"
           className="block h-19 w-19"
         >
-          <title>QR contoh (dummy), tidak dapat dipindai</title>
+          <title>QR ilustrasi (dummy), tidak dapat dipindai</title>
           <rect
             x={0}
             y={0}
@@ -53,7 +53,7 @@ export function QrDummy({ matriks, kodeVerifikasi }: QrDummyProps) {
           {kodeVerifikasi}
         </p>
         <p className="text-ink-3 text-xs leading-snug">
-          QR contoh (dummy), tidak dapat dipindai. Hanya untuk demonstrasi
+          QR ilustrasi (dummy), tidak dapat dipindai. Hanya untuk demonstrasi
           tampilan dokumen.
         </p>
       </div>

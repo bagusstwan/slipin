@@ -56,7 +56,7 @@ export function Footer() {
                     href="/sign-in"
                     className="text-ink-2 duration-fast ease-standard hover:text-accent-ink inline-flex min-h-11 items-center transition-colors lg:min-h-0"
                   >
-                    Masuk prototype
+                    Masuk ke Slipin
                   </Link>
                 </li>
               </ul>
@@ -78,7 +78,7 @@ export function Footer() {
                     href="/lender"
                     className="text-ink-2 duration-fast ease-standard hover:text-accent-ink inline-flex min-h-11 items-center transition-colors lg:min-h-0"
                   >
-                    Portal contoh pembiayaan
+                    Portal pembiayaan
                   </Link>
                 </li>
                 <li>
@@ -96,8 +96,8 @@ export function Footer() {
           <div className="space-y-3">
             <h2 className="text-ink text-sm font-medium">Hukum</h2>
             <p className="text-ink-2 text-sm">
-              Prototype tugas kuliah tanpa entitas komersial. Tidak terhubung ke
-              Gojek, Grab, Maxim, atau lembaga keuangan mana pun.
+              Slipin belum berbadan hukum dan belum bermitra dengan Gojek, Grab,
+              Maxim, atau lembaga keuangan mana pun.
             </p>
             <p className="text-sm">
               <Link
@@ -112,16 +112,23 @@ export function Footer() {
           <div className="space-y-3">
             <h2 className="text-ink text-sm font-medium">Kontak</h2>
             <p className="text-ink-2 text-sm">
-              Tim penyusun Slipin (proyek mata kuliah Teknopreneur). Belum
-              menerima pengajuan kemitraan produksi.
+              Masukan dan diskusi lewat{" "}
+              <a
+                href="https://github.com/bagusstwan/slipin"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-ink-2 duration-fast ease-standard hover:text-accent-ink underline underline-offset-4 transition-colors"
+              >
+                GitHub proyek ini
+              </a>
+              .
             </p>
           </div>
         </div>
 
         <div className="border-border mt-10 border-t pt-6">
           <p className="text-ink-3 text-xs">
-            Prototype untuk tugas kuliah Teknopreneur. Semua data adalah data
-            contoh.
+            Pratinjau produk. Data yang tampil adalah data ilustrasi.
           </p>
         </div>
       </div>

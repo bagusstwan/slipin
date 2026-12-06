@@ -125,7 +125,7 @@ export function SettingsPanel({
           </div>
 
           <div className="border-border border-t pt-4">
-            <Field label="Tampilan demo">
+            <Field label="Tampilan pratinjau">
               <Select
                 value={demoMode}
                 onChange={(event) =>
@@ -222,7 +222,7 @@ export function SettingsPanel({
               strokeWidth={1.5}
               className="mt-0.5 shrink-0"
             />
-            <span>Prototype: perubahan tidak tersimpan antarhalaman.</span>
+            <span>Pratinjau: perubahan tidak tersimpan antarhalaman.</span>
           </p>
         </div>
       </Card>

@@ -114,7 +114,7 @@ export function Navbar() {
             size="md"
             className="luxury-btn-gold"
           >
-            Coba prototype
+            Coba Slipin
           </Button>
         </div>
 
@@ -170,7 +170,7 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="luxury-btn-gold w-full"
             >
-              Coba prototype
+              Coba Slipin
             </Button>
           </div>
         </div>

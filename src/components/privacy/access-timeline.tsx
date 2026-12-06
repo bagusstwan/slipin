@@ -23,7 +23,7 @@ export function AccessTimeline({
         <EmptyState
           icon={<History size={32} strokeWidth={1.5} />}
           title="Belum ada riwayat akses"
-          description="Riwayat pembukaan laporan tidak tersedia karena data contoh telah dihapus pada sesi ini."
+          description="Riwayat pembukaan laporan tidak tersedia karena data ilustrasi telah dihapus pada sesi ini."
           action={
             <Button
               type="button"
@@ -32,7 +32,7 @@ export function AccessTimeline({
               onClick={onRestoreDemo}
               data-test="btn-restore-demo-timeline"
             >
-              Pulihkan data contoh
+              Pulihkan data ilustrasi
             </Button>
           }
         />

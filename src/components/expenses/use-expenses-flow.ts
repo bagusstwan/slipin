@@ -80,7 +80,7 @@ export function useExpensesFlow(params: {
     try {
       window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(nextMap));
     } catch {
-      // Abaikan kegagalan kuota penyimpanan di prototype.
+      // Abaikan kegagalan kuota penyimpanan di pratinjau.
     }
   }
 
@@ -246,7 +246,7 @@ export function useExpensesFlow(params: {
     showToast({
       variant: "success",
       title: `Biaya operasional ${formatBulan(selectedMonth)} disimpan`,
-      description: `Total biaya ${formatRupiah(summary.totalBiaya)} dan bersih ${formatRupiah(summary.bersih)} dicatat di prototype ini.`,
+      description: `Total biaya ${formatRupiah(summary.totalBiaya)} dan bersih ${formatRupiah(summary.bersih)} dicatat pada sesi pratinjau ini.`,
     });
   }
 

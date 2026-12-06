@@ -75,7 +75,7 @@ export function ActiveShareCard({
               data-test="btn-simulate-expiry"
               className="w-full"
             >
-              Prototype: simulasikan kedaluwarsa
+              Pratinjau: simulasikan kedaluwarsa
             </Button>
             <Button
               type="button"

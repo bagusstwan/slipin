@@ -46,7 +46,7 @@ export function DeleteDialog({
       title={step === 1 ? "Hapus semua data" : "Konfirmasi penghapusan"}
       description={
         step === 1
-          ? "Langkah 1 dari 2: pahami dampak penghapusan pada sesi prototype."
+          ? "Langkah 1 dari 2: pahami dampak penghapusan pada sesi pratinjau."
           : "Langkah 2 dari 2: ketik kata konfirmasi persis untuk melanjutkan."
       }
       size="sm"

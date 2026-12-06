@@ -60,7 +60,7 @@ export function LenderDetailClient({ detail }: LenderDetailClientProps) {
       variant: "success",
       title: "Permintaan data tambahan dikirim",
       description:
-        "Catatan permintaan tercatat sementara pada sesi prototype ini.",
+        "Catatan permintaan tercatat sementara pada sesi pratinjau ini.",
     });
   }
 
@@ -174,7 +174,7 @@ export function LenderDetailClient({ detail }: LenderDetailClientProps) {
           className="mt-0.5 shrink-0"
         />
         <span>
-          Prototype: perubahan status verifikasi dan permintaan data tambahan
+          Pratinjau: perubahan status verifikasi dan permintaan data tambahan
           hanya berlaku pada sesi ini dan tidak tersimpan antarhalaman.
         </span>
       </p>

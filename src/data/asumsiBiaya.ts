@@ -52,8 +52,8 @@ export interface AsumsiPerkiraanBensin {
 }
 
 /**
- * Asumsi awal prototype untuk kalkulator perkiraan bensin/daya bulanan.
- * Nilai bersifat perkiraan ilustratif untuk demo, bukan harga resmi.
+ * Asumsi awal pratinjau untuk kalkulator perkiraan bensin/daya bulanan.
+ * Nilai bersifat perkiraan ilustratif, bukan harga resmi.
  */
 export const ASUMSI_PERKIRAAN_BENSIN: AsumsiPerkiraanBensin = {
   jarakKmPerBulan: 2_500,

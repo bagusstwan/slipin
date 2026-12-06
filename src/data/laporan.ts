@@ -1,8 +1,8 @@
 import type { PlatformId } from "./types";
 
 /**
- * Data tetap prototype untuk dokumen Laporan Pendapatan (S7) dan modal bagikan.
- * Nomor laporan, kode verifikasi, dan URL tautan bersifat ilustratif untuk demo.
+ * Data tetap pratinjau untuk dokumen Laporan Pendapatan (S7) dan modal bagikan.
+ * Nomor laporan, kode verifikasi, dan URL tautan bersifat ilustratif.
  */
 export const NOMOR_LAPORAN_CONTOH = "SLP-2026-1203-4821";
 export const KODE_VERIFIKASI_CONTOH = "VER-SLP-4821-86A9";

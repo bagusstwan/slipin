@@ -107,12 +107,12 @@ export function usePrivacyState(props: PrivacyClientProps) {
     setRiwayatAkses([]);
     setIsDataDeleted(true);
     setIsDeleteModalOpen(false);
-    setLiveAnnouncement("Semua data contoh telah dihapus dari sesi ini.");
+    setLiveAnnouncement("Semua data ilustrasi telah dihapus dari sesi ini.");
     showToast({
       variant: "neutral",
-      title: "Semua data contoh dihapus",
+      title: "Semua data ilustrasi dihapus",
       description:
-        "Tabel akses dan riwayat telah dikosongkan untuk demonstrasi.",
+        "Tabel akses dan riwayat telah dikosongkan untuk simulasi ini.",
     });
   }
 
@@ -120,12 +120,12 @@ export function usePrivacyState(props: PrivacyClientProps) {
     setDaftarAkses([...daftarAksesAwal]);
     setRiwayatAkses(initialHistory);
     setIsDataDeleted(false);
-    setLiveAnnouncement("Data contoh privasi telah dipulihkan.");
+    setLiveAnnouncement("Data ilustrasi privasi telah dipulihkan.");
     showToast({
       variant: "success",
-      title: "Data contoh dipulihkan",
+      title: "Data ilustrasi dipulihkan",
       description:
-        "Daftar pihak akses dan riwayat kembali ke keadaan awal prototype.",
+        "Daftar pihak akses dan riwayat kembali ke keadaan awal pratinjau.",
     });
   }
 

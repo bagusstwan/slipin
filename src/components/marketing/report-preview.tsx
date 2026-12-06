@@ -20,7 +20,7 @@ export function ReportPreview() {
   return (
     <div data-test="report-preview" className="relative pb-6 lg:pb-8">
       <p className="sr-only">
-        Contoh laporan pendapatan {periode}: bersih rata-rata{" "}
+        Pratinjau laporan pendapatan {periode}: bersih rata-rata{" "}
         {formatRupiah(rataBersih)} per bulan
       </p>
 
@@ -51,7 +51,7 @@ export function ReportPreview() {
               </p>
             </div>
             <p className="text-ink-2 font-mono text-xs">
-              per bulan · Bank Contoh
+              per bulan · Lembaga Pembiayaan A
             </p>
           </div>
 

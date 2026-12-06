@@ -3,7 +3,7 @@ import type { PihakAkses, RiwayatAkses } from "./types";
 export const DAFTAR_PIHAK_AKSES: PihakAkses[] = [
   {
     id: "aks-01",
-    lembaga: "Bank Contoh",
+    lembaga: "Lembaga Pembiayaan A",
     dataDilihat: "Laporan bersih 6 bulan, sumber data, ringkasan simulasi",
     tanggalMulai: "2026-11-12",
     masaBerlaku: "2026-12-12",
@@ -31,14 +31,14 @@ export const RIWAYAT_AKSES: RiwayatAkses[] = [
   {
     id: "rw-01",
     tanggal: "2026-12-02",
-    lembaga: "Bank Contoh",
+    lembaga: "Lembaga Pembiayaan A",
     tautan: "slipin.demo/lender/pmh-01",
     keterangan: "Petugas pembiayaan membuka laporan pendapatan Jun-Nov 2026",
   },
   {
     id: "rw-02",
     tanggal: "2026-11-26",
-    lembaga: "Bank Contoh",
+    lembaga: "Lembaga Pembiayaan A",
     tautan: "slipin.demo/lender/pmh-01",
     keterangan: "Mengunduh salinan ringkasan laporan terverifikasi",
   },

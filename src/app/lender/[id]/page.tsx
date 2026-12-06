@@ -35,7 +35,7 @@ export async function generateMetadata({
 }
 
 async function LenderDetailLoader({ id }: { id: string }) {
-  const lembagaNama = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Bank Contoh";
+  const lembagaNama = DAFTAR_PIHAK_AKSES[0]?.lembaga ?? "Lembaga Pembiayaan A";
   const detail = susunDetailPemohon({
     id,
     daftarPemohon: DAFTAR_PEMOHON,

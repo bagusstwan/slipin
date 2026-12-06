@@ -93,7 +93,7 @@ export function SignInShowcase() {
       <div className="relative mt-8 space-y-3">
         <div className="luxury-hairline w-full" aria-hidden="true" />
         <p className="text-ink-3 text-xs">
-          Prototype, semua data adalah data contoh
+          Pratinjau produk. Data yang tampil adalah data ilustrasi.
         </p>
       </div>
     </aside>

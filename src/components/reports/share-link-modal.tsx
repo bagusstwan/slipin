@@ -35,7 +35,7 @@ export function ShareLinkModal({
   const expiryGroupName = useId();
   const linkInputRef = useRef<HTMLInputElement>(null);
 
-  const defaultLembaga = penerimaOptions[0]?.lembaga ?? "Bank Contoh";
+  const defaultLembaga = penerimaOptions[0]?.lembaga ?? "Lembaga Pembiayaan A";
   const [selectedLembaga, setSelectedLembaga] = useState(defaultLembaga);
   const [masaBerlakuId, setMasaBerlakuId] = useState<IdMasaBerlakuTautan>("7h");
   const [createdUrl, setCreatedUrl] = useState<string | null>(null);

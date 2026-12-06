@@ -106,17 +106,17 @@ export function useReportsFlow(props: ReportsClientProps) {
       return;
     }
     setIsPreparingPdf(true);
-    setLiveAnnouncement("Menyiapkan PDF contoh laporan pendapatan.");
+    setLiveAnnouncement("Menyiapkan PDF pratinjau laporan pendapatan.");
     if (pdfTimerRef.current) {
       clearTimeout(pdfTimerRef.current);
     }
     pdfTimerRef.current = setTimeout(() => {
       pdfTimerRef.current = null;
       setIsPreparingPdf(false);
-      setLiveAnnouncement("PDF contoh disiapkan (simulasi prototype).");
+      setLiveAnnouncement("PDF pratinjau disiapkan (simulasi lokal).");
       showToast({
         variant: "success",
-        title: "PDF contoh disiapkan (simulasi prototype)",
+        title: "PDF pratinjau disiapkan (simulasi lokal)",
         description:
           "Gunakan tombol Cetak bila ingin menyimpan dokumen A4 melalui dialog peramban.",
       });

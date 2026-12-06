@@ -45,13 +45,13 @@ export function HeroSection() {
               size="lg"
               className="luxury-btn-gold"
             >
-              Coba prototype
+              Coba Slipin
             </Button>
             <Link
               href="#how-it-works"
               className="luxury-btn-secondary duration-fast ease-standard inline-flex h-12 items-center gap-2 rounded-md border px-5 text-base font-medium transition-colors"
             >
-              <span>Lihat contoh laporan</span>
+              <span>Lihat pratinjau laporan</span>
               <ArrowDown aria-hidden="true" size={16} strokeWidth={1.5} />
             </Link>
           </div>
@@ -59,7 +59,7 @@ export function HeroSection() {
           <div className="pt-4">
             <div className="luxury-hairline" aria-hidden="true" />
             <p className="text-ink-3 pt-4 text-xs">
-              Gratis untuk pekerja · Data contoh periode Jun-Nov 2026
+              Gratis untuk pekerja · Pratinjau dengan data Jun-Nov 2026
             </p>
           </div>
         </div>

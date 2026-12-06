@@ -6,7 +6,7 @@ import { Button, Card } from "@/components/ui";
 export const metadata: Metadata = {
   title: "Untuk Lembaga Pembiayaan | Slipin",
   description:
-    "Informasi laporan pendapatan bersih pekerja gig yang dibuka atas persetujuan pekerja, model kerja sama, serta batasan prototype Slipin.",
+    "Informasi laporan pendapatan bersih pekerja gig yang dibuka atas persetujuan pekerja, model kerja sama, serta batasan pratinjau Slipin.",
 };
 
 export default function UntukPembiayaanPage() {
@@ -55,7 +55,7 @@ export default function UntukPembiayaanPage() {
               size="lg"
               className="luxury-btn-gold"
             >
-              Buka portal contoh
+              Buka portal pembiayaan
             </Button>
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function UntukPembiayaanPage() {
         </div>
       </section>
 
-      {/* Batasan prototype (blok jangkar Ink Navy beraksen champagne gold) */}
+      {/* Batasan pratinjau (blok jangkar Ink Navy beraksen champagne gold) */}
       <section
         aria-labelledby="heading-batasan"
         className="luxury-navy-band luxury-cta-glow border-border relative border-t py-20 sm:py-24"
@@ -151,13 +151,13 @@ export default function UntukPembiayaanPage() {
               id="heading-batasan"
               className="tracking-heading text-ink font-serif text-3xl font-medium sm:text-4xl"
             >
-              Batasan prototype
+              Batasan pratinjau
             </h2>
             <p className="measure text-ink-2 text-sm leading-relaxed sm:text-base">
-              Prototype ini disusun untuk keperluan tugas kuliah Teknopreneur.
-              Belum ada kemitraan dengan bank atau lembaga pembiayaan sungguhan,
-              dan seluruh data berasal dari unggahan pekerja (bukan koneksi API
-              ke Gojek, Grab, atau platform lain).
+              Pratinjau ini menampilkan alur kerja produk dan bukan layanan
+              komersial aktif. Belum ada kemitraan dengan bank atau lembaga
+              pembiayaan sungguhan, dan seluruh data berasal dari unggahan
+              pekerja (bukan koneksi API ke Gojek, Grab, atau platform lain).
             </p>
           </div>
 
@@ -167,7 +167,7 @@ export default function UntukPembiayaanPage() {
             size="lg"
             className="luxury-btn-gold"
           >
-            Buka portal contoh
+            Buka portal pembiayaan
           </Button>
         </div>
       </section>
