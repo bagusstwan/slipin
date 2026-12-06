@@ -168,7 +168,7 @@ export function ExpenseForm({
               className="text-info mt-0.5 shrink-0"
             />
             <span>
-              Catatan prototype: simpanan hanya dicatat pada sesi ini dan tidak
+              Catatan pratinjau: simpanan hanya dicatat pada sesi ini dan tidak
               mengubah angka rata-rata di halaman Ringkasan.
             </span>
           </p>

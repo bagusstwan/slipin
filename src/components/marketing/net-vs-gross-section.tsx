@@ -52,9 +52,8 @@ export function NetVsGrossSection() {
                 Pendapatan bersih, bukan kotor
               </h2>
               <p className="measure text-ink-2 text-base leading-relaxed">
-                Perbandingan contoh bulan {formatBulan(pendapatanNov.bulan)}{" "}
-                pada data pekerja contoh sebelum dan sesudah dikurangi biaya
-                kerja.
+                Perbandingan ilustrasi bulan {formatBulan(pendapatanNov.bulan)}{" "}
+                sebelum dan sesudah dikurangi biaya kerja.
               </p>
             </div>
           </Reveal>

@@ -196,8 +196,8 @@ export function BentoHowItWorks() {
                   Bagikan dengan izin
                 </h3>
                 <p className="text-ink-2 text-sm leading-relaxed">
-                  Kirim tautan baca-saja ke lembaga pembiayaan seperti Bank
-                  Contoh hanya setelah Anda menentukan masa berlakunya.
+                  Kirim tautan baca-saja ke lembaga pembiayaan seperti Lembaga
+                  Pembiayaan A hanya setelah Anda menentukan masa berlakunya.
                 </p>
               </div>
               <div className="relative z-10">

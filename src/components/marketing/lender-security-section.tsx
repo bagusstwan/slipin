@@ -122,8 +122,7 @@ export function LenderSecuritySection() {
                           Konsistensi pendapatan
                         </td>
                         <td className="text-ink-2 px-5 py-4">
-                          {KONSISTENSI_PEKERJA.label} (
-                          {KONSISTENSI_PEKERJA.nilai}/100) —{" "}
+                          {KONSISTENSI_PEKERJA.label} —{" "}
                           {KONSISTENSI_PEKERJA.penjelasan}
                         </td>
                       </tr>

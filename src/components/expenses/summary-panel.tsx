@@ -87,7 +87,7 @@ export function SummaryPanel({
           </dl>
 
           <p className="border-border bg-surface-sunk text-ink-3 rounded-sm border px-3 py-2 text-xs leading-relaxed">
-            Catatan prototype: simpanan hanya dicatat pada sesi ini dan tidak
+            Catatan pratinjau: simpanan hanya dicatat pada sesi ini dan tidak
             mengubah angka rata-rata pada halaman Ringkasan.
           </p>
         </div>

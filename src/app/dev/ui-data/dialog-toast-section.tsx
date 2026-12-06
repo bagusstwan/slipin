@@ -71,7 +71,7 @@ export function DialogAndToastSection() {
                 variant: "success",
                 title: "Laporan siap dibagikan",
                 description:
-                  "Tautan aktif untuk Bank Contoh hingga 12 Des 2026.",
+                  "Tautan aktif untuk Lembaga Pembiayaan A hingga 12 Des 2026.",
               })
             }
           >
@@ -97,7 +97,7 @@ export function DialogAndToastSection() {
         open={modalOpen}
         onClose={() => setModalOpen(false)}
         title="Bagikan tautan laporan"
-        description="Bank Contoh dapat melihat laporan Jun-Nov 2026 sampai masa berlaku berakhir."
+        description="Lembaga Pembiayaan A dapat melihat laporan Jun-Nov 2026 sampai masa berlaku berakhir."
         footer={
           <>
             <Button variant="secondary" onClick={() => setModalOpen(false)}>
@@ -120,7 +120,7 @@ export function DialogAndToastSection() {
       >
         <div className="space-y-4">
           <Field label="Nama lembaga penerima">
-            <Input defaultValue="Bank Contoh" />
+            <Input defaultValue="Lembaga Pembiayaan A" />
           </Field>
         </div>
       </Modal>

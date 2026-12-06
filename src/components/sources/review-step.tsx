@@ -181,7 +181,7 @@ export function ReviewStep({
 
       {usesFallbackRows ? (
         <p className="text-ink-3 text-xs">
-          Menampilkan contoh catatan pembacaan prototype untuk tinjauan.
+          Menampilkan ilustrasi catatan pembacaan pratinjau untuk tinjauan.
         </p>
       ) : null}
 

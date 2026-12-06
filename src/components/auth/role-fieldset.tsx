@@ -13,7 +13,7 @@ const ROLE_OPTIONS = [
   {
     value: "pemberi-pembiayaan",
     title: "Petugas pembiayaan",
-    desc: "Tinjau daftar pemohon contoh (/lender)",
+    desc: "Tinjau daftar pemohon di portal pembiayaan (/lender)",
   },
 ] as const;
 

@@ -192,7 +192,7 @@ export function ApplicantTable({
               : "Belum ada laporan pemohon tersedia",
             description: hasActiveFilters
               ? "Tidak ditemukan pemohon yang sesuai kata kunci atau filter yang dipilih."
-              : "Daftar masih kosong pada mode demo ini. Tampilkan kembali 12 pemohon contoh untuk meninjau.",
+              : "Daftar masih kosong pada mode simulasi ini. Tampilkan kembali 12 pemohon ilustrasi untuk meninjau.",
             action: (
               <Button
                 type="button"
@@ -203,7 +203,7 @@ export function ApplicantTable({
               >
                 {hasActiveFilters
                   ? "Reset filter"
-                  : "Tampilkan data contoh (12 pemohon)"}
+                  : "Tampilkan data ilustrasi (12 pemohon)"}
               </Button>
             ),
           }}

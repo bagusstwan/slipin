@@ -114,8 +114,10 @@ describe("susunLaporanPendapatan & bangkitkanMatriksQrDummy", () => {
   });
 
   it("mencantumkan nama lembaga penerima di pernyataan persetujuan bila diberikan", () => {
-    const laporan = bangunLaporan(6, { lembagaPenerima: "Bank Contoh" });
-    expect(laporan.pernyataanPersetujuan).toContain("Bank Contoh");
+    const laporan = bangunLaporan(6, {
+      lembagaPenerima: "Lembaga Pembiayaan A",
+    });
+    expect(laporan.pernyataanPersetujuan).toContain("Lembaga Pembiayaan A");
     expect(laporan.pernyataanPersetujuan).toContain("Jun-Nov 2026");
   });
 

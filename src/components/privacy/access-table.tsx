@@ -146,7 +146,7 @@ export function AccessTable({
           icon: <ShieldOff size={32} strokeWidth={1.5} />,
           title: "Belum ada pihak yang memiliki akses",
           description:
-            "Semua data izin akses telah dikosongkan pada sesi ini. Pulihkan data contoh untuk mencoba ulang.",
+            "Semua data izin akses telah dikosongkan pada sesi ini. Pulihkan data ilustrasi untuk mencoba ulang.",
           action: (
             <Button
               type="button"
@@ -155,7 +155,7 @@ export function AccessTable({
               onClick={onRestoreDemo}
               data-test="btn-restore-demo-table"
             >
-              Pulihkan data contoh
+              Pulihkan data ilustrasi
             </Button>
           ),
         }}

@@ -16,7 +16,7 @@ import {
 import { OtpInput } from "./otp-input";
 import { RoleFieldset } from "./role-fieldset";
 
-// Simulasi alur masuk prototype: tidak mengirim SMS sungguhan dan tidak menyimpan sesi.
+// Simulasi alur masuk pratinjau: tidak mengirim SMS sungguhan dan tidak menyimpan sesi.
 const EMPTY_OTP = ["", "", "", "", "", ""] as const;
 
 export function SignInFlow() {
@@ -121,7 +121,7 @@ export function SignInFlow() {
     showToast({
       variant: "neutral",
       title: "Kode baru dikirim",
-      description: `Gunakan kode prototype: ${KODE_OTP_PROTOTYPE}`,
+      description: `Gunakan kode pratinjau: ${KODE_OTP_PROTOTYPE}`,
     });
   }
 
@@ -146,7 +146,7 @@ export function SignInFlow() {
                 Masuk atau daftar dengan nomor ponsel
               </h1>
               <p className="text-ink-2 text-sm leading-relaxed">
-                Masukkan nomor ponsel aktif untuk mencoba alur prototype Slipin.
+                Masukkan nomor ponsel aktif untuk mencoba alur pratinjau Slipin.
               </p>
             </div>
 
@@ -230,7 +230,7 @@ export function SignInFlow() {
               />
 
               <p id={otpHintId} className="text-ink-2 font-mono text-xs">
-                Kode prototype: {KODE_OTP_PROTOTYPE}
+                Kode pratinjau: {KODE_OTP_PROTOTYPE}
               </p>
 
               {otpError ? (

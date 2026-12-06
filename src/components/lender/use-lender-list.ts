@@ -92,7 +92,7 @@ export function useLenderList({
     showToast({
       variant: "success",
       title: `Ekspor CSV disiapkan (${barisTampil.length} pemohon)`,
-      description: `Berkas ${namaBerkas} diunduh untuk pratinjau prototype.`,
+      description: `Berkas ${namaBerkas} diunduh untuk pratinjau laporan.`,
     });
   }
 

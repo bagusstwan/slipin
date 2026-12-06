@@ -7,7 +7,7 @@ import { SkipLink } from "@/components/shell";
 export const metadata: Metadata = {
   title: "Masuk | Slipin",
   description:
-    "Masuk ke prototype Slipin sebagai pekerja gig atau petugas pembiayaan menggunakan verifikasi OTP simulasi.",
+    "Masuk ke pratinjau Slipin sebagai pekerja gig atau petugas pembiayaan menggunakan verifikasi OTP simulasi.",
 };
 
 export default function SignInPage() {

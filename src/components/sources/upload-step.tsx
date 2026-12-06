@@ -127,9 +127,9 @@ export function UploadStep({
           ))}
 
           <p className="text-ink-3 text-xs">
-            Catatan prototype: berkas dengan nama mengandung kata
+            Catatan pratinjau: berkas dengan nama mengandung kata
             &ldquo;buram&rdquo; disimulasikan gagal dibaca. Berkas valid lain
-            diproses 1,5 detik lalu menampilkan data contoh hasil baca.
+            diproses 1,5 detik lalu menampilkan data ilustrasi hasil baca.
           </p>
         </div>
 

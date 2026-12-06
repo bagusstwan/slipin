@@ -22,7 +22,7 @@ export function LenderApplicantSection() {
         </svg>
       </div>
 
-      {/* Blok putih murni: tabel pemohon contoh yang diterima lembaga */}
+      {/* Blok putih murni: tabel pemohon ilustrasi yang diterima lembaga */}
       <section
         aria-labelledby="heading-yang-diterima"
         className="bg-surface text-ink py-16 sm:py-24"
@@ -53,7 +53,7 @@ export function LenderApplicantSection() {
             <Card className="border-border-strong bg-surface shadow-e2 overflow-x-auto rounded-[24px] p-0">
               <table className="w-full border-collapse text-left text-sm">
                 <caption className="sr-only">
-                  Daftar contoh pemohon pembiayaan dengan nama tersamar
+                  Daftar ilustrasi pemohon pembiayaan dengan nama tersamar
                 </caption>
                 <thead className="bg-champagne-tint border-border border-b">
                   <tr>
@@ -131,8 +131,9 @@ export function LenderApplicantSection() {
                 <p className="measure text-ink-2 text-sm leading-relaxed">
                   Lembaga pembiayaan hanya dapat membuka laporan setelah pekerja
                   membuat tautan persetujuan khusus untuk lembaga terkait
-                  (seperti Bank Contoh pada data simulasi). Pekerja dapat
-                  mencabut akses kapan saja dan akses akan terhenti seketika.
+                  (seperti Lembaga Pembiayaan A pada data ilustrasi). Pekerja
+                  dapat mencabut akses kapan saja dan akses akan terhenti
+                  seketika.
                 </p>
               </div>
             </div>

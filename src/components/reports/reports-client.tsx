@@ -75,14 +75,14 @@ export function ReportsClient(props: ReportsClientProps) {
                   onClick={() => flow.setDemoMode("normal")}
                   data-test="btn-restore-normal-report"
                 >
-                  Tampilkan data contoh 6 bulan
+                  Tampilkan data ilustrasi 6 bulan
                 </Button>
               }
             />
           ) : flow.isPreparingPdf ? (
             <Card
               as="h3"
-              title="Menyiapkan berkas PDF contoh"
+              title="Menyiapkan berkas PDF pratinjau"
               description="Menyusun ringkasan pendapatan dan kode verifikasi dokumen A4."
               data-test="reports-preparing-state"
             >
