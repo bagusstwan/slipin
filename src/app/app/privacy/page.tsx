@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { PrivacyClient } from "@/components/privacy/privacy-client";
 import {
   BIAYA_BULANAN,
@@ -7,6 +8,10 @@ import {
   PENDAPATAN_BULANAN,
   RIWAYAT_AKSES,
 } from "@/data";
+
+export const metadata: Metadata = {
+  title: "Persetujuan dan Privasi | Slipin",
+};
 
 /* h1 milik Header pada AppShell; halaman hanya memakai h2 atau di bawahnya. */
 export default function PrivasiPage() {

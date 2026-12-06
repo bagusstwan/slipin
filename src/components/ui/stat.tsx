@@ -96,7 +96,7 @@ export function Stat({
       <p
         className={cn(
           "text-ink mt-2 font-mono font-medium tabular-nums",
-          isPrimary ? "tracking-heading text-4xl sm:text-5xl" : "text-2xl"
+          isPrimary ? "tracking-heading text-3xl sm:text-5xl" : "text-2xl"
         )}
       >
         {value}

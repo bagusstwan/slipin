@@ -4,7 +4,7 @@ import { Reveal } from "@/components/motion";
 import { Button, Card } from "@/components/ui";
 
 export const metadata: Metadata = {
-  title: "Untuk Lembaga Pembiayaan — Slipin",
+  title: "Untuk Lembaga Pembiayaan | Slipin",
   description:
     "Informasi laporan pendapatan bersih pekerja gig yang dibuka atas persetujuan pekerja, model kerja sama, serta batasan prototype Slipin.",
 };

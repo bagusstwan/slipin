@@ -46,7 +46,7 @@ export function DocumentPage({ laporan, zoom = "100" }: DocumentPageProps) {
             >
               <Info
                 aria-hidden="true"
-                size={15}
+                size={16}
                 strokeWidth={1.5}
                 className="text-info shrink-0"
               />

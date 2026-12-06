@@ -163,7 +163,7 @@ export function ExpenseForm({
           >
             <Info
               aria-hidden="true"
-              size={15}
+              size={16}
               strokeWidth={1.5}
               className="text-info mt-0.5 shrink-0"
             />

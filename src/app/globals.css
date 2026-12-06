@@ -267,3 +267,11 @@
     animation: slipin-step-enter 420ms var(--ease-standard) both;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal,
+  .btn-luxury-sheen::after,
+  .link-luxury::after {
+    transition: none;
+  }
+}
