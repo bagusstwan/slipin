@@ -67,12 +67,9 @@ export function ReportPreview() {
         <div className="space-y-1">
           <StatusBadge status="Terverifikasi" />
           <p className="text-ink text-xs font-medium">
-            Konsistensi {KONSISTENSI_PEKERJA.label}
+            Konsistensi: {KONSISTENSI_PEKERJA.label}
           </p>
         </div>
-        <p className="text-accent-ink font-mono text-xl font-medium tabular-nums">
-          {KONSISTENSI_PEKERJA.nilai}/100
-        </p>
       </div>
     </div>
   );
