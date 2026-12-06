@@ -1,6 +1,12 @@
 {
   "name": "slipin",
   "version": "0.1.0",
+  "description": "Pratinjau platform laporan pendapatan bersih untuk pekerja gig, dibagikan hanya atas persetujuan pekerja.",
+  "homepage": "https://slipin-azure.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/bagusstwan/slipin.git"
+  },
   "private": true,
   "scripts": {
     "dev": "next dev",
