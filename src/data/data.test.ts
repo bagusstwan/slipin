@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { parseBulanISO, parseTanggalISO } from "../lib/format";
+import { SITE_HOST } from "../lib/site";
 import {
   hitungBersih,
   rataRata,
@@ -11,6 +12,7 @@ import { AKTIVITAS_TERBARU } from "./aktivitas";
 import { BIAYA_BULANAN } from "./biaya";
 import { HASIL_BACA_OCR } from "./hasilBaca";
 import { DEMO_TODAY } from "./konstanta";
+import { URL_TAUTAN_DEMO_BASE } from "./laporan";
 import { DAFTAR_PEMOHON } from "./pemohon";
 import { PENDAPATAN_BULANAN } from "./pendapatan";
 
@@ -86,6 +88,13 @@ describe("konsistensi data dummy", () => {
       for (const b of pemohon.bersihPerBulan) {
         expect(() => parseBulanISO(b.bulan)).not.toThrow();
       }
+    }
+  });
+
+  it("tautan bagikan dan riwayat akses merujuk host situs resmi", () => {
+    expect(URL_TAUTAN_DEMO_BASE).toBe(`https://${SITE_HOST}/lender/pmh-01`);
+    for (const item of RIWAYAT_AKSES) {
+      expect(item.tautan).toContain(`${SITE_HOST}/lender/`);
     }
   });
 });

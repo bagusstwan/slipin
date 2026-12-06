@@ -1,3 +1,4 @@
+import { absoluteUrl } from "../lib/site";
 import type { PlatformId } from "./types";
 
 /**
@@ -6,7 +7,7 @@ import type { PlatformId } from "./types";
  */
 export const NOMOR_LAPORAN_CONTOH = "SLP-2026-1203-4821";
 export const KODE_VERIFIKASI_CONTOH = "VER-SLP-4821-86A9";
-export const URL_TAUTAN_DEMO_BASE = "https://slipin.demo/lender/pmh-01";
+export const URL_TAUTAN_DEMO_BASE = absoluteUrl("/lender/pmh-01");
 
 export const SUMBER_TERVERIFIKASI_LAPORAN: readonly PlatformId[] = [
   "gojek",
