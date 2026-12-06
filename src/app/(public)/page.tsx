@@ -8,6 +8,7 @@ import {
   ProofBar,
 } from "@/components/marketing";
 import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { buildLandingJsonLdList, serializeJsonLd } from "@/lib/structured-data";
 
 const HOME_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
 const HOME_DESCRIPTION =
@@ -37,8 +38,17 @@ export const metadata: Metadata = {
 };
 
 export default function LandingPage() {
+  const jsonLdItems = buildLandingJsonLdList();
+
   return (
     <div>
+      {jsonLdItems.map((schema) => (
+        <script
+          key={schema["@type"]}
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: serializeJsonLd(schema) }}
+        />
+      ))}
       <HeroSection />
       <ProofBar />
       <BentoHowItWorks />
