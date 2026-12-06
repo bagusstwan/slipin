@@ -121,6 +121,6 @@ Jika waktu sangat sempit, **potong dalam urutan ini** (dari yang paling aman dih
 2. **S3 Unggah (60 dtk):** unggah tangkapan layar, lihat hasil baca, simpan.
 3. **S4 Dashboard (60 dtk):** kotor vs bersih, konsistensi stabil.
 4. **S6 Simulasi (45 dtk):** cicilan KPR contoh masuk zona Waspada, tunjukkan pembeda etis.
-5. **S7 Laporan (45 dtk):** buat laporan, bagikan tautan 7 hari ke "Bank Contoh".
+5. **S7 Laporan (45 dtk):** buat laporan, bagikan tautan 7 hari ke "Lembaga Pembiayaan A".
 6. **S9 Portal pembiayaan (45 dtk):** bank membuka laporan atas persetujuan, tanda perhatian otomatis.
 7. **Penutup (20 dtk):** model bisnis (biaya per laporan untuk lembaga, premium untuk pekerja) dan peta jalan tahap 2-3.
