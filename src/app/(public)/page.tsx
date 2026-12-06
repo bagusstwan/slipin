@@ -7,7 +7,12 @@ import {
   NetVsGrossSection,
   ProofBar,
 } from "@/components/marketing";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import {
+  OPEN_GRAPH_IMAGES,
+  SITE_NAME,
+  SITE_TAGLINE,
+  TWITTER_IMAGES,
+} from "@/lib/site";
 import { buildLandingJsonLdList, serializeJsonLd } from "@/lib/structured-data";
 
 const HOME_TITLE = `${SITE_NAME} — ${SITE_TAGLINE}`;
@@ -29,11 +34,13 @@ export const metadata: Metadata = {
     url: "/",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: OPEN_GRAPH_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: HOME_TITLE,
     description: HOME_DESCRIPTION,
+    images: TWITTER_IMAGES,
   },
 };
 

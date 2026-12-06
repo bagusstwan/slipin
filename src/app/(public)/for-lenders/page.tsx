@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { LenderApplicantSection } from "@/components/marketing";
 import { Reveal } from "@/components/motion";
 import { Button, Card } from "@/components/ui";
-import { SITE_NAME } from "@/lib/site";
+import { OPEN_GRAPH_IMAGES, SITE_NAME, TWITTER_IMAGES } from "@/lib/site";
 
 const FOR_LENDERS_TITLE = "Untuk Lembaga Pembiayaan";
 const FOR_LENDERS_DESCRIPTION =
@@ -21,11 +21,13 @@ export const metadata: Metadata = {
     url: "/for-lenders",
     title: `${FOR_LENDERS_TITLE} | ${SITE_NAME}`,
     description: FOR_LENDERS_DESCRIPTION,
+    images: OPEN_GRAPH_IMAGES,
   },
   twitter: {
     card: "summary_large_image",
     title: `${FOR_LENDERS_TITLE} | ${SITE_NAME}`,
     description: FOR_LENDERS_DESCRIPTION,
+    images: TWITTER_IMAGES,
   },
 };
 
